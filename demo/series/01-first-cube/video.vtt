@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:06.513 --> 00:00:15.553
+00:00:06.539 --> 00:00:15.579
 Welcome to Troggle, tridimensional Boggle. Instead of a flat grid, you are exploring a floating four by four by four cube of letters.
 
 2
-00:00:16.320 --> 00:00:22.640
+00:00:16.359 --> 00:00:22.759
 Drag anywhere on the canvas to orbit smoothly around the block and inspect hidden faces from every angle.
 
 3
-00:00:23.405 --> 00:00:29.405
+00:00:23.497 --> 00:00:29.657
 Use the front, top, and isometric camera buttons to snap cleanly back to canonical viewpoints.
 
 4
-00:00:29.909 --> 00:00:39.589
+00:00:30.164 --> 00:00:40.004
 Spotted a word? Just start typing. Troggle traces a live three dimensional path through the cube as each letter appears, turning green when it forms a valid word.
 
 5
-00:00:40.327 --> 00:00:46.087
+00:00:40.749 --> 00:00:46.349
 Submitting celebrates the path, adds the word to your found list, and updates your live score.
 
 6
-00:00:46.861 --> 00:00:52.621
+00:00:47.126 --> 00:00:52.966
 Next up, we will peel the cube apart and trace words by clicking letters directly in space.
 

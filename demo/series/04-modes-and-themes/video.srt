@@ -1,20 +1,20 @@
 1
-00:00:06,339 --> 00:00:14,179
+00:00:06,340 --> 00:00:14,340
 Open the settings lobby to tailor Troggle to any skill level, from compact three cubed sprints to massive six cubed puzzles.
 
 2
-00:00:15,050 --> 00:00:23,690
+00:00:15,197 --> 00:00:23,757
 Let us step up to a five by five by five cube with edge adjacency, restricting paths to eighteen neighbours for a sharper spatial challenge.
 
 3
-00:00:24,391 --> 00:00:32,151
+00:00:24,303 --> 00:00:32,303
 With one hundred twenty five letters in play, peeling the outer shell reveals the hidden interior core where deep bonus words live.
 
 4
-00:00:32,922 --> 00:00:43,322
+00:00:33,053 --> 00:00:43,533
 Troggle also ships with curated OKLCH themes. Tap the palette button to repaint the interface, three dimensional lighting, and glyph colors instantaneously.
 
 5
-00:00:45,937 --> 00:00:51,777
+00:00:46,184 --> 00:00:51,784
 Pick your size, share a Daily Cube seed with friends, and enjoy Boggle in three dimensions.
 
