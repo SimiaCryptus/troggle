@@ -4,7 +4,7 @@
  * Owns view state, computes per-cube targets and pushes them into the CubeField.
  */
 import { OPACITY } from './cubes.js';
-import { getTheme, readThemePaletteFromDOM } from '../../css/themes.js';
+import { readCubePaletteFromDOM } from '../color/palette.js';
 
 /**
  * Cubes are translucent glass on a dark background, so cube colours are tints
@@ -33,7 +33,9 @@ export class Effects {
     this.cubes = cubes;
     this.grid = cubes.grid;
     this.reducedMotion = reducedMotion;
-     this.palette = palette ? { ...palette } : { ...PALETTE };
+    this.palette = palette
+      ? { ...PALETTE, ...palette }
+      : { ...PALETTE, ...(readCubePaletteFromDOM() || {}) };
 
     this.peel = 0;
     this.peelTarget = 0;
@@ -46,17 +48,14 @@ export class Effects {
    setPalette(palette) {
      if (palette) this.palette = { ...this.palette, ...palette };
    }
-   setTheme(themeId, isLight) {
-     const t = getTheme(themeId);
-     const domPalette = readThemePaletteFromDOM(t);
-     if (domPalette) {
-       this.setPalette(domPalette);
-     } else if (t?.palette) {
-       this.setPalette(t.palette);
-     } else {
-       this.setPalette(PALETTE);
-     }
-   }
+  setTheme() {
+    const domPalette = readCubePaletteFromDOM();
+    if (domPalette) {
+      this.setPalette(domPalette);
+    } else {
+      this.setPalette(PALETTE);
+    }
+  }
 
 
   // ------------------------------------------------------------ controls

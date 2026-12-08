@@ -12,7 +12,7 @@ export const DEFAULTS = Object.freeze({
   reducedMotion: false,
   colorblind: false,
   sound: false,
-   theme: 'system',
+  theme: 'auto',
 });
 
 export function loadSettings() {
@@ -75,7 +75,7 @@ export function openLobby(settings, { onThemePreview } = {}) {
   size.value = String(settings.size);
   adjacency.value = settings.adjacency;
   duration.value = String(settings.duration);
-   if (theme) theme.value = settings.theme || 'system';
+  if (theme) theme.value = settings.theme || 'auto';
   reduced.checked = !!settings.reducedMotion;
   seed.value = '';
    const onThemeChange = () => {

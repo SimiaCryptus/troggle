@@ -8,7 +8,7 @@ import { CubeField } from './cubes.js';
 import { Effects } from './effects.js';
 import { PathLine } from './pathline.js';
 import { CameraControls } from './controls.js';
-import { getComputed3DColor } from '../../css/themes.js';
+import { readCubePaletteFromDOM } from '../color/palette.js';
 
 export class View {
   constructor(canvas, { reducedMotion = false } = {}) {
@@ -71,41 +71,33 @@ export class View {
     }
     this.cubes = new CubeField(grid);
     this.effects = new Effects(this.cubes, { reducedMotion: this.reducedMotion });
-     if (this.themeId) {
-       this.setTheme(this.themeId, this.isLight);
-     }
+    this.setTheme(this.themeId || 'mainMenu', this.isLight);
     this.block.add(this.cubes.group);
     this.setPath([], null);
     this.controls.snap('iso', 0);
     this.frame();
   }
-   setTheme(themeId, isLight) {
-     this.themeId = themeId;
-     this.isLight = isLight;
-     if (this.effects) {
-       this.effects.setTheme(themeId, isLight);
-     }
-     if (this.cubes) {
-      const haloColor = getComputed3DColor('--color-3d-halo', isLight ? 0xf8fafc : 0x0b1016);
-      this.cubes.setHaloColor(haloColor);
-     }
-     if (this.pathline && this.effects) {
-       this.pathline.setColor(this.effects.palette.selected);
-     }
-     if (this.hemiLight) {
-      const sky = getComputed3DColor('--color-3d-light-sky', isLight ? 0xffffff : 0xdfefff);
-      const ground = getComputed3DColor('--color-3d-light-ground', isLight ? 0xa0aec0 : 0x1b2430);
-       if (isLight) {
-        this.hemiLight.color.set(sky);
-        this.hemiLight.groundColor.set(ground);
-         this.hemiLight.intensity = 1.35;
-       } else {
-        this.hemiLight.color.set(sky);
-        this.hemiLight.groundColor.set(ground);
-         this.hemiLight.intensity = 1.15;
-       }
-     }
-   }
+
+  setTheme(themeId, isLight) {
+    this.themeId = themeId;
+    this.isLight = isLight;
+    const pal = readCubePaletteFromDOM();
+    if (this.effects) {
+      if (pal) this.effects.setPalette(pal);
+      else this.effects.setTheme(themeId, isLight);
+    }
+    if (this.cubes && pal) {
+      this.cubes.setHaloColor(pal.halo);
+    }
+    if (this.pathline && this.effects) {
+      this.pathline.setColor(this.effects.palette.selected);
+    }
+    if (this.hemiLight && pal) {
+      this.hemiLight.color.set(pal.lightSky);
+      this.hemiLight.groundColor.set(pal.lightGround);
+      this.hemiLight.intensity = isLight ? 1.35 : 1.15;
+    }
+  }
 
   frame() {
     if (!this.cubes) return;

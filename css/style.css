@@ -1,18 +1,33 @@
-@import './themes.css';
-
 :root {
-   --bg: var(--color-canvas, #0b1016);
-   --bg2: var(--color-surface-1, #141d28);
-   --fg: var(--color-text, #eef2f6);
-   --muted: var(--color-text-muted, #93a3b3);
-   --line: var(--color-border, #24313f);
-   --accent: var(--color-brand, #2ec4b6);
-   --accent2: var(--color-accent, #ffd166);
-   --warn: var(--color-warning, #ff9f1c);
-   --bad: var(--color-danger, #ef476f);
+  color-scheme: dark;
+  --bg: var(--color-canvas);
+  --bg2: var(--color-surface-1);
+  --fg: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --accent: var(--color-brand);
+  --accent2: var(--color-accent);
+  --warn: var(--color-warning);
+  --bad: var(--color-danger);
   --pad: 10px;
   --radius: 12px;
   font-synthesis: none;
+}
+
+[data-theme-scheme='dark'],
+[data-theme='mainMenu'],
+[data-theme='hardcoreMode'],
+[data-theme='synthwave'],
+[data-theme='hydroZone'],
+[data-theme='jungleBiome'] {
+  color-scheme: dark;
+}
+
+[data-theme-scheme='light'],
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'] {
+  color-scheme: light;
 }
 
 * {
@@ -96,7 +111,12 @@ body {
 .stage {
   position: relative;
   min-height: 0;
-   background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--color-surface-1, #1a2735) 75%, var(--bg)) 0%, var(--bg) 62%, var(--color-surface-2, #05080c) 100%);
+  background: radial-gradient(
+    120% 90% at 50% 20%,
+    color-mix(in oklab, var(--color-surface-1) 75%, var(--bg)) 0%,
+    var(--bg) 62%,
+    var(--color-surface-2) 100%
+  );
   touch-action: none;
 }
 #board {
@@ -112,7 +132,7 @@ body {
   place-content: center;
   justify-items: center;
   gap: 12px;
-   background: color-mix(in srgb, var(--bg) 75%, transparent);
+  background: color-mix(in oklab, var(--bg) 75%, transparent);
   backdrop-filter: blur(2px);
   z-index: 3;
   font-weight: 600;
@@ -127,7 +147,7 @@ body {
   font-size: clamp(4rem, 22vmin, 9rem);
   font-weight: 800;
   color: var(--fg);
-  text-shadow: 0 0 40px rgba(46, 196, 182, 0.5);
+  text-shadow: 0 0 40px color-mix(in oklab, var(--color-brand) 50%, transparent);
 }
 .spinner {
   width: 34px;
@@ -162,7 +182,7 @@ body {
 .icon-btn {
   appearance: none;
   border: 1px solid var(--line);
-   background: color-mix(in srgb, var(--bg2) 85%, transparent);
+  background: color-mix(in oklab, var(--bg2) 85%, transparent);
   color: var(--fg);
   border-radius: 999px;
   padding: 7px 11px;
@@ -176,7 +196,7 @@ body {
 }
 .tool[aria-pressed='true'] {
   background: var(--accent);
-   color: var(--color-on-brand, #04231f);
+  color: var(--color-on-accent);
   border-color: var(--accent);
   font-weight: 700;
 }
@@ -249,8 +269,8 @@ body {
   height: 30px;
   padding: 0 5px;
   border-radius: 7px;
-   background: var(--color-chip, #e9dcc3);
-   color: var(--color-chip-text, #241f1b);
+  background: var(--color-chip);
+  color: var(--color-chip-text);
   font-weight: 800;
   letter-spacing: 0.02em;
 }
@@ -289,7 +309,7 @@ body {
 }
 .icon-btn.mic[data-state='listening'] {
   background: var(--bad);
-  color: #fff;
+  color: var(--color-on-accent);
   animation: pulse 1.1s ease-in-out infinite;
 }
 .icon-btn.mic[data-state='error'] {
@@ -297,7 +317,7 @@ body {
 }
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 8px rgba(239, 71, 111, 0.22);
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-danger) 24%, transparent);
   }
 }
 
@@ -305,7 +325,7 @@ body {
 
 .found {
   border-top: 1px solid var(--line);
-   background: var(--color-surface-2, #0d141c);
+  background: var(--color-surface-2);
   max-height: 26dvh;
   overflow: auto;
 }
@@ -336,7 +356,7 @@ body {
   appearance: none;
   cursor: pointer;
   border: 1px solid var(--line);
-   background: var(--color-surface-1, #14202b);
+  background: var(--color-surface-1);
   color: var(--fg);
   border-radius: 999px;
   padding: 4px 9px;
@@ -375,19 +395,19 @@ body {
   font: 800 0.9rem inherit;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-   background: var(--color-surface-1, #1d2a37);
+  background: var(--color-surface-1);
   color: var(--fg);
   border: 1px solid var(--line);
   animation: rise 1.6s ease-out forwards;
 }
 .toast.good {
   background: var(--accent);
-   color: var(--color-on-brand, #04231f);
+  color: var(--color-on-accent);
   border-color: transparent;
 }
 .toast.warn {
   background: var(--warn);
-   color: var(--color-on-warning, #2a1a00);
+  color: var(--color-on-accent);
   border-color: transparent;
 }
 .toast.grey {
@@ -424,7 +444,7 @@ body {
   overflow: auto;
 }
 .sheet::backdrop {
-   background: color-mix(in srgb, var(--bg) 70%, transparent);
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
   backdrop-filter: blur(3px);
 }
 .sheet h2 {
@@ -453,7 +473,7 @@ body {
   display: block;
   width: 100%;
   margin-top: 4px;
-   background: var(--color-surface-2, #0d141c);
+  background: var(--color-surface-2);
   color: var(--fg);
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -472,13 +492,13 @@ body {
   font: 700 0.95rem inherit;
   border-radius: 999px;
   padding: 10px 16px;
-   background: var(--color-surface-1, #1d2a37);
+  background: var(--color-surface-1);
   color: var(--fg);
   border: 1px solid var(--line);
 }
 .row button.primary {
   background: var(--accent);
-   color: var(--color-on-brand, #04231f);
+  color: var(--color-on-accent);
   border-color: transparent;
 }
 .row button.ghost {

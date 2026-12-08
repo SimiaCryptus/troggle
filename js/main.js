@@ -20,7 +20,8 @@ import { Hud } from './ui/hud.js';
 import { toast } from './ui/toasts.js';
 import { showResults } from './ui/results.js';
 import { loadSettings, saveSettings, recordRound, openLobby } from './ui/settings.js';
-import { THEMES, getTheme, applyTheme } from '../css/themes.js';
+import { themes, applyTheme } from '../themes.js';
+import { createThemeSync } from './color/themeSync.js';
 
 const canvas = document.getElementById('board');
 const settings = loadSettings();
@@ -41,28 +42,73 @@ let hintTimer = null;
 
 view.start();
 // ------------------------------------------------------------------ themes
-function setAppTheme(themeId) {
-   settings.theme = themeId;
-   saveSettings(settings);
-   const { isLight } = applyTheme(themeId);
-   view.setTheme(themeId, isLight);
-   const select = document.getElementById('set-theme');
-   if (select && select.value !== themeId) select.value = themeId;
+
+function populateThemeSelect() {
+  const select = document.getElementById('set-theme');
+  if (!select) return;
+  select.innerHTML = '';
+  const autoOpt = document.createElement('option');
+  autoOpt.value = 'auto';
+  autoOpt.textContent = 'Auto (System)';
+  select.appendChild(autoOpt);
+  for (const t of themes) {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = t.label;
+    select.appendChild(opt);
+  }
 }
+populateThemeSelect();
+
+// Migrate legacy theme stored inside troggle.settings JSON when cognotik:theme is absent
+try {
+  if (
+    !localStorage.getItem('cognotik:theme') &&
+    settings.theme &&
+    settings.theme !== 'system' &&
+    settings.theme !== 'auto'
+  ) {
+    localStorage.setItem('troggle.legacyTheme', settings.theme);
+    const cleaned = { ...settings };
+    delete cleaned.theme;
+    saveSettings(cleaned);
+  }
+} catch {
+  /* storage unavailable */
+}
+
+const themeSync = createThemeSync({
+  gameId: 'troggle',
+  themes,
+  legacyStorageKeys: ['troggle.legacyTheme', 'troggle-theme'],
+  onApply(themeId, info) {
+    applyTheme(themeId);
+    const entry = themes.find((t) => t.id === themeId);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && entry?.swatches?.canvas) {
+      metaTheme.content = entry.swatches.canvas;
+    }
+    view.setTheme(themeId, info.scheme === 'light');
+    settings.theme = info.choice;
+    const select = document.getElementById('set-theme');
+    if (select && select.value !== info.choice) {
+      select.value = select.querySelector(`option[value="${info.choice}"]`)
+        ? info.choice
+        : themeId;
+    }
+  },
+});
+
 function cycleTheme() {
-   const idx = THEMES.findIndex((t) => t.id === settings.theme);
-   const next = THEMES[(idx + 1) % THEMES.length];
-   setAppTheme(next.id);
-   toast(`${next.icon} ${next.name}`, 'grey');
+  const order = ['auto', ...themes.map((t) => t.id)];
+  const current = themeSync.getChoice();
+  const idx = order.indexOf(current);
+  const nextId = order[(idx + 1) % order.length];
+  themeSync.select(nextId);
+  const entry = themes.find((t) => t.id === nextId);
+  toast(entry ? entry.label : 'Auto (System)', 'grey');
 }
-setAppTheme(settings.theme || 'system');
-if (window.matchMedia) {
-   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
-     if (!settings.theme || settings.theme === 'system' || settings.theme === 'auto') {
-       setAppTheme('system');
-     }
-   });
-}
+
 document.getElementById('btn-theme')?.addEventListener('click', cycleTheme);
 
 // ------------------------------------------------------------------ board
@@ -471,17 +517,19 @@ window.addEventListener('keydown', (e) => {
 // ------------------------------------------------------------------- lobby
 
 async function lobby() {
-   const choice = await openLobby(settings, {
-     onThemePreview: (themeId) => setAppTheme(themeId),
-   });
+  settings.theme = themeSync.getChoice();
+  const choice = await openLobby(settings, {
+    onThemePreview: (themeId) => themeSync.select(themeId),
+  });
   if (!choice) return;
-   if (choice.settings) {
-     if (choice.settings.theme !== settings.theme) {
-       setAppTheme(choice.settings.theme);
-     }
-     Object.assign(settings, choice.settings);
-     saveSettings(settings);
-   }
+  if (choice.settings) {
+    if (choice.settings.theme && choice.settings.theme !== themeSync.getChoice()) {
+      themeSync.select(choice.settings.theme);
+    }
+    const { theme: _ignoredTheme, ...rest } = choice.settings;
+    Object.assign(settings, rest);
+    saveSettings(rest);
+  }
   if (choice.action === 'daily') {
     const seed = dailySeed(new Date(), settings.size, settings.adjacency);
     await newRound({ seed });

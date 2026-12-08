@@ -5,6 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   }
 }

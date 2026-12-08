@@ -3,9 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1016" />
+    <meta name="theme-color" content="#090d15" />
     <title>Troggle — Tridimensional Boggle</title>
-     <link rel="stylesheet" href="css/themes.css" />
+    <script>
+      (() => {
+        try {
+          const override = localStorage.getItem('cognotik:theme:game:troggle');
+          const choice =
+            new URLSearchParams(location.search).get('theme') ||
+            override ||
+            localStorage.getItem('cognotik:theme') ||
+            'auto';
+          const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+          const aliases = {
+            dark: 'mainMenu',
+            slate: 'mainMenu',
+            midnight: 'mainMenu',
+            cosmic: 'mainMenu',
+            light: 'newGame',
+            paper: 'newGame',
+            ivory: 'newGame',
+            classic: 'newGame',
+            highContrast: 'hardcoreMode',
+            contrast: 'hardcoreMode',
+            blueprint: 'hydroZone',
+            aegean: 'hydroZone',
+            nile: 'hydroZone',
+            forest: 'jungleBiome',
+            emeraldCavern: 'jungleBiome',
+            amazonia: 'jungleBiome',
+            terracotta: 'questLog',
+            ochrePaper: 'questLog',
+            matcha: 'powerUp',
+            solarpunk: 'powerUp',
+            neon: 'synthwave',
+            vaporwave: 'synthwave',
+            saveRoom: 'hydroZone',
+            voidRunner: 'mainMenu',
+            finalBoss: 'synthwave',
+            lavaLevel: 'synthwave',
+            rainbowRoad: 'questLog',
+          };
+          const lightSet = new Set(['newGame', 'questLog', 'powerUp', 'rainbowRoad']);
+          const raw =
+            choice === 'auto' || choice === 'system' ? (dark ? 'mainMenu' : 'newGame') : choice;
+          const resolved = aliases[raw] || raw;
+          const root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.dataset.themeChoice = choice === 'system' ? 'auto' : choice;
+          root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+        } catch (_) {
+          document.documentElement.setAttribute('data-theme', 'mainMenu');
+          document.documentElement.dataset.themeScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="css/style.css" />
     <style>
       .res-missed-details {
@@ -181,17 +234,12 @@
             <option value="600">10 min</option>
           </select>
         </label>
-       <label
-         >Theme
-         <select id="set-theme">
-           <option value="system">Auto (System)</option>
-           <option value="dark">Point-CAD Dark</option>
-           <option value="light">Point-CAD Light</option>
-           <option value="midnight">Troggle Midnight</option>
-           <option value="synthwave">Synthwave 80s</option>
-           <option value="forest">Nordic Forest</option>
-         </select>
-       </label>
+        <label
+          >Theme
+          <select id="set-theme">
+            <option value="auto">Auto (System)</option>
+          </select>
+        </label>
 
         <label class="check"> <input id="set-reduced" type="checkbox" /> Reduce motion </label>
 
