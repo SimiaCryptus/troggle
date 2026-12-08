@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-peel-and-click",
+  "title": "Episode 2 — Peeling Layers & Clicking Paths",
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-08T14:36:00.464Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Peel layers apart, click 3D letter paths, and use hints",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Cube peeled to 65%, separating layers so interior letters are clearly visible.",
+          "imageRelPath": "screenshots/01-peeled-cube.png",
+          "alt": "Cube peeled to 65%, separating layers so interior letters are clearly visible."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Word \"EXPER\" traced by clicking 3D cubes directly and submitted.",
+          "imageRelPath": "screenshots/02-clicked-word-scored.png",
+          "alt": "Word \"EXPER\" traced by clicking 3D cubes directly and submitted."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner.",
+          "imageRelPath": "screenshots/03-hint-spotlight.png",
+          "alt": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner."
+        }
+      ],
+      "durationMs": 14429
+    }
+  ]
+}

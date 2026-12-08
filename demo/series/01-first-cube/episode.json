@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-first-cube",
+  "title": "Episode 1 — Welcome to the 3D Cube",
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-08T14:35:45.880Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Explore the 3D cube, orbit camera, and type words",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD.",
+          "imageRelPath": "screenshots/01-initial-cube.png",
+          "alt": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cube orbited freely to inspect letters along the side and rear layers.",
+          "imageRelPath": "screenshots/02-orbited-cube.png",
+          "alt": "Cube orbited freely to inspect letters along the side and rear layers."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live 3D path preview illuminated while typing \"EILEEN\".",
+          "imageRelPath": "screenshots/03-live-typed-path.png",
+          "alt": "Live 3D path preview illuminated while typing \"EILEEN\"."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Two words scored and recorded in the Found list with live score update.",
+          "imageRelPath": "screenshots/04-words-found.png",
+          "alt": "Two words scored and recorded in the Found list with live score update."
+        }
+      ],
+      "durationMs": 24125
+    }
+  ]
+}

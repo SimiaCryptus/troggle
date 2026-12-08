@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-scoring-and-results",
+  "title": "Episode 3 — 3D Scoring, Replays & Results",
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-08T14:36:14.710Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Score volumetric 3D words, replay paths, and inspect results",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED).",
+          "imageRelPath": "screenshots/01-volumetric-scoring.png",
+          "alt": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Replaying a found word illuminates its 3D pathline and letter chips.",
+          "imageRelPath": "screenshots/02-path-replay.png",
+          "alt": "Replaying a found word illuminates its 3D pathline and letter chips."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-round Results dialog showing total points, best word, and round stats.",
+          "imageRelPath": "screenshots/03-results-summary.png",
+          "alt": "End-of-round Results dialog showing total points, best word, and round stats."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Expanded Missed Words list revealing top-scoring words left on the cube.",
+          "imageRelPath": "screenshots/04-missed-words.png",
+          "alt": "Expanded Missed Words list revealing top-scoring words left on the cube."
+        }
+      ],
+      "durationMs": 14099
+    }
+  ]
+}

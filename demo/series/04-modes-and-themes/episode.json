@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-modes-and-themes",
+  "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-08T14:36:36.230Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Configure 5³ cube, adjacency modes, and cycle OKLCH themes",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
+          "imageRelPath": "screenshots/01-lobby-settings.png",
+          "alt": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
+          "imageRelPath": "screenshots/02-five-cubed-peeled.png",
+          "alt": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
+          "imageRelPath": "screenshots/03-synthwave-theme.png",
+          "alt": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Nordic Forest theme with earthy moss greens and warm amber accents.",
+          "imageRelPath": "screenshots/04-forest-theme.png",
+          "alt": "Nordic Forest theme with earthy moss greens and warm amber accents."
+        }
+      ],
+      "durationMs": 21371
+    }
+  ]
+}

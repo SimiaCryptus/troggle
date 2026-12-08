@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-08T14:36:36.740Z",
+  "episodes": [
+    {
+      "slug": "01-first-cube",
+      "title": "Episode 1 — Welcome to the 3D Cube",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-peel-and-click",
+      "title": "Episode 2 — Peeling Layers & Clicking Paths",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-scoring-and-results",
+      "title": "Episode 3 — 3D Scoring, Replays & Results",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-modes-and-themes",
+      "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}
