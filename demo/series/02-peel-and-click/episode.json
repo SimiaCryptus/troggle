@@ -3,7 +3,7 @@
   "slug": "02-peel-and-click",
   "title": "Episode 2 — Peeling Layers & Clicking Paths",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T14:36:00.464Z",
+  "generatedAt": "2026-12-08T15:37:51.137Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 3
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 50.84,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Peel layers apart, click 3D letter paths, and use hints",
@@ -25,9 +35,9 @@
         },
         {
           "kind": "screenshot",
-          "text": "Word \"EXPER\" traced by clicking 3D cubes directly and submitted.",
+          "text": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted.",
           "imageRelPath": "screenshots/02-clicked-word-scored.png",
-          "alt": "Word \"EXPER\" traced by clicking 3D cubes directly and submitted."
+          "alt": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted."
         },
         {
           "kind": "screenshot",
@@ -36,7 +46,7 @@
           "alt": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner."
         }
       ],
-      "durationMs": 14429
+      "durationMs": 50437
     }
   ]
 }

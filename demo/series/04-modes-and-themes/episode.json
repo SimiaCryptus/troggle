@@ -3,7 +3,7 @@
   "slug": "04-modes-and-themes",
   "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T14:36:36.230Z",
+  "generatedAt": "2026-12-08T15:40:06.182Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 56.76,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 4: Configure 5³ cube, adjacency modes, and cycle OKLCH themes",
@@ -42,7 +52,7 @@
           "alt": "Nordic Forest theme with earthy moss greens and warm amber accents."
         }
       ],
-      "durationMs": 21371
+      "durationMs": 56389
     }
   ]
 }

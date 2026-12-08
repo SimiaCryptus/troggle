@@ -3,7 +3,7 @@
   "slug": "03-scoring-and-results",
   "title": "Episode 3 — 3D Scoring, Replays & Results",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T14:36:14.710Z",
+  "generatedAt": "2026-12-08T15:39:03.838Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 66.6,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Score volumetric 3D words, replay paths, and inspect results",
@@ -42,7 +52,7 @@
           "alt": "Expanded Missed Words list revealing top-scoring words left on the cube."
         }
       ],
-      "durationMs": 14099
+      "durationMs": 66225
     }
   ]
 }
