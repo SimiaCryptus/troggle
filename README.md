@@ -1,90 +1,89 @@
-# Troggle — Boggle in a Cube
+# Troggle
+
+**Classic Boggle lifted into three dimensions — rotate, peel, and trace words through a floating cube of letters.**
 
 ## What is this?
 
 You know Boggle: a tray of sixteen lettered dice, shaken and dropped into a
 4×4 grid, and a couple of minutes to find as many words as you can by tracing
 a path from letter to letter. Troggle takes that same idea and lifts it into
-the third dimension. Instead of a flat grid, you're looking at a cube — a
-block of letters stacked in layers, 4×4×4 up to 6×6×6 — floating in space.
-Words are still found by walking from one letter to a neighbouring one, but
-now "neighbouring" can mean up, down, forward, back, or even diagonally
-through the middle of the block. Half the word you're hunting for might be
-hiding on the far side of the cube, behind letters you can currently see.
+the third dimension. Instead of a flat tray, you're looking at a solid cube of
+letters — stacked in layers from 3×3×3 up to 6×6×6 — floating in space.
 
-There's no build step, no account, nothing to install — you open a page and
-a glowing cube of letters appears, ready to be spun around, peered into, and
-picked apart.
+Words are still found by walking from one letter to a neighbouring one without
+reusing a cube, but now "neighbouring" can mean up, down, forward, back, or
+even diagonally through the middle of the block. Half the word you're hunting
+for might be hiding on the far side of the cube, behind letters you can
+currently see, waiting to be uncovered as you spin and peel the block apart.
 
-## The idea in a bit more depth
+Scoring rewards both vocabulary and 3D thinking: longer words score more, as
+in classic Boggle, and you earn extra bonuses for paths that genuinely use the
+depth of the cube — crossing several layers, spanning all three axes, or
+snaking through the hidden interior letters that are hardest to spot in the
+first place. Finding "CAT" on the front face is fine; finding a seven-letter
+word that weaves from one corner through the dead centre and out the other
+side is the whole point.
 
-Ordinary Boggle is a solved problem for your eyes: you can see the whole
-board at once. The entire design challenge of Troggle is that you _can't_ —
-a 6-cube-wide block hides a 4-cube-wide block inside it, and that inner block
-hides its own words just as well as the outer shell does. So the game is
-really two puzzles layered on top of each other:
+## The idea in brief
 
-1. The word puzzle — the same one you already know from Boggle.
-2. The _seeing_ puzzle — how do you even perceive a word path that curls
-   through the inside of a solid block of letters?
+Ordinary Boggle is a solved problem for your eyes: you can see the whole board
+at once. The entire design challenge of Troggle is that you _can't_ — a
+6×6×6 cube hides a 4×4×4 block inside it, and that inner block hides its own
+words just as well as the outer shell does. So the game is really two puzzles
+layered on top of each other: the word puzzle you already know, and the
+_seeing_ puzzle of perceiving a path curling through a solid volume.
 
-Troggle's answer to the second puzzle is a handful of simple tools rather
-than one clever trick: you can rotate the cube freely with a drag of the
-mouse or finger, you can "peel" it apart with a slider so the outer layers
-slide away from the centre, and once you start spelling a word, every letter
-that isn't a legal next step quietly dims out of your way, leaving a trail
-of bright candidates to follow. None of these are complicated to use, but
-together they make an otherwise-impossible 3D word search feel manageable —
-sometimes even meditative, in the way that untangling a knot is.
-
-You can play by tapping or clicking letters in sequence, by simply typing
-the word you've spotted (the cube will light up a path for it as you type,
-which doubles as a little tutorial in how the game reads adjacency), or, on
-supported browsers, by speaking words aloud and letting speech recognition
-transcribe them. All three methods score identically — use whichever fits
-how you think.
-
-Scoring rewards exactly the thing that makes this game different from its
-flat ancestor: longer words score more, as in classic Boggle, but there are
-extra points for paths that genuinely use the depth of the cube — crossing
-several layers, spanning all three axes, or staying entirely within the
-hidden interior letters that are hardest to spot in the first place. Finding
-"CAT" is fine. Finding a seven-letter word that snakes from one corner of
-the cube through its dead centre and out the other side is the whole point.
+Troggle's answer to the seeing puzzle is a handful of simple tools rather than
+one clever trick. You can rotate the cube freely with a drag of the mouse or
+finger, slide the **peel** control so the outer layers pull away from the
+centre, and watch every illegal cube quietly dim out of your way as soon as
+you start spelling a word, leaving a bright trail of legal candidates to
+follow. Together they make an otherwise-impossible 3D word search feel
+manageable — sometimes even meditative, like untangling a knot.
 
 ## Why it's interesting
 
-Word games are usually a test of vocabulary layered on a very simple visual
-task — glancing across a flat grid costs you almost nothing. Troggle removes
-that assumption. It asks: what happens to a familiar puzzle when the easy
-part (seeing the board) suddenly becomes hard, and the game has to grow new
-tools just to stay playable? The peel slider, the dimming trail, the
-live-typed path preview — none of these exist in ordinary Boggle because
-they don't need to. Here they're the actual heart of the design.
-
-It's also a small case study in taking a well-understood game and asking
-"what if this had one more dimension?" — a question that tends to be more
-interesting than it sounds, because it doesn't just add difficulty, it
-changes what "adjacent" even means, how you generate a fair board, and how
-you reward a player for using the extra space well rather than ignoring it.
+- **Seeing the board becomes part of the puzzle.** The peel slider, the dimming
+  candidate trail, and the live-typed path preview don't exist in flat Boggle
+  because they don't need to. Here they are the heart of the design, turning a
+  dense block of letters into something tactile and readable.
+- **Three ways to play, one shared score.** Tap or click letters in sequence on
+  the cube, type the word you've spotted to watch its path light up in real
+  time (green for a valid word, amber for a path on the cube), or speak words
+  aloud on supported browsers with voice input. All three score identically.
+- **Depth-aware bonuses.** Paths that climb across multiple layers, span all
+  three axes (`◆3D`), or reach into the hidden interior (`★deep`) award extra
+  points, encouraging you to explore the volume rather than skimming the surface.
+- **Tunable geometry and fair boards.** Switch between 3³, 4³, 5³, and 6³ cubes
+  and choose **corner** (26 neighbours), **edge** (18 neighbours), or **face**
+  (6 neighbours) adjacency. Every generated cube passes a vowel-distribution
+  and word-count quality gate so no round is a dud.
 
 ## Who might enjoy this
 
-- Anyone who likes Boggle, Scrabble, or word-search puzzles and wants
-  something with a genuinely different shape to it, not just a harder grid.
-- People who enjoy fiddly spatial puzzles — rotating, slicing, and peeling
-  something apart to understand its structure — even outside of word games.
-- Players who like a bit of everything: this is one of the few word games
-  where you can plausibly play with your voice, your fingers, or a keyboard
-  cursor, and it works reasonably well however you approach it.
-- Anyone curious about game design as an exercise in translation — taking a
-  classic mechanic and rebuilding just enough new furniture around it (here,
-  mostly ways of _seeing_) to let it survive the jump to three dimensions.
-- Casual players looking for a quick, timed, no-stakes brain-warmer: round
-  lengths run from a minute and a half to ten minutes, and a shareable
-  "Daily Cube" seed means everyone can compare notes on the same board.
+- Fans of Boggle, Scrabble, or word-search puzzles who want something with a
+  genuinely different spatial shape, not just a bigger grid.
+- Players who enjoy tactile 3D puzzles — rotating, slicing, and peeling a
+  structure apart to understand how its pieces connect.
+- Anyone curious about game design as translation — taking a familiar classic
+  and adding just enough new tools for _seeing_ so it thrives in 3D.
+- Quick-session players looking for a timed brain-warmer (90 seconds to 10
+  minutes, or unlimited relaxed play) or a shared **Daily Cube** everyone can
+  compare scores on.
 
-No prior 3D-game experience is needed — the controls are deliberately kept
-to "drag to look around, tap or type to play." If you've ever shaken a box
-of letter dice, you already know what to do here; the cube just asks you to
-look a little harder before you start finding words.
+## Playing a game
+
+Drag on the canvas to orbit the cube, scroll or pinch to zoom, and use the
+**peel** slider (or press `X`) to spread layers apart and peer into the core.
+Click or tap adjacent letters to spell a word, type directly on your keyboard
+(`Enter` to submit, `Esc` to clear), or tap the microphone button to speak
+words aloud. Quick camera buttons (`1` front, `2` top, `3` iso), `H` for a
+hint, `T` to cycle themes, and `M` for the settings menu keep everything within
+reach.
+
+Open the menu (`☰`) to pick cube size (3³–6³), adjacency (`corner`, `edge`, or
+`face`), round length (`90 s` to `10 min`, or `Unlimited`), a custom seed, or
+today's **Daily Cube**. Your active board settings and seed live in the page
+URL, so any setup can be bookmarked or shared directly with a friend. There's
+nothing to install and no account required — everything runs natively in the
+browser.

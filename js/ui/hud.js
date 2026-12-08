@@ -70,7 +70,7 @@ export class Hud {
   // ---------------------------------------------------------------- board
 
   setBoard(board) {
-    this.title.textContent = `Troggle ${board.size}³`;
+    this.title.textContent = `${board.size}³ · ${board.adjacency}`;
     this.setPeel(0);
     this.hintLine.textContent = `${board.minWordLength}+ letters · tap letters to spell · peel to see inside`;
   }

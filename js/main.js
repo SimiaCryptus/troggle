@@ -9,6 +9,7 @@ import { Selection } from './core/selection.js';
 import { Grid } from './core/grid.js';
 import { findPath } from './core/solver.js';
 import { encodeSeed, parseSeed, dailySeed, defaultMinWordLength } from './core/board.js';
+import { hexToSeed, seedToHex } from './core/rng.js';
 import { requestBoard } from './core/boardsource.js';
 
 import { View } from './view/renderer.js';
@@ -19,12 +20,87 @@ import { Speech, variantsFor } from './input/speech.js';
 import { Hud } from './ui/hud.js';
 import { toast } from './ui/toasts.js';
 import { showResults } from './ui/results.js';
-import { loadSettings, saveSettings, recordRound, openLobby } from './ui/settings.js';
+import { DEFAULTS, loadSettings, saveSettings, recordRound, openLobby } from './ui/settings.js';
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
+
+const VALID_DURATIONS = new Set([0, 90, 180, 300, 600]);
+const urlSettings = createUrlSettings({
+  schema: {
+    size: {
+      default: DEFAULTS.size,
+      parse: parsers.int(3, 6, DEFAULTS.size),
+    },
+    adjacency: {
+      default: DEFAULTS.adjacency,
+      parse: parsers.enumOf(['corner', 'edge', 'face'], DEFAULTS.adjacency),
+    },
+    duration: {
+      default: DEFAULTS.duration,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return VALID_DURATIONS.has(n) ? n : DEFAULTS.duration;
+      },
+    },
+    seed: {
+      default: '',
+      parse: (raw) => {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return '';
+        if (parseSeed(trimmed)) return trimmed;
+        const num = hexToSeed(trimmed);
+        return num === null ? '' : seedToHex(num);
+      },
+    },
+  },
+});
+
+function resolveUrlState(rawUrl) {
+  let size = rawUrl.size;
+  let adjacency = rawUrl.adjacency;
+  let seedNum = undefined;
+  let urlSeed = '';
+  if (rawUrl.seed) {
+    const parsed = parseSeed(rawUrl.seed);
+    if (parsed) {
+      size = parsed.size;
+      adjacency = parsed.adjacency;
+      seedNum = parsed.seed;
+      urlSeed = encodeSeed(parsed);
+    } else {
+      const num = hexToSeed(rawUrl.seed);
+      if (num !== null) {
+        seedNum = num;
+        urlSeed = seedToHex(num);
+      }
+    }
+  }
+  return { size, adjacency, duration: rawUrl.duration, seed: seedNum, urlSeed };
+}
 
 const canvas = document.getElementById('board');
 const settings = loadSettings();
+let bootSeed = undefined;
+let activeUrlSeed = '';
+if (urlSettings.hasAny()) {
+  const fromUrl = resolveUrlState(urlSettings.read());
+  settings.size = fromUrl.size;
+  settings.adjacency = fromUrl.adjacency;
+  settings.duration = fromUrl.duration;
+  bootSeed = fromUrl.seed;
+  activeUrlSeed = fromUrl.urlSeed;
+}
+
+function syncUrl(seedValue = '') {
+  activeUrlSeed = seedValue || '';
+  urlSettings.write({
+    size: settings.size,
+    adjacency: settings.adjacency,
+    duration: settings.duration,
+    seed: activeUrlSeed,
+  });
+}
 const prefersReduced =
   settings.reducedMotion ||
   (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -114,6 +190,13 @@ document.getElementById('btn-theme')?.addEventListener('click', cycleTheme);
 // ------------------------------------------------------------------ board
 
 async function newRound(opts = {}) {
+  if (opts.size != null) settings.size = opts.size;
+  if (opts.adjacency != null) settings.adjacency = opts.adjacency;
+  if (opts.syncUrl !== false) {
+    const nextUrlSeed =
+      opts.urlSeed !== undefined ? opts.urlSeed : opts.seed != null ? seedToHex(opts.seed) : '';
+    syncUrl(nextUrlSeed);
+  }
   hud.setLoading(true, 'Rolling the cube…');
   hud.reset();
   view.setPath([], null);
@@ -535,16 +618,35 @@ async function lobby() {
     await newRound({ seed });
   } else if (choice.action === 'play') {
     const parsed = choice.seedString ? parseSeed(choice.seedString) : null;
-    await newRound(parsed ?? {});
+    if (parsed) {
+      settings.size = parsed.size;
+      settings.adjacency = parsed.adjacency;
+      saveSettings({ ...settings });
+      await newRound({ ...parsed, urlSeed: encodeSeed(parsed) });
+    } else {
+      await newRound({ urlSeed: '' });
+    }
+  } else {
+    game.duration = settings.duration;
+    syncUrl(activeUrlSeed);
   }
 }
 
 document.getElementById('btn-menu').addEventListener('click', lobby);
 
+urlSettings.onNavigate((rawUrl) => {
+  const fromUrl = resolveUrlState(rawUrl);
+  settings.size = fromUrl.size;
+  settings.adjacency = fromUrl.adjacency;
+  settings.duration = fromUrl.duration;
+  activeUrlSeed = fromUrl.urlSeed;
+  newRound({ seed: fromUrl.seed, urlSeed: fromUrl.urlSeed, syncUrl: false });
+});
+
 // ------------------------------------------------------------------- boot
 
 hud.setState(STATE.LOBBY);
-newRound();
+newRound({ seed: bootSeed, urlSeed: activeUrlSeed });
 
 // Expose a tiny handle for debugging / the console.
 Object.assign(globalThis, {
