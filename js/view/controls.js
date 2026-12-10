@@ -33,6 +33,8 @@ export class CameraControls {
     this._vTheta = 0;
     this._vPhi = 0;
     this._tween = null;
+    this.locked2D = false;
+    this._lastTrace = null;
     this._pointers = new Map();
     this._mode = null;
     this._down = { x: 0, y: 0, index: null, moved: false };
@@ -46,7 +48,9 @@ export class CameraControls {
       up: (e) => this._onUp(e),
       wheel: (e) => this._onWheel(e),
       menu: (e) => e.preventDefault(),
-      dbl: () => this.snap('iso'),
+      dbl: () => {
+        if (!this.locked2D) this.snap('iso');
+      },
     };
     dom.addEventListener('pointerdown', this._bound.down);
     dom.addEventListener('pointermove', this._bound.move);
@@ -57,12 +61,41 @@ export class CameraControls {
     dom.addEventListener('dblclick', this._bound.dbl);
   }
 
+  setLocked2D(locked) {
+    this.locked2D = !!locked;
+    this._vTheta = 0;
+    this._vPhi = 0;
+    this._tween = null;
+    this._mode = null;
+    this._lastTrace = null;
+    if (this.locked2D) {
+      this.theta = 0;
+      this.phi = HALF_PI;
+      this.target.set(0, 0, 0);
+    }
+  }
+
   // -------------------------------------------------------------- gestures
 
   _onDown(e) {
     this._tween = null;
     this.dom.setPointerCapture?.(e.pointerId);
     this._pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (this.locked2D) {
+      if (this._pointers.size === 1 && e.button === 0) {
+        const hit = this.hooks.hitTest?.(e.clientX, e.clientY) ?? null;
+        this._down = { x: e.clientX, y: e.clientY, index: hit, moved: false };
+        this._lastTrace = hit;
+        if (hit != null) {
+          this._mode = 'trace';
+          this.hooks.onTap?.(hit);
+        } else {
+          this._mode = 'empty';
+        }
+      }
+      return;
+    }
 
     if (this._pointers.size === 1) {
       this._down = { x: e.clientX, y: e.clientY, index: null, moved: false };
@@ -88,6 +121,19 @@ export class CameraControls {
     const dy = e.clientY - p.y;
     p.x = e.clientX;
     p.y = e.clientY;
+
+    if (this.locked2D) {
+      const far = Math.hypot(e.clientX - this._down.x, e.clientY - this._down.y) > DRAG_PX;
+      if (far) this._down.moved = true;
+      if (this._mode === 'trace') {
+        const hit = this.hooks.hitTest?.(e.clientX, e.clientY) ?? null;
+        if (hit != null && hit !== this._lastTrace) {
+          this._lastTrace = hit;
+          this.hooks.onDragTile?.(hit);
+        }
+      }
+      return;
+    }
 
     if (this._mode === 'pinch' && this._pointers.size >= 2) {
       const [a, b] = [...this._pointers.values()];
@@ -120,6 +166,15 @@ export class CameraControls {
     this.dom.releasePointerCapture?.(e.pointerId);
     if (this._pointers.size > 0) return;
 
+    if (this.locked2D) {
+      if (this._mode === 'empty' && !this._down.moved) {
+        this.hooks.onTapEmpty?.();
+      }
+      this._mode = null;
+      this._lastTrace = null;
+      return;
+    }
+
     if (this._mode === 'select') {
       if (!this._down.moved && this._down.index != null) this.hooks.onTap?.(this._down.index);
     } else if ((this._mode === 'orbit' || this._mode === 'pan') && !this._down.moved) {
@@ -129,6 +184,7 @@ export class CameraControls {
   }
 
   _onWheel(e) {
+    if (this.locked2D) return;
     e.preventDefault();
     this.dolly(Math.exp(e.deltaY * 0.0012));
   }
@@ -156,10 +212,12 @@ export class CameraControls {
 
   /** 400 ms eased tween to a canned viewpoint (§5.4). */
   snap(which = 'iso', ms = 400) {
+    if (this.locked2D && which !== 'classic') return;
     const goals = {
       front: { theta: Math.PI * 0.5, phi: HALF_PI },
       top: { theta: Math.PI * 0.5, phi: 0.12 },
       iso: { theta: Math.PI * 0.25, phi: Math.PI * 0.36 },
+      classic: { theta: 0, phi: HALF_PI },
     };
     const goal = goals[which] ?? goals.iso;
     if (this.reducedMotion || ms <= 0) {

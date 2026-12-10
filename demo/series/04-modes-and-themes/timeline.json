@@ -3,8 +3,8 @@
   "slug": "04-modes-and-themes",
   "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T15:40:06.180Z",
-  "clockOriginEpochMs": 1796744343954,
+  "generatedAt": "2026-12-10T20:35:51.352Z",
+  "clockOriginEpochMs": 1796934889023,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 56760,
-    "rawVideoDurationMs": 56240
+    "durationMs": 56880,
+    "rawVideoDurationMs": 56360
   },
   "segments": {
     "introSplash": {
       "startMs": 3,
-      "endMs": 2511,
-      "durationMs": 2508,
+      "endMs": 2494,
+      "durationMs": 2491,
       "label": "Cube Sizes, Adjacency & Themes"
     },
     "gameplay": {
-      "startMs": 2511,
-      "endMs": 52431,
-      "durationMs": 49920,
+      "startMs": 2494,
+      "endMs": 52527,
+      "durationMs": 50033,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 52431,
-      "endMs": 56313,
-      "durationMs": 3882,
+      "startMs": 52527,
+      "endMs": 56426,
+      "durationMs": 3899,
       "label": "Explore Troggle · Tridimensional Boggle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Configure 5³ cube, adjacency modes, and cycle OKLCH themes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 56314,
-        "durationMs": 56389
+        "endMs": 56427,
+        "durationMs": 56493
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Cube Sizes, Adjacency & Themes",
       "startMs": 3,
-      "endMs": 2511,
+      "endMs": 2494,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 167.2,
+        "y": 313.7,
+        "width": 1105.6,
+        "height": 403.5,
+        "normX": 0.1161,
+        "normY": 0.3137,
+        "normWidth": 0.7678,
+        "normHeight": 0.4035
       },
       "data": {
         "badge": "Episode 4",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2508
+      "durationMs": 2491
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 6414,
-      "endMs": 14414,
+      "startMs": 6641,
+      "endMs": 14641,
       "durationMs": 8000,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "click",
       "label": "btn-menu",
-      "startMs": 7293,
-      "endMs": 7936,
+      "startMs": 7509,
+      "endMs": 8149,
       "point": {
         "x": 1408.8,
         "y": 25.2,
@@ -114,21 +114,21 @@
         "tag": "button",
         "id": "btn-menu",
         "className": "icon-btn",
-        "ariaLabel": "Menu",
+        "ariaLabel": "Settings",
         "text": "☰"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 6414
+        "glideStartMs": 6641
       },
       "id": 3,
-      "durationMs": 643
+      "durationMs": 640
     },
     {
       "kind": "screenshot",
       "label": "lobby-settings",
-      "startMs": 14876,
-      "endMs": 15153,
+      "startMs": 15101,
+      "endMs": 15409,
       "data": {
         "slug": "lobby-settings",
         "narrative": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
@@ -136,13 +136,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 277
+      "durationMs": 308
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15153,
-      "endMs": 23713,
+      "startMs": 15409,
+      "endMs": 23969,
       "durationMs": 8560,
       "data": {
         "cueIndex": 2,
@@ -155,21 +155,21 @@
     {
       "kind": "select",
       "label": "set-size",
-      "startMs": 15153,
-      "endMs": 17067,
+      "startMs": 15409,
+      "endMs": 17325,
       "point": {
         "x": 720,
-        "y": 380.6,
+        "y": 404.1,
         "normX": 0.5,
-        "normY": 0.3806
+        "normY": 0.4041
       },
       "box": {
         "x": 509,
-        "y": 360.6,
+        "y": 384.1,
         "width": 422,
         "height": 40,
         "normX": 0.3535,
-        "normY": 0.3606,
+        "normY": 0.3841,
         "normWidth": 0.2931,
         "normHeight": 0.04
       },
@@ -182,26 +182,26 @@
         "value": "5"
       },
       "id": 6,
-      "durationMs": 1914
+      "durationMs": 1916
     },
     {
       "kind": "select",
       "label": "set-adjacency",
-      "startMs": 17067,
-      "endMs": 19045,
+      "startMs": 17325,
+      "endMs": 19277,
       "point": {
         "x": 720,
-        "y": 453.4,
+        "y": 476.9,
         "normX": 0.5,
-        "normY": 0.4534
+        "normY": 0.4769
       },
       "box": {
         "x": 509,
-        "y": 433.4,
+        "y": 456.9,
         "width": 422,
         "height": 40,
         "normX": 0.3535,
-        "normY": 0.4334,
+        "normY": 0.4569,
         "normWidth": 0.2931,
         "normHeight": 0.04
       },
@@ -214,26 +214,26 @@
         "value": "edge"
       },
       "id": 7,
-      "durationMs": 1978
+      "durationMs": 1952
     },
     {
       "kind": "click",
       "label": "btn-play",
-      "startMs": 20513,
-      "endMs": 20957,
+      "startMs": 20765,
+      "endMs": 21242,
       "point": {
         "x": 539,
-        "y": 754.1,
+        "y": 810,
         "normX": 0.3743,
-        "normY": 0.7541
+        "normY": 0.81
       },
       "box": {
         "x": 509,
-        "y": 735.6,
+        "y": 791.5,
         "width": 59.9,
         "height": 37,
         "normX": 0.3535,
-        "normY": 0.7356,
+        "normY": 0.7915,
         "normWidth": 0.0416,
         "normHeight": 0.037
       },
@@ -245,16 +245,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19045
+        "glideStartMs": 19277
       },
       "id": 8,
-      "durationMs": 444
+      "durationMs": 477
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24435,
-      "endMs": 32435,
+      "startMs": 24473,
+      "endMs": 32473,
       "durationMs": 8000,
       "data": {
         "cueIndex": 3,
@@ -267,8 +267,8 @@
     {
       "kind": "screenshot",
       "label": "five-cubed-peeled",
-      "startMs": 32931,
-      "endMs": 33228,
+      "startMs": 32960,
+      "endMs": 33308,
       "data": {
         "slug": "five-cubed-peeled",
         "narrative": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
@@ -276,13 +276,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 297
+      "durationMs": 348
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33228,
-      "endMs": 43708,
+      "startMs": 33308,
+      "endMs": 43788,
       "durationMs": 10480,
       "data": {
         "cueIndex": 4,
@@ -295,20 +295,20 @@
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 34117,
-      "endMs": 34891,
+      "startMs": 34175,
+      "endMs": 34948,
       "point": {
-        "x": 1361.7,
+        "x": 1319.7,
         "y": 25.2,
-        "normX": 0.9456,
+        "normX": 0.9164,
         "normY": 0.0252
       },
       "box": {
-        "x": 1339.7,
+        "x": 1297.7,
         "y": 6,
         "width": 44,
         "height": 38.4,
-        "normX": 0.9303,
+        "normX": 0.9012,
         "normY": 0.006,
         "normWidth": 0.0305,
         "normHeight": 0.0384
@@ -316,34 +316,34 @@
       "target": {
         "tag": "button",
         "id": "btn-theme",
-        "className": "icon-btn",
+        "className": "icon-btn hide-sm",
         "ariaLabel": "Change theme",
         "text": "🎨"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33228
+        "glideStartMs": 33308
       },
       "id": 12,
-      "durationMs": 774
+      "durationMs": 773
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 35802,
-      "endMs": 36569,
+      "startMs": 35811,
+      "endMs": 36604,
       "point": {
-        "x": 1361.7,
+        "x": 1319.7,
         "y": 25.2,
-        "normX": 0.9456,
+        "normX": 0.9164,
         "normY": 0.0252
       },
       "box": {
-        "x": 1339.7,
+        "x": 1297.7,
         "y": 6,
         "width": 44,
         "height": 38.4,
-        "normX": 0.9303,
+        "normX": 0.9012,
         "normY": 0.006,
         "normWidth": 0.0305,
         "normHeight": 0.0384
@@ -351,34 +351,34 @@
       "target": {
         "tag": "button",
         "id": "btn-theme",
-        "className": "icon-btn",
+        "className": "icon-btn hide-sm",
         "ariaLabel": "Change theme",
         "text": "🎨"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 34891
+        "glideStartMs": 34948
       },
       "id": 13,
-      "durationMs": 767
+      "durationMs": 793
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 37468,
-      "endMs": 38253,
+      "startMs": 37471,
+      "endMs": 38260,
       "point": {
-        "x": 1361.7,
+        "x": 1319.7,
         "y": 25.2,
-        "normX": 0.9456,
+        "normX": 0.9164,
         "normY": 0.0252
       },
       "box": {
-        "x": 1339.7,
+        "x": 1297.7,
         "y": 6,
         "width": 44,
         "height": 38.4,
-        "normX": 0.9303,
+        "normX": 0.9012,
         "normY": 0.006,
         "normWidth": 0.0305,
         "normHeight": 0.0384
@@ -386,34 +386,34 @@
       "target": {
         "tag": "button",
         "id": "btn-theme",
-        "className": "icon-btn",
+        "className": "icon-btn hide-sm",
         "ariaLabel": "Change theme",
         "text": "🎨"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36569
+        "glideStartMs": 36604
       },
       "id": 14,
-      "durationMs": 785
+      "durationMs": 789
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 39157,
-      "endMs": 39985,
+      "startMs": 39176,
+      "endMs": 39940,
       "point": {
-        "x": 1361.7,
+        "x": 1319.7,
         "y": 25.2,
-        "normX": 0.9456,
+        "normX": 0.9164,
         "normY": 0.0252
       },
       "box": {
-        "x": 1339.7,
+        "x": 1297.7,
         "y": 6,
         "width": 44,
         "height": 38.4,
-        "normX": 0.9303,
+        "normX": 0.9012,
         "normY": 0.006,
         "normWidth": 0.0305,
         "normHeight": 0.0384
@@ -421,22 +421,22 @@
       "target": {
         "tag": "button",
         "id": "btn-theme",
-        "className": "icon-btn",
+        "className": "icon-btn hide-sm",
         "ariaLabel": "Change theme",
         "text": "🎨"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38253
+        "glideStartMs": 38260
       },
       "id": 15,
-      "durationMs": 828
+      "durationMs": 764
     },
     {
       "kind": "screenshot",
       "label": "synthwave-theme",
-      "startMs": 44184,
-      "endMs": 44531,
+      "startMs": 44266,
+      "endMs": 44617,
       "data": {
         "slug": "synthwave-theme",
         "narrative": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
@@ -444,25 +444,25 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 347
+      "durationMs": 351
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 45443,
-      "endMs": 46073,
+      "startMs": 45498,
+      "endMs": 46134,
       "point": {
-        "x": 1361.7,
+        "x": 1319.7,
         "y": 25.2,
-        "normX": 0.9456,
+        "normX": 0.9164,
         "normY": 0.0252
       },
       "box": {
-        "x": 1339.7,
+        "x": 1297.7,
         "y": 6,
         "width": 44,
         "height": 38.4,
-        "normX": 0.9303,
+        "normX": 0.9012,
         "normY": 0.006,
         "normWidth": 0.0305,
         "normHeight": 0.0384
@@ -470,22 +470,22 @@
       "target": {
         "tag": "button",
         "id": "btn-theme",
-        "className": "icon-btn",
+        "className": "icon-btn hide-sm",
         "ariaLabel": "Change theme",
         "text": "🎨"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44531
+        "glideStartMs": 44617
       },
       "id": 17,
-      "durationMs": 630
+      "durationMs": 636
     },
     {
       "kind": "screenshot",
       "label": "forest-theme",
-      "startMs": 46078,
-      "endMs": 46364,
+      "startMs": 46141,
+      "endMs": 46460,
       "data": {
         "slug": "forest-theme",
         "narrative": "Nordic Forest theme with earthy moss greens and warm amber accents.",
@@ -493,13 +493,13 @@
         "index": 4
       },
       "id": 18,
-      "durationMs": 286
+      "durationMs": 319
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 46364,
-      "endMs": 51964,
+      "startMs": 46460,
+      "endMs": 52060,
       "durationMs": 5600,
       "data": {
         "cueIndex": 5,
@@ -512,8 +512,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Troggle · Tridimensional Boggle",
-      "startMs": 52431,
-      "endMs": 56313,
+      "startMs": 52527,
+      "endMs": 56426,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -530,18 +530,18 @@
         "installCmd": "npx serve games/troggle",
         "theme": "hydroZone",
         "qrBox": {
-          "x": 948.5,
-          "y": 378.6,
-          "width": 252.2,
-          "height": 278.8,
-          "normX": 0.6587,
-          "normY": 0.3786,
-          "normWidth": 0.1751,
-          "normHeight": 0.2788
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 20,
-      "durationMs": 3882
+      "durationMs": 3899
     }
   ]
 }

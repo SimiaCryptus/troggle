@@ -28,17 +28,21 @@ const DELTAS = (() => {
 
 export class Grid {
   /**
-   * @param {number} size          N, edge length of the block (4..6)
-   * @param {string[]} letters      N^3 letters, 'Qu' allowed as a single entry
+   * @param {number} size          N, edge length of the block (3..6)
+   * @param {string[]} letters      N*N*depth letters, 'Qu' allowed as a single entry
    * @param {string} adjacency      one of ADJACENCY.*
+   * @param {number} [depth=size]   Z-layer count (1 for Classic 2D Boggle, N for 3D cube)
    */
-  constructor(size, letters, adjacency = ADJACENCY.CORNER) {
+  constructor(size, letters, adjacency = ADJACENCY.CORNER, depth = size) {
     if (!DELTAS[adjacency]) throw new Error(`Unknown adjacency: ${adjacency}`);
-    if (letters.length !== size ** 3) {
-      throw new Error(`Expected ${size ** 3} letters, got ${letters.length}`);
+    const d = depth ?? size;
+    const expected = size * size * d;
+    if (letters.length !== expected) {
+      throw new Error(`Expected ${expected} letters, got ${letters.length}`);
     }
     this.size = size;
-    this.count = size ** 3;
+    this.depth = d;
+    this.count = expected;
     this.letters = letters.map((l) => l.toUpperCase());
     this.adjacency = adjacency;
 
@@ -63,18 +67,19 @@ export class Grid {
 
   inBounds(x, y, z) {
     const n = this.size;
-    return x >= 0 && y >= 0 && z >= 0 && x < n && y < n && z < n;
+    return x >= 0 && y >= 0 && z >= 0 && x < n && y < n && z < this.depth;
   }
 
   letterAt(index) {
     return this.letters[index];
   }
 
-  /** True if the cube touches no outer face of the block (N >= 3 only). */
+  /** True if the cube touches no outer face of the block (N >= 3 and depth >= 3 only). */
   isInterior(index) {
     const n = this.size;
+    if (this.depth < 3) return false;
     const { x, y, z } = this.coords(index);
-    return x > 0 && y > 0 && z > 0 && x < n - 1 && y < n - 1 && z < n - 1;
+    return x > 0 && y > 0 && z > 0 && x < n - 1 && y < n - 1 && z < this.depth - 1;
   }
 
   // ------------------------------------------------------------ neighbours

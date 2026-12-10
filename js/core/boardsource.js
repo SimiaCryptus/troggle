@@ -41,6 +41,8 @@ function spawn() {
 function serialise(board) {
   return {
     size: board.size,
+    depth: board.depth ?? board.size,
+    classic: !!board.classic,
     adjacency: board.adjacency,
     seed: board.seed,
     seedString: board.seedString,

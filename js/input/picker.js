@@ -21,6 +21,16 @@ export function attachPicker(view, selection) {
   view.controls.hooks = {
     hitTest: (x, y) => view.hitTest(x, y, preferred()),
     onTap: (index) => selection.tap(index),
+    onDragTile: (index) => {
+      const p = selection.path;
+      if (p.length >= 2 && index === p[p.length - 2]) {
+        selection.pop();
+        return;
+      }
+      if (!p.includes(index)) {
+        selection.tap(index);
+      }
+    },
     onTapEmpty: () => selection.clear(),
   };
   return () => {

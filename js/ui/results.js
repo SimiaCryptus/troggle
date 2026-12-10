@@ -18,8 +18,11 @@ function shareText(results) {
   const found = results.found.length;
   const possible = results.possible ?? '?';
   const grid = lengthBars(results.found).split('\n').join('\n');
+  const boardTag = results.classic
+    ? `Troggle Classic ${results.size}×${results.size}`
+    : `Troggle ${results.size}³`;
   return [
-    `Troggle ${results.size}³ · ★${results.score}`,
+    `${boardTag} · ★${results.score}`,
     `${found}/${possible} words · best ${results.best ? results.best.word.toUpperCase() : '—'}`,
     grid,
     results.seedString ?? '',
@@ -38,7 +41,7 @@ export function showResults(results, { onAgain, onResume, onLobby, onReplay } = 
   $('res-stats').textContent =
     `${results.found.length} words${results.possible ? ` of ${results.possible} possible` : ''} · ` +
     `${results.wordsPerMinute.toFixed(1)} wpm · ${results.misses} misses · ` +
-    `${results.adjacency} adjacency`;
+    (results.classic ? `Classic ${results.size}×${results.size} (8-neighbor)` : `${results.adjacency} adjacency`);
 
   const bestBox = $('res-best');
   bestBox.innerHTML = '';

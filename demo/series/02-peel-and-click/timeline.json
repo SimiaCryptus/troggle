@@ -3,8 +3,8 @@
   "slug": "02-peel-and-click",
   "title": "Episode 2 — Peeling Layers & Clicking Paths",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T15:37:51.136Z",
-  "clockOriginEpochMs": 1796744215314,
+  "generatedAt": "2026-12-10T20:33:33.249Z",
+  "clockOriginEpochMs": 1796934756944,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 50840,
-    "rawVideoDurationMs": 50320
+    "durationMs": 51200,
+    "rawVideoDurationMs": 50680
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2485,
-      "durationMs": 2482,
+      "startMs": 2,
+      "endMs": 2486,
+      "durationMs": 2484,
       "label": "Peeling Layers & Clicking Paths"
     },
     "gameplay": {
-      "startMs": 2485,
-      "endMs": 46492,
-      "durationMs": 44007,
+      "startMs": 2486,
+      "endMs": 46852,
+      "durationMs": 44366,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 46492,
-      "endMs": 50371,
-      "durationMs": 3879,
+      "startMs": 46852,
+      "endMs": 50741,
+      "durationMs": 3889,
       "label": "Explore Troggle · Tridimensional Boggle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Peel layers apart, click 3D letter paths, and use hints",
         "status": "passed",
         "startMs": 0,
-        "endMs": 50374,
-        "durationMs": 50437
+        "endMs": 50742,
+        "durationMs": 50813
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Peeling Layers & Clicking Paths",
-      "startMs": 3,
-      "endMs": 2485,
+      "startMs": 2,
+      "endMs": 2486,
       "box": {
-        "x": 167.2,
-        "y": 313.7,
-        "width": 1105.6,
-        "height": 403.5,
-        "normX": 0.1161,
-        "normY": 0.3137,
-        "normWidth": 0.7678,
-        "normHeight": 0.4035
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 2",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2482
+      "durationMs": 2484
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 6399,
-      "endMs": 14719,
+      "startMs": 6578,
+      "endMs": 14898,
       "durationMs": 8320,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15189,
-      "endMs": 21989,
+      "startMs": 15357,
+      "endMs": 22157,
       "durationMs": 6800,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "screenshot",
       "label": "peeled-cube",
-      "startMs": 22493,
-      "endMs": 22801,
+      "startMs": 22660,
+      "endMs": 22945,
       "data": {
         "slug": "peeled-cube",
         "narrative": "Cube peeled to 65%, separating layers so interior letters are clearly visible.",
@@ -115,13 +115,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 308
+      "durationMs": 285
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 22801,
-      "endMs": 31601,
+      "startMs": 22945,
+      "endMs": 31745,
       "durationMs": 8800,
       "data": {
         "cueIndex": 3,
@@ -134,8 +134,8 @@
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 31590,
-      "endMs": 32364,
+      "startMs": 31871,
+      "endMs": 32715,
       "point": {
         "x": 1313.9,
         "y": 928.8,
@@ -161,16 +161,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30753
+        "glideStartMs": 31002
       },
       "id": 6,
-      "durationMs": 774
+      "durationMs": 844
     },
     {
       "kind": "screenshot",
       "label": "clicked-word-scored",
-      "startMs": 32402,
-      "endMs": 32708,
+      "startMs": 32749,
+      "endMs": 33059,
       "data": {
         "slug": "clicked-word-scored",
         "narrative": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted.",
@@ -178,13 +178,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 306
+      "durationMs": 310
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32708,
-      "endMs": 38708,
+      "startMs": 33059,
+      "endMs": 39059,
       "durationMs": 6000,
       "data": {
         "cueIndex": 4,
@@ -197,23 +197,23 @@
     {
       "kind": "click",
       "label": "btn-hint",
-      "startMs": 33565,
-      "endMs": 34394,
+      "startMs": 33920,
+      "endMs": 34737,
       "point": {
         "x": 189,
-        "y": 848.6,
+        "y": 847.6,
         "normX": 0.1312,
-        "normY": 0.8486
+        "normY": 0.8476
       },
       "box": {
         "x": 165.4,
-        "y": 831.6,
+        "y": 829.6,
         "width": 47.1,
-        "height": 34,
+        "height": 36,
         "normX": 0.1149,
-        "normY": 0.8316,
+        "normY": 0.8296,
         "normWidth": 0.0327,
-        "normHeight": 0.034
+        "normHeight": 0.036
       },
       "target": {
         "tag": "button",
@@ -223,16 +223,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32708
+        "glideStartMs": 33059
       },
       "id": 9,
-      "durationMs": 829
+      "durationMs": 817
     },
     {
       "kind": "screenshot",
       "label": "hint-spotlight",
-      "startMs": 39207,
-      "endMs": 39456,
+      "startMs": 39539,
+      "endMs": 39809,
       "data": {
         "slug": "hint-spotlight",
         "narrative": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner.",
@@ -240,13 +240,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 249
+      "durationMs": 270
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39456,
-      "endMs": 46016,
+      "startMs": 39809,
+      "endMs": 46369,
       "durationMs": 6560,
       "data": {
         "cueIndex": 5,
@@ -259,8 +259,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Troggle · Tridimensional Boggle",
-      "startMs": 46492,
-      "endMs": 50371,
+      "startMs": 46852,
+      "endMs": 50741,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -277,18 +277,18 @@
         "installCmd": "npx serve games/troggle",
         "theme": "mainMenu",
         "qrBox": {
-          "x": 948.5,
-          "y": 378.6,
-          "width": 252.2,
-          "height": 278.8,
-          "normX": 0.6587,
-          "normY": 0.3786,
-          "normWidth": 0.1751,
-          "normHeight": 0.2788
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 12,
-      "durationMs": 3879
+      "durationMs": 3889
     }
   ]
 }

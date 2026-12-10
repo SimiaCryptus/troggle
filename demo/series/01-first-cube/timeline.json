@@ -3,8 +3,8 @@
   "slug": "01-first-cube",
   "title": "Episode 1 — Welcome to the 3D Cube",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-08T15:36:55.204Z",
-  "clockOriginEpochMs": 1796744151610,
+  "generatedAt": "2026-12-10T20:32:36.827Z",
+  "clockOriginEpochMs": 1796934692996,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 58120,
-    "rawVideoDurationMs": 57600
+    "durationMs": 58160,
+    "rawVideoDurationMs": 57640
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2546,
-      "durationMs": 2537,
+      "endMs": 2552,
+      "durationMs": 2543,
       "label": "Welcome to the 3D Cube"
     },
     "gameplay": {
-      "startMs": 2546,
-      "endMs": 53758,
-      "durationMs": 51212,
+      "startMs": 2552,
+      "endMs": 53860,
+      "durationMs": 51308,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 53758,
-      "endMs": 57645,
-      "durationMs": 3887,
+      "startMs": 53860,
+      "endMs": 57743,
+      "durationMs": 3883,
       "label": "Explore Troggle · Tridimensional Boggle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Explore the 3D cube, orbit camera, and type words",
         "status": "passed",
         "startMs": 0,
-        "endMs": 57648,
-        "durationMs": 57761
+        "endMs": 57745,
+        "durationMs": 57854
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Welcome to the 3D Cube",
       "startMs": 9,
-      "endMs": 2546,
+      "endMs": 2552,
       "box": {
-        "x": 166.1,
-        "y": 311,
-        "width": 1107.8,
-        "height": 404.3,
-        "normX": 0.1154,
-        "normY": 0.311,
-        "normWidth": 0.7693,
-        "normHeight": 0.4043
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 1",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2537
+      "durationMs": 2543
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 6516,
-      "endMs": 15556,
+      "startMs": 6479,
+      "endMs": 15519,
       "durationMs": 9040,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "initial-cube",
-      "startMs": 16065,
-      "endMs": 16403,
+      "startMs": 16003,
+      "endMs": 16321,
       "data": {
         "slug": "initial-cube",
         "narrative": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 338
+      "durationMs": 318
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16404,
-      "endMs": 22804,
+      "startMs": 16321,
+      "endMs": 22721,
       "durationMs": 6400,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "screenshot",
       "label": "orbited-cube",
-      "startMs": 23264,
-      "endMs": 23564,
+      "startMs": 23199,
+      "endMs": 23494,
       "data": {
         "slug": "orbited-cube",
         "narrative": "Cube orbited freely to inspect letters along the side and rear layers.",
@@ -129,13 +129,13 @@
         "index": 2
       },
       "id": 5,
-      "durationMs": 300
+      "durationMs": 295
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23564,
-      "endMs": 29724,
+      "startMs": 23494,
+      "endMs": 29654,
       "durationMs": 6160,
       "data": {
         "cueIndex": 3,
@@ -148,110 +148,110 @@
     {
       "kind": "click",
       "label": "btn-front",
-      "startMs": 24408,
-      "endMs": 25030,
+      "startMs": 24368,
+      "endMs": 24993,
       "point": {
         "x": 36.5,
-        "y": 873.6,
+        "y": 872.6,
         "normX": 0.0253,
-        "normY": 0.8736
+        "normY": 0.8726
       },
       "box": {
         "x": 10,
-        "y": 856.6,
+        "y": 854.6,
         "width": 53,
-        "height": 34,
+        "height": 36,
         "normX": 0.0069,
-        "normY": 0.8566,
+        "normY": 0.8546,
         "normWidth": 0.0368,
-        "normHeight": 0.034
+        "normHeight": 0.036
       },
       "target": {
         "tag": "button",
         "id": "btn-front",
-        "className": "tool",
+        "className": "tool cube-only",
         "text": "front"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23564
+        "glideStartMs": 23495
       },
       "id": 7,
-      "durationMs": 622
+      "durationMs": 625
     },
     {
       "kind": "click",
       "label": "btn-top",
-      "startMs": 25944,
-      "endMs": 26558,
+      "startMs": 25936,
+      "endMs": 26548,
       "point": {
         "x": 90.8,
-        "y": 873.6,
+        "y": 872.6,
         "normX": 0.0631,
-        "normY": 0.8736
+        "normY": 0.8726
       },
       "box": {
         "x": 69,
-        "y": 856.6,
+        "y": 854.6,
         "width": 43.7,
-        "height": 34,
+        "height": 36,
         "normX": 0.0479,
-        "normY": 0.8566,
+        "normY": 0.8546,
         "normWidth": 0.0304,
-        "normHeight": 0.034
+        "normHeight": 0.036
       },
       "target": {
         "tag": "button",
         "id": "btn-top",
-        "className": "tool",
+        "className": "tool cube-only",
         "text": "top"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25112
+        "glideStartMs": 25075
       },
       "id": 8,
-      "durationMs": 614
+      "durationMs": 612
     },
     {
       "kind": "click",
       "label": "btn-iso",
-      "startMs": 27502,
-      "endMs": 28120,
+      "startMs": 27504,
+      "endMs": 28088,
       "point": {
         "x": 139,
-        "y": 873.6,
+        "y": 872.6,
         "normX": 0.0966,
-        "normY": 0.8736
+        "normY": 0.8726
       },
       "box": {
         "x": 118.7,
-        "y": 856.6,
+        "y": 854.6,
         "width": 40.7,
-        "height": 34,
+        "height": 36,
         "normX": 0.0824,
-        "normY": 0.8566,
+        "normY": 0.8546,
         "normWidth": 0.0283,
-        "normHeight": 0.034
+        "normHeight": 0.036
       },
       "target": {
         "tag": "button",
         "id": "btn-iso",
-        "className": "tool",
+        "className": "tool cube-only",
         "text": "iso"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26661
+        "glideStartMs": 26648
       },
       "id": 9,
-      "durationMs": 618
+      "durationMs": 584
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30210,
-      "endMs": 40050,
+      "startMs": 30175,
+      "endMs": 40015,
       "durationMs": 9840,
       "data": {
         "cueIndex": 4,
@@ -264,8 +264,8 @@
     {
       "kind": "click",
       "label": "word-input",
-      "startMs": 31051,
-      "endMs": 31364,
+      "startMs": 31034,
+      "endMs": 31354,
       "point": {
         "x": 652.6,
         "y": 928.8,
@@ -290,16 +290,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30210
+        "glideStartMs": 30175
       },
       "id": 11,
-      "durationMs": 313
+      "durationMs": 320
     },
     {
       "kind": "screenshot",
       "label": "live-typed-path",
-      "startMs": 40528,
-      "endMs": 40851,
+      "startMs": 40509,
+      "endMs": 40808,
       "data": {
         "slug": "live-typed-path",
         "narrative": "Live 3D path preview illuminated while typing \"EILEEN\".",
@@ -307,13 +307,13 @@
         "index": 3
       },
       "id": 12,
-      "durationMs": 323
+      "durationMs": 299
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 40851,
-      "endMs": 46451,
+      "startMs": 40808,
+      "endMs": 46408,
       "durationMs": 5600,
       "data": {
         "cueIndex": 5,
@@ -326,8 +326,8 @@
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 41734,
-      "endMs": 42504,
+      "startMs": 41748,
+      "endMs": 42578,
       "point": {
         "x": 1313.9,
         "y": 928.8,
@@ -353,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 40851
+        "glideStartMs": 40809
       },
       "id": 14,
-      "durationMs": 770
+      "durationMs": 830
     },
     {
       "kind": "click",
       "label": "word-input",
-      "startMs": 43383,
-      "endMs": 43690,
+      "startMs": 43448,
+      "endMs": 43764,
       "point": {
         "x": 652.6,
         "y": 903.8,
@@ -387,16 +387,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42504
+        "glideStartMs": 42579
       },
       "id": 15,
-      "durationMs": 307
+      "durationMs": 316
     },
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 46274,
-      "endMs": 47048,
+      "startMs": 46370,
+      "endMs": 47141,
       "point": {
         "x": 1313.9,
         "y": 903.8,
@@ -422,16 +422,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45438
+        "glideStartMs": 45484
       },
       "id": 16,
-      "durationMs": 774
+      "durationMs": 771
     },
     {
       "kind": "screenshot",
       "label": "words-found",
-      "startMs": 47079,
-      "endMs": 47416,
+      "startMs": 47188,
+      "endMs": 47511,
       "data": {
         "slug": "words-found",
         "narrative": "Two words scored and recorded in the Found list with live score update.",
@@ -439,13 +439,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 337
+      "durationMs": 323
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 47416,
-      "endMs": 53256,
+      "startMs": 47511,
+      "endMs": 53351,
       "durationMs": 5840,
       "data": {
         "cueIndex": 6,
@@ -458,8 +458,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Troggle · Tridimensional Boggle",
-      "startMs": 53758,
-      "endMs": 57645,
+      "startMs": 53860,
+      "endMs": 57743,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -476,18 +476,18 @@
         "installCmd": "npx serve games/troggle",
         "theme": "mainMenu",
         "qrBox": {
-          "x": 948.5,
-          "y": 378.6,
-          "width": 252.2,
-          "height": 278.8,
-          "normX": 0.6587,
-          "normY": 0.3786,
-          "normWidth": 0.1751,
-          "normHeight": 0.2788
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 19,
-      "durationMs": 3887
+      "durationMs": 3883
     }
   ]
 }

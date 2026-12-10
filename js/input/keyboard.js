@@ -50,6 +50,7 @@ export class KeyboardPlay {
 
   _handle(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.querySelector('dialog[open], .modal-overlay:not(.hidden)')) return;
     const typing = this._typing();
 
     if (e.key === 'Backspace' && !typing) {
@@ -83,10 +84,11 @@ export class KeyboardPlay {
 
   _move([dx, dy, dz]) {
     const n = this.grid.size;
+    const d = this.grid.depth ?? n;
     const c = this.cursor;
     c.x = Math.max(0, Math.min(n - 1, c.x + dx));
     c.y = Math.max(0, Math.min(n - 1, c.y + dy));
-    c.z = Math.max(0, Math.min(n - 1, c.z + dz));
+    c.z = Math.max(0, Math.min(d - 1, c.z + dz));
     this.view.setCursor(this.index);
     this._say();
   }

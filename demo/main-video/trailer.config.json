@@ -1,0 +1,67 @@
+{
+  "projectName": "Troggle",
+  "tagline": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words.",
+  "repoUrl": "games.cognotik.com/games/troggle/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#090d15",
+    "surface": "#151821",
+    "brand": "#55abf8",
+    "accent": "#b88cf2",
+    "text": "#e3ecf7",
+    "textMuted": "#9bb0c8"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Troggle",
+    "subtitle": "Tridimensional Boggle — spin, peel, and spell in 3D.",
+    "badges": ["3³–6³ 3D Cubes", "Peel & Direct Click", "8 OKLCH Themes"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Troggle",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/troggle/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 18,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-first-cube",
+      "label": "Live 3D Path Previews & Scoring",
+      "offsetSec": 27.4,
+      "maxDurationSec": 16.9
+    },
+    {
+      "slug": "02-peel-and-click",
+      "label": "Peeling Layers & Clicking 3D Paths",
+      "offsetSec": 12.45,
+      "maxDurationSec": 17.4
+    },
+    {
+      "slug": "03-scoring-and-results",
+      "label": "Volumetric Scoring & Path Replays",
+      "offsetSec": 31.65,
+      "maxDurationSec": 6.5
+    },
+    {
+      "slug": "04-modes-and-themes",
+      "label": "5³ Cubes & Curated OKLCH Themes",
+      "offsetSec": 30.45,
+      "maxDurationSec": 11.2
+    }
+  ]
+}

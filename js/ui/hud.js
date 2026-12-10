@@ -25,6 +25,10 @@ export class Hud {
     this.srBoard = $('sr-board');
     this.peelSlider = $('peel-slider');
     this.peelLabel = $('peel-label');
+    this.peelTool = $('peel-tool');
+    this.classicBadge = $('classic-badge');
+    this.cubeOnlyBtns = [...document.querySelectorAll('.cube-only')];
+    this.pauseBtn = $('btn-pause');
     this.mic = $('btn-mic');
     this.hintLine = $('hint-line');
 
@@ -40,6 +44,8 @@ export class Hud {
     $('btn-clear').addEventListener('click', () => on.onClear?.());
     this.mic.addEventListener('click', () => on.onMic?.());
     $('btn-menu').addEventListener('click', () => on.onMenu?.());
+    $('btn-pause')?.addEventListener('click', () => on.onPause?.());
+    $('btn-help')?.addEventListener('click', () => on.onHelp?.());
     $('btn-front').addEventListener('click', () => on.onSnap?.('front'));
     $('btn-top').addEventListener('click', () => on.onSnap?.('top'));
     $('btn-iso').addEventListener('click', () => on.onSnap?.('iso'));
@@ -70,9 +76,17 @@ export class Hud {
   // ---------------------------------------------------------------- board
 
   setBoard(board) {
-    this.title.textContent = `${board.size}³ · ${board.adjacency}`;
+    const isClassic = !!board.classic || (board.depth ?? board.size) === 1;
+    this.title.textContent = isClassic
+      ? `${board.size}×${board.size} · 2D`
+      : `${board.size}³ · ${board.adjacency}`;
+    this.classicBadge?.classList.toggle('hidden', !isClassic);
+    this.peelTool?.classList.toggle('hidden', isClassic);
+    for (const btn of this.cubeOnlyBtns) btn.classList.toggle('hidden', isClassic);
     this.setPeel(0);
-    this.hintLine.textContent = `${board.minWordLength}+ letters · tap letters to spell · peel to see inside`;
+    this.hintLine.textContent = isClassic
+      ? `${board.minWordLength}+ letters · tap or drag adjacent letters · 8 neighbors`
+      : `${board.minWordLength}+ letters · tap letters to spell · peel to see inside`;
   }
 
   reset() {
@@ -89,9 +103,10 @@ export class Hud {
 
   setSrMirror(grid) {
     const n = grid.size;
+    const d = grid.depth ?? n;
     let html = '';
-    for (let z = 0; z < n; z++) {
-      html += `<table><caption>Layer ${z + 1}</caption><tbody>`;
+    for (let z = 0; z < d; z++) {
+      html += `<table><caption>${d === 1 ? 'Board' : `Layer ${z + 1}`}</caption><tbody>`;
       for (let y = 0; y < n; y++) {
         html += '<tr>';
         for (let x = 0; x < n; x++) html += `<td>${grid.letterAt(grid.index(x, y, z))}</td>`;
@@ -107,6 +122,10 @@ export class Hud {
   setState(state) {
     const playing = state === STATE.PLAYING;
     this.input.disabled = !playing;
+    if (this.pauseBtn) {
+      this.pauseBtn.textContent = state === STATE.PAUSED ? '▶' : '❚❚';
+      this.pauseBtn.setAttribute('aria-label', state === STATE.PAUSED ? 'Resume' : 'Pause');
+    }
     if (state === STATE.RESULTS) this.setChips([]);
   }
 

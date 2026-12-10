@@ -136,13 +136,17 @@ export class CubeField {
   /**
    * @param {import('../core/grid.js').Grid} grid
    */
-  constructor(grid, { spacing = 1.16, cubeSize = 1, atlas = null, showCubes = false } = {}) {
+  constructor(
+    grid,
+    { spacing = 1.16, cubeSize = 1, atlas = null, showCubes = false, flatTray = false } = {}
+  ) {
     this.grid = grid;
     this.count = grid.count;
     this.spacing = spacing;
     this.cubeSize = cubeSize;
     this.atlas = atlas ?? createAtlas();
-    this.showCubes = showCubes;
+    this.flatTray = flatTray || (grid.depth ?? grid.size) === 1;
+    this.showCubes = showCubes || this.flatTray;
     this.group = new THREE.Group();
 
     const n = this.count;
@@ -176,13 +180,14 @@ export class CubeField {
     this.letterAlpha = new Float32Array(n);
 
     // cube centres, block centred on the origin; grid y grows downward
-    const off = (grid.size - 1) / 2;
+    const offXY = (grid.size - 1) / 2;
+    const offZ = ((grid.depth ?? grid.size) - 1) / 2;
     const c = { x: 0, y: 0, z: 0 };
     for (let i = 0; i < n; i++) {
       grid.coords(i, c);
-      this.base[i * 3] = (c.x - off) * spacing;
-      this.base[i * 3 + 1] = (off - c.y) * spacing;
-      this.base[i * 3 + 2] = (c.z - off) * spacing;
+      this.base[i * 3] = (c.x - offXY) * spacing;
+      this.base[i * 3 + 1] = (offXY - c.y) * spacing;
+      this.base[i * 3 + 2] = (c.z - offZ) * spacing;
     }
 
     this.solid = this._makeMesh(false);
@@ -202,7 +207,14 @@ export class CubeField {
   _makeMesh(isGhost) {
     // Each mesh needs its own geometry because the per-instance glow attribute
     // is filled in a different order for the two tiers.
-    const geometry = new THREE.BoxGeometry(this.cubeSize, this.cubeSize, this.cubeSize, 1, 1, 1);
+    const geometry = new THREE.BoxGeometry(
+      this.cubeSize,
+      this.cubeSize,
+      this.flatTray ? 0.22 : this.cubeSize,
+      1,
+      1,
+      1
+    );
     const glow = new THREE.InstancedBufferAttribute(new Float32Array(this.count), 1);
     glow.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aGlow', glow);
@@ -255,7 +267,9 @@ export class CubeField {
       uniforms: {
         map: { value: this.atlas.texture },
         uViewDist: { value: 1e6 },
-        uFadeRange: { value: Math.max(1, this.grid.size * this.spacing * 0.5) },
+        uFadeRange: {
+          value: this.flatTray ? 1e4 : Math.max(1, this.grid.size * this.spacing * 0.5),
+        },
          uHaloColor: { value: new THREE.Color(0x015, 0x02, 0x03) },
       },
       vertexShader: LETTER_VERT,
@@ -419,8 +433,9 @@ export class CubeField {
 
   _writeLetter(slot, i, p, scale, alpha) {
     const uv = this.atlas.get(this.grid.letterAt(i));
-    const worldScale = scale * this.cubeSize * 0.84;
-    this._aOffset.setXYZ(slot, p.x, p.y, p.z);
+    const worldScale = scale * this.cubeSize * (this.flatTray ? 0.78 : 0.84);
+    const lz = this.flatTray ? p.z + 0.14 : p.z;
+    this._aOffset.setXYZ(slot, p.x, p.y, lz);
     this._aUv.setXYZW(slot, uv[0], uv[1], uv[2], uv[3]);
     this._aColor.setXYZ(
       slot,
@@ -435,7 +450,7 @@ export class CubeField {
     this.letterIndex[slot] = i;
     this.letterPos[slot * 3] = p.x;
     this.letterPos[slot * 3 + 1] = p.y;
-    this.letterPos[slot * 3 + 2] = p.z;
+    this.letterPos[slot * 3 + 2] = lz;
     this.letterScale[slot] = worldScale;
     this.letterAlpha[slot] = alpha;
   }

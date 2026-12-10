@@ -12,6 +12,7 @@ import { rollDice, vowelRatio, isVowel } from './dice.js';
 import { solve } from './solver.js';
 
 export const MIN_WORDS = Object.freeze({ 3: 25, 4: 60, 5: 150, 6: 300 });
+export const CLASSIC_MIN_WORDS = Object.freeze({ 3: 15, 4: 25, 5: 50, 6: 80 });
 export const MAX_ATTEMPTS = 12;
 export const VOWEL_RANGE = Object.freeze([0.28, 0.45]);
 export const LONG_WORD_LENGTH = 7;
@@ -25,35 +26,66 @@ export function defaultMinWordLength(size) {
 // ------------------------------------------------------------- seed strings
 
 const SEED_RE = /^troggle:(\d):(face|edge|corner):([0-9a-f]{1,8})$/i;
+const CLASSIC_SEED_RE = /^troggle:classic:(\d):([0-9a-f]{1,8})$/i;
 
-/** `troggle:5:corner:8f31c2ab` */
-export function encodeSeed({ size, adjacency, seed }) {
+/** `troggle:5:corner:8f31c2ab` or `troggle:classic:4:8f31c2ab` */
+export function encodeSeed({ size, adjacency, seed, classic = false, depth }) {
+  if (classic || depth === 1) {
+    return `troggle:classic:${size}:${seedToHex(seed)}`;
+  }
   return `troggle:${size}:${adjacency}:${seedToHex(seed)}`;
 }
 
 /** Inverse of encodeSeed; null if malformed. */
 export function parseSeed(str) {
-  const m = SEED_RE.exec(String(str).trim());
+  const s = String(str).trim();
+  const cm = CLASSIC_SEED_RE.exec(s);
+  if (cm) {
+    const size = Number(cm[1]);
+    if (!(size in CLASSIC_MIN_WORDS)) return null;
+    const seed = hexToSeed(cm[2]);
+    if (seed === null) return null;
+    return { size, adjacency: ADJACENCY.CORNER, classic: true, depth: 1, seed };
+  }
+  const m = SEED_RE.exec(s);
   if (!m) return null;
   const size = Number(m[1]);
   if (!(size in MIN_WORDS)) return null;
   const seed = hexToSeed(m[3]);
   if (seed === null) return null;
-  return { size, adjacency: m[2].toLowerCase(), seed };
+  return { size, adjacency: m[2].toLowerCase(), classic: false, depth: size, seed };
 }
 
-/** The Daily Cube seed: identical for everyone on a given (UTC) date. */
-export function dailySeed(date = new Date(), size = 4, adjacency = ADJACENCY.CORNER) {
+/** The Daily Cube / Daily Classic seed: identical for everyone on a given (UTC) date. */
+export function dailySeed(
+  date = new Date(),
+  size = 4,
+  adjacency = ADJACENCY.CORNER,
+  classic = false
+) {
   const day = date instanceof Date ? date.toISOString().slice(0, 10) : String(date);
-  return hashString(`troggle${day}${size}${adjacency}`);
+  return hashString(`troggle${day}${size}${adjacency}${classic ? ':classic' : ''}`);
 }
 
 // ------------------------------------------------------------ quality gate
 
-/** Every 2×2×2 sub-block must contain at least one vowel. */
+/** Every 2×2×2 sub-block (or 2×2 square when depth === 1) must contain at least one vowel. */
 export function everySubBlockHasVowel(grid) {
   const n = grid.size;
-  for (let z = 0; z < n - 1; z++) {
+  const d = grid.depth ?? n;
+  if (d === 1) {
+    for (let y = 0; y < n - 1; y++) {
+      for (let x = 0; x < n - 1; x++) {
+        let ok = false;
+        for (let dy = 0; dy < 2 && !ok; dy++)
+          for (let dx = 0; dx < 2 && !ok; dx++)
+            if (isVowel(grid.letterAt(grid.index(x + dx, y + dy, 0)))) ok = true;
+        if (!ok) return false;
+      }
+    }
+    return true;
+  }
+  for (let z = 0; z < d - 1; z++) {
     for (let y = 0; y < n - 1; y++) {
       for (let x = 0; x < n - 1; x++) {
         let ok = false;
@@ -120,8 +152,8 @@ function betterThan(a, b) {
  * Roll one board (no quality gate) from an rng stream.
  * @returns {string[]} faces in cube-index order
  */
-export function rollLetters(size, rng) {
-  return rollDice(getPool(size), size ** 3, rng);
+export function rollLetters(size, rng, depth = size) {
+  return rollDice(getPool(size), size * size * depth, rng);
 }
 
 /**
@@ -131,6 +163,8 @@ export function rollLetters(size, rng) {
  * @param {object} opts
  * @param {number} [opts.size=4]
  * @param {string} [opts.adjacency='corner']
+ * @param {boolean} [opts.classic=false]    Classic 2D Boggle (depth=1, 8-neighbor)
+ * @param {number} [opts.depth]             Z-layer count (1 for Classic, size for 3D)
  * @param {number} [opts.seed]              32-bit seed; random if omitted
  * @param {import('./trie.js').Trie|null} [opts.trie]  dictionary (null → skip word checks)
  * @param {number} [opts.minWordLength]
@@ -140,13 +174,21 @@ export function rollLetters(size, rng) {
 export function generateBoard({
   size = 4,
   adjacency = ADJACENCY.CORNER,
+  classic = false,
+  depth = classic ? 1 : size,
   seed = randomSeed(),
   trie = null,
   minWordLength = defaultMinWordLength(size),
-  minWords = MIN_WORDS[size],
+  minWords,
   attempts = MAX_ATTEMPTS,
 } = {}) {
   if (!(size in MIN_WORDS)) throw new Error(`Unsupported size ${size}`);
+  const isClassic = Boolean(classic || depth === 1);
+  const actualDepth = isClassic ? 1 : depth;
+  const actualAdjacency = isClassic ? ADJACENCY.CORNER : adjacency;
+  const targetMinWords = minWords ?? (isClassic ? CLASSIC_MIN_WORDS[size] : MIN_WORDS[size]);
+  const longWordLength = isClassic ? 6 : LONG_WORD_LENGTH;
+  const minLongWords = isClassic ? 1 : MIN_LONG_WORDS;
   seed = seed >>> 0;
 
   // One stream for all attempts → the whole retry sequence is reproducible.
@@ -154,16 +196,28 @@ export function generateBoard({
   let best = null;
 
   for (let attempt = 1; attempt <= attempts; attempt++) {
-    const letters = rollLetters(size, rng);
-    const grid = new Grid(size, letters, adjacency);
+    const letters = rollLetters(size, rng, actualDepth);
+    const grid = new Grid(size, letters, actualAdjacency, actualDepth);
     const words = trie ? solve(grid, trie, { minWordLength }) : null;
-    const quality = assessQuality(grid, words, { minWords });
+    const quality = assessQuality(grid, words, {
+      minWords: targetMinWords,
+      longWordLength,
+      minLongWords,
+    });
 
     const candidate = {
       size,
-      adjacency,
+      depth: actualDepth,
+      classic: isClassic,
+      adjacency: actualAdjacency,
       seed,
-      seedString: encodeSeed({ size, adjacency, seed }),
+      seedString: encodeSeed({
+        size,
+        adjacency: actualAdjacency,
+        seed,
+        classic: isClassic,
+        depth: actualDepth,
+      }),
       minWordLength,
       letters,
       grid,

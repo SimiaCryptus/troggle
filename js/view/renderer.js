@@ -59,6 +59,20 @@ export class View {
 
     this._onResize = () => this.resize();
     window.addEventListener('resize', this._onResize);
+    if (typeof ResizeObserver === 'function' && canvas.parentElement) {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(canvas.parentElement);
+    }
+    this._onContextLost = (e) => {
+      e.preventDefault();
+      this.stop();
+    };
+    this._onContextRestored = () => {
+      this.resize();
+      this.start();
+    };
+    canvas.addEventListener('webglcontextlost', this._onContextLost, false);
+    canvas.addEventListener('webglcontextrestored', this._onContextRestored, false);
     this.resize();
   }
 
@@ -69,12 +83,14 @@ export class View {
       this.block.remove(this.cubes.group);
       this.cubes.dispose();
     }
-    this.cubes = new CubeField(grid);
+    const is2D = (grid.depth ?? grid.size) === 1;
+    this.cubes = new CubeField(grid, { showCubes: is2D, flatTray: is2D });
     this.effects = new Effects(this.cubes, { reducedMotion: this.reducedMotion });
     this.setTheme(this.themeId || 'mainMenu', this.isLight);
     this.block.add(this.cubes.group);
     this.setPath([], null);
-    this.controls.snap('iso', 0);
+    this.controls.setLocked2D(is2D);
+    this.controls.snap(is2D ? 'classic' : 'iso', 0);
     this.frame();
   }
 
@@ -102,7 +118,8 @@ export class View {
   frame() {
     if (!this.cubes) return;
     const g = this.cubes.grid;
-    const radius = g.size * this.cubes.spacing * 0.78;
+    const is2D = (g.depth ?? g.size) === 1;
+    const radius = g.size * this.cubes.spacing * (is2D ? 0.62 : 0.78);
     this.controls.frame(radius);
   }
 
@@ -212,6 +229,9 @@ export class View {
   dispose() {
     this.stop();
     window.removeEventListener('resize', this._onResize);
+    this._ro?.disconnect();
+    this.canvas.removeEventListener('webglcontextlost', this._onContextLost, false);
+    this.canvas.removeEventListener('webglcontextrestored', this._onContextRestored, false);
     this.controls.dispose();
     this.pathline.dispose();
     this.cubes?.dispose();

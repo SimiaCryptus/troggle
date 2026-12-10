@@ -20,7 +20,14 @@ import { Speech, variantsFor } from './input/speech.js';
 import { Hud } from './ui/hud.js';
 import { toast } from './ui/toasts.js';
 import { showResults } from './ui/results.js';
-import { DEFAULTS, loadSettings, saveSettings, recordRound, openLobby } from './ui/settings.js';
+import {
+  DEFAULTS,
+  loadSettings,
+  saveSettings,
+  recordRound,
+  openLobby,
+  getBestScore,
+} from './ui/settings.js';
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
@@ -28,6 +35,11 @@ import { createUrlSettings, parsers } from './urlSettings.js';
 const VALID_DURATIONS = new Set([0, 90, 180, 300, 600]);
 const urlSettings = createUrlSettings({
   schema: {
+    classic: {
+      default: DEFAULTS.classic,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
     size: {
       default: DEFAULTS.size,
       parse: parsers.int(3, 6, DEFAULTS.size),
@@ -56,7 +68,26 @@ const urlSettings = createUrlSettings({
   },
 });
 
+function hasClassicModeAlias() {
+  try {
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    return mode === 'classic';
+  } catch {
+    return false;
+  }
+}
+
+function shouldAutostart() {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    return p.get('autostart') === '1' || p.get('autostart') === 'true' || p.has('room') || p.has('seed');
+  } catch {
+    return false;
+  }
+}
+
 function resolveUrlState(rawUrl) {
+  let classic = Boolean(rawUrl.classic || hasClassicModeAlias());
   let size = rawUrl.size;
   let adjacency = rawUrl.adjacency;
   let seedNum = undefined;
@@ -64,6 +95,7 @@ function resolveUrlState(rawUrl) {
   if (rawUrl.seed) {
     const parsed = parseSeed(rawUrl.seed);
     if (parsed) {
+      classic = !!parsed.classic;
       size = parsed.size;
       adjacency = parsed.adjacency;
       seedNum = parsed.seed;
@@ -76,15 +108,20 @@ function resolveUrlState(rawUrl) {
       }
     }
   }
-  return { size, adjacency, duration: rawUrl.duration, seed: seedNum, urlSeed };
+  if (classic) {
+    size = size === 5 ? 5 : 4;
+    adjacency = 'corner';
+  }
+  return { classic, size, adjacency, duration: rawUrl.duration, seed: seedNum, urlSeed };
 }
 
 const canvas = document.getElementById('board');
 const settings = loadSettings();
 let bootSeed = undefined;
 let activeUrlSeed = '';
-if (urlSettings.hasAny()) {
+if (urlSettings.hasAny() || hasClassicModeAlias()) {
   const fromUrl = resolveUrlState(urlSettings.read());
+  settings.classic = fromUrl.classic;
   settings.size = fromUrl.size;
   settings.adjacency = fromUrl.adjacency;
   settings.duration = fromUrl.duration;
@@ -95,8 +132,9 @@ if (urlSettings.hasAny()) {
 function syncUrl(seedValue = '') {
   activeUrlSeed = seedValue || '';
   urlSettings.write({
+    classic: !!settings.classic,
     size: settings.size,
-    adjacency: settings.adjacency,
+    adjacency: settings.classic ? DEFAULTS.adjacency : settings.adjacency,
     duration: settings.duration,
     seed: activeUrlSeed,
   });
@@ -190,21 +228,31 @@ document.getElementById('btn-theme')?.addEventListener('click', cycleTheme);
 // ------------------------------------------------------------------ board
 
 async function newRound(opts = {}) {
+  hideWelcome();
+  hidePause();
+  if (opts.classic != null) settings.classic = !!opts.classic;
   if (opts.size != null) settings.size = opts.size;
   if (opts.adjacency != null) settings.adjacency = opts.adjacency;
+  if (settings.classic) {
+    settings.size = settings.size === 5 ? 5 : 4;
+    settings.adjacency = 'corner';
+  }
   if (opts.syncUrl !== false) {
     const nextUrlSeed =
       opts.urlSeed !== undefined ? opts.urlSeed : opts.seed != null ? seedToHex(opts.seed) : '';
     syncUrl(nextUrlSeed);
   }
-  hud.setLoading(true, 'Rolling the cube…');
+  const isClassic = !!settings.classic;
+  hud.setLoading(true, isClassic ? 'Shaking the letter tray…' : 'Rolling the cube…');
   hud.reset();
   view.setPath([], null);
   let data;
   try {
     data = await requestBoard({
       size: opts.size ?? settings.size,
-      adjacency: opts.adjacency ?? settings.adjacency,
+      adjacency: isClassic ? 'corner' : (opts.adjacency ?? settings.adjacency),
+      classic: isClassic,
+      depth: isClassic ? 1 : (opts.size ?? settings.size),
       seed: opts.seed,
     });
   } catch (err) {
@@ -213,9 +261,12 @@ async function newRound(opts = {}) {
     return;
   }
 
-  const grid = new Grid(data.size, data.letters, data.adjacency);
+  const depth = data.depth ?? (data.classic ? 1 : data.size);
+  const grid = new Grid(data.size, data.letters, data.adjacency, depth);
   board = {
     ...data,
+    depth,
+    classic: !!data.classic || depth === 1,
     grid,
     words: data.words ? new Map(data.words) : null,
     minWordLength: data.minWordLength ?? defaultMinWordLength(data.size),
@@ -481,12 +532,21 @@ hud.bind({
   onType: onTyping,
   onReplay: (entry) => preview(entry.path),
   onMenu: () => lobby(),
+  onPause: () => togglePause(),
+  onHelp: () => toggleHelp(),
   onMic: () => toggleMic(),
   onPeel: (v) => view.effects.setPeel(v),
   onSnap: (which) => view.controls.snap(which),
   onHint: () => giveHint(),
   onEnd: () => {
-    if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) game.end();
+    if (
+      game.state === STATE.PLAYING ||
+      game.state === STATE.COUNTDOWN ||
+      game.state === STATE.PAUSED
+    ) {
+      hidePause();
+      game.end();
+    }
   },
 });
 
@@ -524,52 +584,324 @@ function toggleMic() {
 }
 if (!Speech.supported) hud.hideMic();
 
+// --------------------------------------------- welcome, pause & help modals
+
+const welcomeOverlay = document.getElementById('overlay-welcome');
+const welcomeSigBtn = document.getElementById('welcome-mode-signature');
+const welcomeClsBtn = document.getElementById('welcome-mode-classic');
+const welcomeDesc = document.getElementById('welcome-mode-desc');
+const welcomeSizes = document.getElementById('welcome-sizes');
+const welcomeBest = document.getElementById('welcome-best');
+const welcomePlayBtn = document.getElementById('welcome-play');
+const welcomeDailyBtn = document.getElementById('welcome-daily');
+const welcomeSettingsBtn = document.getElementById('welcome-settings');
+const welcomeHelpBtn = document.getElementById('welcome-help');
+
+const pauseOverlay = document.getElementById('overlay-pause');
+const pauseMeta = document.getElementById('pause-meta');
+const pauseResumeBtn = document.getElementById('btn-pause-resume');
+const pauseRestartBtn = document.getElementById('btn-pause-restart');
+const pauseSettingsBtn = document.getElementById('btn-pause-settings');
+const pauseMenuBtn = document.getElementById('btn-pause-menu');
+
+const helpModal = document.getElementById('help-modal');
+const closeHelpBtn = document.getElementById('btn-close-help');
+let pausedForModal = false;
+
+function isWelcomeVisible() {
+  return welcomeOverlay && !welcomeOverlay.classList.contains('hidden');
+}
+
+function isPauseVisible() {
+  return pauseOverlay && !pauseOverlay.classList.contains('hidden');
+}
+
+function renderWelcomeState() {
+  const isClassic = !!settings.classic;
+  if (isClassic && settings.size !== 4 && settings.size !== 5) {
+    settings.size = 4;
+  }
+  welcomeSigBtn?.setAttribute('aria-pressed', String(!isClassic));
+  welcomeClsBtn?.setAttribute('aria-pressed', String(isClassic));
+  if (welcomeDesc) {
+    welcomeDesc.textContent = isClassic
+      ? 'Flat 2D Boggle tray · 8 neighbors · 3 min'
+      : `3D floating cube · ${settings.adjacency} adjacency · peel layers`;
+  }
+  if (welcomeSizes) {
+    welcomeSizes.innerHTML = '';
+    const sizes = isClassic ? [4, 5] : [3, 4, 5, 6];
+    for (const s of sizes) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'seg-btn';
+      btn.textContent = isClassic ? `${s}×${s}` : `${s}³`;
+      btn.setAttribute('aria-pressed', String(settings.size === s));
+      btn.addEventListener('click', () => {
+        settings.size = s;
+        saveSettings(settings);
+        syncUrl('');
+        renderWelcomeState();
+      });
+      welcomeSizes.appendChild(btn);
+    }
+  }
+  if (welcomeBest) {
+    const best = getBestScore(isClassic, settings.size);
+    const label = isClassic ? `Classic ${settings.size}×${settings.size}` : `${settings.size}³ Cube`;
+    welcomeBest.textContent = best > 0 ? `Personal Best (${label}): ★ ${best}` : `${label} · No score yet`;
+  }
+  if (welcomeDailyBtn) {
+    welcomeDailyBtn.textContent = isClassic ? 'Daily 2D' : 'Daily Cube';
+  }
+}
+
+function showWelcome() {
+  hidePause();
+  renderWelcomeState();
+  welcomeOverlay?.classList.remove('hidden');
+  welcomePlayBtn?.focus();
+}
+
+function hideWelcome() {
+  welcomeOverlay?.classList.add('hidden');
+}
+
+function pauseGame() {
+  if (game.state !== STATE.PLAYING && game.state !== STATE.COUNTDOWN) return;
+  game.pause();
+  speech?.stop();
+  if (pauseMeta) {
+    const modeStr = settings.classic
+      ? `Classic ${settings.size}×${settings.size} (2D Boggle)`
+      : `${settings.size}³ Cube · ${settings.adjacency}`;
+    pauseMeta.textContent = modeStr;
+  }
+  pauseOverlay?.classList.remove('hidden');
+  pauseResumeBtn?.focus();
+}
+
+function hidePause() {
+  pauseOverlay?.classList.add('hidden');
+}
+
+function resumeGame() {
+  if (game.state !== STATE.PAUSED) {
+    hidePause();
+    return;
+  }
+  hidePause();
+  game.unpause();
+  if (game.state === STATE.PLAYING) hud.focusInput();
+}
+
+function togglePause() {
+  if (isWelcomeVisible() || document.querySelector('dialog[open]')) return;
+  if (game.state === STATE.PAUSED) resumeGame();
+  else if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) pauseGame();
+}
+
+function openHelp() {
+  if (!helpModal || helpModal.open) return;
+  if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) {
+    game.pause();
+    pausedForModal = true;
+  }
+  helpModal.showModal();
+}
+
+function closeHelp() {
+  if (!helpModal?.open) return;
+  helpModal.close();
+}
+
+function toggleHelp() {
+  if (helpModal?.open) closeHelp();
+  else openHelp();
+}
+
+helpModal?.addEventListener('close', () => {
+  if (pausedForModal) {
+    pausedForModal = false;
+    if (game.state === STATE.PAUSED && !isPauseVisible()) {
+      game.unpause();
+    }
+  }
+});
+
+// Close <dialog> on backdrop click
+for (const dlg of document.querySelectorAll('dialog.sheet')) {
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close('close');
+  });
+}
+
+welcomeSigBtn?.addEventListener('click', () => {
+  settings.classic = false;
+  saveSettings(settings);
+  syncUrl('');
+  renderWelcomeState();
+});
+
+welcomeClsBtn?.addEventListener('click', () => {
+  settings.classic = true;
+  if (settings.size !== 4 && settings.size !== 5) settings.size = 4;
+  settings.adjacency = 'corner';
+  saveSettings(settings);
+  syncUrl('');
+  renderWelcomeState();
+});
+
+welcomePlayBtn?.addEventListener('click', () => {
+  newRound({ urlSeed: '' });
+});
+
+welcomeDailyBtn?.addEventListener('click', () => {
+  const seed = dailySeed(new Date(), settings.size, settings.adjacency, !!settings.classic);
+  newRound({ seed });
+});
+
+welcomeSettingsBtn?.addEventListener('click', () => lobby());
+welcomeHelpBtn?.addEventListener('click', () => openHelp());
+
+pauseResumeBtn?.addEventListener('click', () => resumeGame());
+pauseRestartBtn?.addEventListener('click', () => {
+  hidePause();
+  newRound({ urlSeed: '' });
+});
+pauseSettingsBtn?.addEventListener('click', () => {
+  hidePause();
+  lobby();
+});
+pauseMenuBtn?.addEventListener('click', () => {
+  hidePause();
+  game.reset();
+  showWelcome();
+});
+closeHelpBtn?.addEventListener('click', () => closeHelp());
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN)) {
+    pauseGame();
+  }
+});
+
 // ------------------------------------------------------------ global keys
 
+function isEditableElement(el) {
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
 window.addEventListener('keydown', (e) => {
-  const typing = document.activeElement === hud.input;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  const active = document.activeElement;
+  const typing = active === hud.input;
+  const inField = isEditableElement(active);
+  const openDialog = document.querySelector('dialog[open]');
+
+  if (e.key === 'Escape') {
+    if (helpModal?.open) {
+      e.preventDefault();
+      closeHelp();
+      return;
+    }
+    if (openDialog) return; // let native <dialog> cancel/close
+    if (isWelcomeVisible()) return;
+    if (isPauseVisible()) {
+      e.preventDefault();
+      resumeGame();
+      return;
+    }
+    const hadInput = (selection && selection.path.length > 0) || hud.inputValue().length > 0;
+    if (hadInput || typing) {
+      e.preventDefault();
+      selection?.clear();
+      hud.setInput('');
+      hud.setInputStatus(null);
+      view.setPath([], null);
+      hud.setChips([]);
+      hud.input.blur();
+      return;
+    }
+    if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) {
+      e.preventDefault();
+      pauseGame();
+    }
+    return;
+  }
+
+  if ((e.key === '?' || e.key === 'F1') && !inField) {
+    e.preventDefault();
+    toggleHelp();
+    return;
+  }
+
+  if (openDialog) return;
+
+  if (isWelcomeVisible()) {
+    if ((e.key === 'Enter' || e.key === ' ') && active === document.body) {
+      e.preventDefault();
+      newRound({ urlSeed: '' });
+    }
+    return;
+  }
+
+  if (isPauseVisible()) {
+    if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      resumeGame();
+    }
+    return;
+  }
+
   if (e.key === 'Enter') {
-    if (typing) return; // the field's own keydown handler submits (avoid double submit)
+    if (typing || inField) return; // the field's own keydown handler submits
     e.preventDefault();
     submitTyped();
     return;
   }
-  if (e.key === 'Escape') {
-    selection?.clear();
-    hud.setInput('');
-    hud.setInputStatus(null);
-    view.setPath([], null);
-    hud.setChips([]);
-    hud.input.blur();
-    return;
-  }
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (inField && !typing) return;
   if (typing && /^[a-zA-Z]$/.test(e.key)) return; // let the field have letters
 
   switch (e.key) {
+    case 'p':
+    case 'P':
+      if (!typing) {
+        togglePause();
+        break;
+      }
+      return;
     case 'x':
-    case 'X': {
-      const v = view.effects.peelTarget > 0 ? 0 : 0.45;
-      view.effects.setPeel(v);
-      hud.setPeel(v);
+    case 'X':
+      if (settings.classic) return;
+      {
+        const v = view.effects.peelTarget > 0 ? 0 : 0.45;
+        view.effects.setPeel(v);
+        hud.setPeel(v);
+      }
       break;
-    }
     case '1':
+      if (settings.classic) return;
       view.controls.snap('front');
       break;
     case '2':
+      if (settings.classic) return;
       view.controls.snap('top');
       break;
     case '3':
+      if (settings.classic) return;
       view.controls.snap('iso');
       break;
-     case 't':
-     case 'T':
-       if (!typing) {
-         cycleTheme();
-         break;
-       }
-       return;
+    case 't':
+    case 'T':
+      if (!typing) {
+        cycleTheme();
+        break;
+      }
+      return;
     case 'h':
     case 'H':
       if (!typing) {
@@ -589,10 +921,11 @@ window.addEventListener('keydown', (e) => {
 
 window.addEventListener('keydown', (e) => {
   if (e.defaultPrevented) return;
+  if (document.querySelector('dialog[open]') || isWelcomeVisible() || isPauseVisible()) return;
   // typing anywhere focuses the field (§4.2)
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (!/^[a-zA-Z]$/.test(e.key)) return;
-  if (document.activeElement === hud.input) return;
+  if (isEditableElement(document.activeElement)) return;
   if (keyboardPlay?.active) return;
   hud.focusInput();
 });
@@ -600,11 +933,16 @@ window.addEventListener('keydown', (e) => {
 // ------------------------------------------------------------------- lobby
 
 async function lobby() {
+  const wasPlaying = game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN;
+  if (wasPlaying) game.pause();
   settings.theme = themeSync.getChoice();
   const choice = await openLobby(settings, {
     onThemePreview: (themeId) => themeSync.select(themeId),
   });
-  if (!choice) return;
+  if (!choice) {
+    if (wasPlaying && game.state === STATE.PAUSED && !isPauseVisible()) game.unpause();
+    return;
+  }
   if (choice.settings) {
     if (choice.settings.theme && choice.settings.theme !== themeSync.getChoice()) {
       themeSync.select(choice.settings.theme);
@@ -614,11 +952,12 @@ async function lobby() {
     saveSettings(rest);
   }
   if (choice.action === 'daily') {
-    const seed = dailySeed(new Date(), settings.size, settings.adjacency);
+    const seed = dailySeed(new Date(), settings.size, settings.adjacency, !!settings.classic);
     await newRound({ seed });
   } else if (choice.action === 'play') {
     const parsed = choice.seedString ? parseSeed(choice.seedString) : null;
     if (parsed) {
+      settings.classic = !!parsed.classic;
       settings.size = parsed.size;
       settings.adjacency = parsed.adjacency;
       saveSettings({ ...settings });
@@ -629,24 +968,49 @@ async function lobby() {
   } else {
     game.duration = settings.duration;
     syncUrl(activeUrlSeed);
+    if (isWelcomeVisible()) renderWelcomeState();
+    else if (wasPlaying && game.state === STATE.PAUSED && !isPauseVisible()) game.unpause();
   }
 }
 
-document.getElementById('btn-menu').addEventListener('click', lobby);
-
 urlSettings.onNavigate((rawUrl) => {
   const fromUrl = resolveUrlState(rawUrl);
+  settings.classic = fromUrl.classic;
   settings.size = fromUrl.size;
   settings.adjacency = fromUrl.adjacency;
   settings.duration = fromUrl.duration;
   activeUrlSeed = fromUrl.urlSeed;
-  newRound({ seed: fromUrl.seed, urlSeed: fromUrl.urlSeed, syncUrl: false });
+  if (isWelcomeVisible()) {
+    renderWelcomeState();
+  } else {
+    newRound({ seed: fromUrl.seed, urlSeed: fromUrl.urlSeed, syncUrl: false });
+  }
 });
 
 // ------------------------------------------------------------------- boot
 
 hud.setState(STATE.LOBBY);
-newRound({ seed: bootSeed, urlSeed: activeUrlSeed });
+if (shouldAutostart()) {
+  newRound({ seed: bootSeed, urlSeed: activeUrlSeed });
+} else {
+  // Show a live board backdrop behind the Welcome overlay without starting the round timer
+  showWelcome();
+  requestBoard({
+    size: settings.size,
+    adjacency: settings.classic ? 'corner' : settings.adjacency,
+    classic: !!settings.classic,
+    depth: settings.classic ? 1 : settings.size,
+  })
+    .then((data) => {
+      if (!isWelcomeVisible()) return;
+      const depth = data.depth ?? (data.classic ? 1 : data.size);
+      const grid = new Grid(data.size, data.letters, data.adjacency, depth);
+      view.setBoard(grid);
+      hud.setBoard({ ...data, depth, classic: !!data.classic || depth === 1 });
+      view.frame();
+    })
+    .catch(() => {});
+}
 
 // Expose a tiny handle for debugging / the console.
 Object.assign(globalThis, {

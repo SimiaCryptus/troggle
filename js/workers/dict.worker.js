@@ -14,6 +14,8 @@ const trie = () => (triePromise ??= loadTrie().then((r) => r.trie));
 function serialise(board) {
   return {
     size: board.size,
+    depth: board.depth ?? board.size,
+    classic: !!board.classic,
     adjacency: board.adjacency,
     seed: board.seed,
     seedString: board.seedString,
@@ -40,7 +42,7 @@ self.addEventListener('message', async (e) => {
       return;
     }
     if (type === 'findPath') {
-      const grid = new Grid(opts.size, opts.letters, opts.adjacency);
+      const grid = new Grid(opts.size, opts.letters, opts.adjacency, opts.depth ?? opts.size);
       const paths = findAllPaths(grid, opts.word, { limit: 1 });
       self.postMessage({ id, ok: true, board: { path: paths[0] ?? null } });
       return;

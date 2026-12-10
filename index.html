@@ -123,26 +123,100 @@
   <body>
     <div id="app">
       <header class="topbar">
-        <div id="timer" class="timer" aria-label="time remaining">3:00</div>
-        <div id="title" class="board-meta" aria-label="Board configuration">4³ · corner</div>
+        <div id="timer" class="timer" aria-label="time remaining" aria-live="off">3:00</div>
+        <div class="board-meta-wrap">
+          <div id="title" class="board-meta" aria-label="Board configuration">4³ · corner</div>
+          <span id="classic-badge" class="mode-badge hidden" aria-label="Classic 2D Mode">CLASSIC</span>
+        </div>
         <div class="topbar-right">
-          <div id="score" class="score" aria-label="score">★ 0</div>
-          <button id="btn-theme" class="icon-btn" title="Change theme (T)" aria-label="Change theme">🎨</button>
-          <button id="btn-menu" class="icon-btn" title="Menu (M)" aria-label="Menu">☰</button>
+          <div id="score" class="score" aria-label="score" aria-live="polite">★ 0</div>
+          <button id="btn-pause" class="icon-btn" title="Pause (P)" aria-label="Pause">❚❚</button>
+          <button id="btn-theme" class="icon-btn hide-sm" title="Change theme (T)" aria-label="Change theme">🎨</button>
+          <button id="btn-help" class="icon-btn hide-sm" title="Help &amp; Shortcuts (?)" aria-label="Help and shortcuts">?</button>
+          <button id="btn-menu" class="icon-btn" title="Settings (M)" aria-label="Settings">☰</button>
         </div>
       </header>
 
       <main id="stage" class="stage">
         <canvas id="board" aria-label="Troggle cube" role="img"></canvas>
 
-        <div id="overlay-loading" class="overlay">
+        <div id="overlay-loading" class="overlay hidden">
           <div class="spinner" aria-hidden="true"></div>
           <p>Rolling the cube…</p>
         </div>
         <div id="overlay-countdown" class="overlay hidden" aria-hidden="true"><span>3</span></div>
 
-        <div class="viewtools" role="group" aria-label="View tools">
-          <label class="rangetool">
+        <section
+          id="overlay-welcome"
+          class="modal-overlay hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="welcome-title"
+        >
+          <div class="modal-card welcome-card">
+            <h1 id="welcome-title">Troggle</h1>
+            <p class="welcome-hook">
+              Trace connected letters before time runs out — in a 3D cube or Classic 2D Boggle.
+            </p>
+
+            <div class="segmented" role="group" aria-label="Game mode">
+              <button
+                type="button"
+                id="welcome-mode-signature"
+                class="seg-btn"
+                data-classic-mode="false"
+                aria-pressed="true"
+              >
+                3D Cube
+              </button>
+              <button
+                type="button"
+                id="welcome-mode-classic"
+                class="seg-btn"
+                data-classic-mode="true"
+                aria-pressed="false"
+              >
+                Classic 2D
+              </button>
+            </div>
+            <p id="welcome-mode-desc" class="welcome-desc">
+              3D floating cube · 26 neighbors · peel layers
+            </p>
+
+            <div id="welcome-sizes" class="segmented sizes-row" role="group" aria-label="Board size"></div>
+            <p id="welcome-best" class="welcome-best muted"></p>
+
+            <button type="button" id="welcome-play" class="primary welcome-play-btn">Play</button>
+
+            <div class="welcome-utils">
+              <button type="button" id="welcome-daily" class="util-btn">Daily</button>
+              <button type="button" id="welcome-settings" class="util-btn">⚙ Settings</button>
+              <button type="button" id="welcome-help" class="util-btn">? How to Play</button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="overlay-pause"
+          class="modal-overlay hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pause-title"
+        >
+          <div class="modal-card pause-card">
+            <h2 id="pause-title">Paused</h2>
+            <p id="pause-meta" class="muted"></p>
+            <div class="pause-actions">
+              <button type="button" id="btn-pause-resume" class="primary">Resume</button>
+              <button type="button" id="btn-pause-restart">Restart</button>
+              <button type="button" id="btn-pause-settings">Settings</button>
+              <button type="button" id="btn-pause-menu" class="ghost">Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="viewtools" id="viewtools" role="group" aria-label="View tools">
+          <label class="rangetool" id="peel-tool">
             <span id="peel-label">peel 0%</span>
             <input
               id="peel-slider"
@@ -155,9 +229,9 @@
             />
           </label>
           <div class="tool-row">
-            <button id="btn-front" class="tool" title="Front view (1)">front</button>
-            <button id="btn-top" class="tool" title="Top view (2)">top</button>
-            <button id="btn-iso" class="tool" title="Iso view (3)">iso</button>
+            <button id="btn-front" class="tool cube-only" title="Front view (1)">front</button>
+            <button id="btn-top" class="tool cube-only" title="Top view (2)">top</button>
+            <button id="btn-iso" class="tool cube-only" title="Iso view (3)">iso</button>
             <button id="btn-hint" class="tool" title="Get a hint (H)">hint</button>
             <button id="btn-end" class="tool" title="End round & see answers">end</button>
           </div>
@@ -200,12 +274,18 @@
     <div id="announcer" class="sr-only" aria-live="polite"></div>
     <div id="sr-board" class="sr-only" aria-label="Board contents"></div>
 
-    <dialog id="lobby" class="sheet">
+    <dialog id="lobby" class="sheet" aria-labelledby="lobby-title">
       <form method="dialog" id="lobby-form">
-        <h2>Troggle</h2>
+        <h2 id="lobby-title">Settings &amp; New Round</h2>
         <p class="muted">
-          Boggle in a cube. Walk a path through the block before the sand runs out.
+          Choose 3D Cube or Classic 2D Boggle, board size, and round timer.
         </p>
+
+        <h3>Gameplay &amp; Rules</h3>
+        <label class="check classic-toggle-row">
+          <input id="set-classic" type="checkbox" />
+          <span><strong>Classic 2D Boggle</strong> — flat 4×4 or 5×5 tray, 8 neighbors</span>
+        </label>
 
         <label
           >Size
@@ -217,7 +297,7 @@
           </select>
         </label>
 
-        <label
+        <label id="adjacency-field"
           >Adjacency
           <select id="set-adjacency">
             <option value="corner">corner — 26 neighbours (easiest)</option>
@@ -236,6 +316,13 @@
             <option value="600">10 min</option>
           </select>
         </label>
+
+        <label
+          >Seed (optional)
+          <input id="seed-input" type="text" placeholder="troggle:4:corner:8f31c2ab" />
+        </label>
+
+        <h3>Visuals &amp; Comfort</h3>
         <label
           >Theme
           <select id="set-theme">
@@ -245,20 +332,44 @@
 
         <label class="check"> <input id="set-reduced" type="checkbox" /> Reduce motion </label>
 
-        <label
-          >Seed (optional)
-          <input id="seed-input" type="text" placeholder="troggle:4:corner:8f31c2ab" />
-        </label>
-
         <div class="row">
           <button id="btn-play" value="play" class="primary">Play</button>
-          <button id="btn-daily" value="daily" type="submit">Daily Cube</button>
+          <button id="btn-daily" value="daily" type="submit">Daily</button>
+          <button id="btn-reset-defaults" type="button" class="ghost">Reset Defaults</button>
           <button id="btn-close-lobby" value="close" type="submit" class="ghost">Close</button>
         </div>
       </form>
     </dialog>
 
-    <dialog id="results" class="sheet">
+    <dialog id="help-modal" class="sheet" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play &amp; Shortcuts</h2>
+      <p class="muted">
+        Find English words of 3+ letters (4+ on 6³) by connecting adjacent letters without reusing
+        the same tile in a word.
+      </p>
+      <h3>Modes</h3>
+      <ul class="help-list">
+        <li><strong>3D Cube (Signature):</strong> Orbit the cube, use Peel to see inside, and earn layer, 3D volume, and deep-core bonuses.</li>
+        <li><strong>Classic 2D Boggle:</strong> Flat 4×4 or 5×5 letter tray with locked overhead view, standard 8-neighbor tracing, and a 3-minute timer.</li>
+      </ul>
+      <h3>Controls &amp; Shortcuts</h3>
+      <dl class="shortcuts-grid">
+        <dt>Tap / Drag</dt><dd>Tap letters (or drag across tiles in Classic 2D); drag to orbit in 3D</dd>
+        <dt><kbd>Type</kbd> + <kbd>Enter</kbd></dt><dd>Type words directly and submit</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close modal, clear current word, or toggle Pause</dd>
+        <dt><kbd>P</kbd></dt><dd>Pause / Resume round</dd>
+        <dt><kbd>?</kbd> / <kbd>F1</kbd></dt><dd>Toggle this Help modal</dd>
+        <dt><kbd>H</kbd></dt><dd>Show a letter hint</dd>
+        <dt><kbd>T</kbd></dt><dd>Cycle visual theme</dd>
+        <dt><kbd>X</kbd> / <kbd>1</kbd>–<kbd>3</kbd></dt><dd>Toggle Peel / snap 3D camera (Front, Top, Iso)</dd>
+        <dt><kbd>Arrows</kbd> / <kbd>WASD</kbd></dt><dd>Move grid cursor (<kbd>Q</kbd>/<kbd>E</kbd> change layer, <kbd>Space</kbd> select)</dd>
+      </dl>
+      <div class="row">
+        <button id="btn-close-help" type="button" class="primary">Got it</button>
+      </div>
+    </dialog>
+
+    <dialog id="results" class="sheet" aria-labelledby="res-title">
       <h2 id="res-title">Time!</h2>
       <p class="res-score"><span id="res-score">0</span> <small>points</small></p>
       <p id="res-stats" class="muted"></p>

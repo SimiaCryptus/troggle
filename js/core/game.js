@@ -20,6 +20,7 @@ export const STATE = Object.freeze({
   LOBBY: 'lobby',
   COUNTDOWN: 'countdown',
   PLAYING: 'playing',
+  PAUSED: 'paused',
   RESULTS: 'results',
 });
 
@@ -73,6 +74,8 @@ export class Game extends EventTarget {
     this._phaseStart = 0;
     this._playStart = 0;
     this._endedAt = 0;
+    this._pausedAt = 0;
+    this._pausedFrom = null;
   }
 
   // ------------------------------------------------------------ accessors
@@ -91,12 +94,14 @@ export class Game extends EventTarget {
 
   /** Seconds left in the current phase (countdown or play). */
   remaining(now = this.now()) {
-    if (this.state === STATE.COUNTDOWN) {
-      return Math.max(0, this.countdown - (now - this._phaseStart) / 1000);
+    const t = this.state === STATE.PAUSED ? this._pausedAt : now;
+    const effectiveState = this.state === STATE.PAUSED ? this._pausedFrom : this.state;
+    if (effectiveState === STATE.COUNTDOWN) {
+      return Math.max(0, this.countdown - (t - this._phaseStart) / 1000);
     }
-    if (this.state === STATE.PLAYING) {
+    if (effectiveState === STATE.PLAYING) {
       if (this.duration <= 0) return Infinity;
-      return Math.max(0, this.duration - (now - this._playStart) / 1000);
+      return Math.max(0, this.duration - (t - this._playStart) / 1000);
     }
     return 0;
   }
@@ -104,6 +109,9 @@ export class Game extends EventTarget {
   /** Seconds of play elapsed. */
   elapsed(now = this.now()) {
     if (this.state === STATE.PLAYING) return (now - this._playStart) / 1000;
+    if (this.state === STATE.PAUSED && this._pausedFrom === STATE.PLAYING) {
+      return (this._pausedAt - this._playStart) / 1000;
+    }
     if (this.state === STATE.RESULTS) return (this._endedAt - this._playStart) / 1000;
     return 0;
   }
@@ -155,13 +163,50 @@ export class Game extends EventTarget {
     }
   }
 
+  /** Pause an active round or countdown. */
+  pause(now = this.now()) {
+    if (this.state !== STATE.PLAYING && this.state !== STATE.COUNTDOWN) return false;
+    this._stopTimer();
+    this._pausedFrom = this.state;
+    this._pausedAt = now;
+    this._setState(STATE.PAUSED);
+    return true;
+  }
+
+  /** Unpause a paused round or countdown. */
+  unpause(now = this.now()) {
+    if (this.state !== STATE.PAUSED || !this.board) return false;
+    const pausedDuration = Math.max(0, now - this._pausedAt);
+    if (this._pausedFrom === STATE.COUNTDOWN) {
+      this._phaseStart += pausedDuration;
+    } else {
+      this._playStart += pausedDuration;
+    }
+    const target = this._pausedFrom || STATE.PLAYING;
+    this._pausedFrom = null;
+    this._setState(target);
+    if (this.autoTick && typeof setInterval === 'function' && !this._timer) {
+      this._timer = setInterval(() => this.tick(), this.tickInterval);
+    }
+    this.tick(now);
+    return true;
+  }
+
   /** Finish the round (timer expiry or user action). */
   end(now = this.now()) {
-    if (this.state !== STATE.PLAYING && this.state !== STATE.COUNTDOWN) return this.results;
+    if (
+      this.state !== STATE.PLAYING &&
+      this.state !== STATE.COUNTDOWN &&
+      this.state !== STATE.PAUSED
+    ) {
+      return this.results;
+    }
+    const endTime = this.state === STATE.PAUSED ? this._pausedAt : now;
     this._stopTimer();
-    this._endedAt = now;
-    const timeUp = this.duration > 0 && (now - this._playStart) / 1000 >= this.duration;
+    this._endedAt = endTime;
+    const timeUp = this.duration > 0 && (endTime - this._playStart) / 1000 >= this.duration;
     this.results = this._buildResults(timeUp);
+    this._pausedFrom = null;
     this._setState(STATE.RESULTS);
     this._emit('end', this.results);
     return this.results;
@@ -285,6 +330,8 @@ export class Game extends EventTarget {
     return {
       seedString: this.board.seedString ?? null,
       size: this.board.size,
+      depth: this.board.depth ?? this.board.size,
+      classic: !!this.board.classic,
       adjacency: this.board.adjacency,
       score: this.score,
       found,
