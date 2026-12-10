@@ -31,6 +31,7 @@ import {
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
+import { initMultiplayer } from './multiplayer.js';
 
 const VALID_DURATIONS = new Set([0, 90, 180, 300, 600]);
 const urlSettings = createUrlSettings({
@@ -77,10 +78,18 @@ function hasClassicModeAlias() {
   }
 }
 
+function hasRoomParam() {
+  try {
+    return new URLSearchParams(window.location.search).has('room');
+  } catch {
+    return false;
+  }
+}
+
 function shouldAutostart() {
   try {
     const p = new URLSearchParams(window.location.search);
-    return p.get('autostart') === '1' || p.get('autostart') === 'true' || p.has('room') || p.has('seed');
+    return p.get('autostart') === '1' || p.get('autostart') === 'true' || p.has('seed');
   } catch {
     return false;
   }
@@ -153,6 +162,7 @@ let speech = null;
 let keyboardPlay = null;
 let previewTimer = null;
 let hintTimer = null;
+let mp = null;
 
 view.start();
 // ------------------------------------------------------------------ themes
@@ -285,8 +295,17 @@ async function newRound(opts = {}) {
 
   hud.setBoard(board);
   hud.setSrMirror(grid);
-  game.duration = settings.duration;
-  game.start(board);
+  game.duration = opts.duration != null ? opts.duration : settings.duration;
+  if (opts.phaseStartMs != null) {
+    game.startAt(board, {
+      phaseStartMs: opts.phaseStartMs,
+      countdown: opts.countdown ?? 3,
+      duration: game.duration,
+    });
+  } else {
+    game.countdown = 3;
+    game.start(board);
+  }
   hud.setLoading(false);
   view.frame();
 }
@@ -373,28 +392,41 @@ game.addEventListener('state', (e) => {
 });
 
 game.addEventListener('word', (e) => {
-  const { word, score, path } = e.detail;
-  toast(`+${score.total} ${word.toUpperCase()}`, 'good', badges(score));
-  hud.setScore(game.score, true);
-  hud.addFound(e.detail);
-  hud.announce(`${word}, ${score.total} points.`);
-  view.celebrate(path);
-  hud.setInput('');
-  hud.setInputStatus(null);
-  hud.setChips([]);
-  view.setPath([], null);
+  const { word, score, path, replayed } = e.detail;
+  const claimant = mp?.onLocalWord(e.detail) || null;
+  hud.setScore(game.score, !replayed);
+  hud.addFound(e.detail, claimant);
+  if (!replayed) {
+    toast(`+${score.total} ${word.toUpperCase()}`, 'good', badges(score));
+    hud.announce(`${word}, ${score.total} points.`);
+    view.celebrate(path);
+    hud.setInput('');
+    hud.setInputStatus(null);
+    hud.setChips([]);
+    view.setPath([], null);
+  }
 });
 
 game.addEventListener('miss', (e) => {
-  const { reason, word } = e.detail;
-  toast(missText(reason, word), reason === REASON.ALREADY_FOUND ? 'grey' : 'warn');
+  const { reason, word, claimant } = e.detail;
+  const isGrey = reason === REASON.ALREADY_FOUND || reason === REASON.CLAIMED_BY_OTHER;
+  toast(missText(reason, word, claimant), isGrey ? 'grey' : 'warn');
   hud.shake();
 });
 
 game.addEventListener('end', (e) => {
   const results = e.detail;
-  recordRound(results);
   hud.setTimer(game.duration <= 0 ? Infinity : 0, results.duration);
+  if (mp?.isActive()) {
+    const mpData = mp.onGameEnd();
+    showResults(results, {
+      onAgain: () => mp.requestRematch(),
+      onReplay: (path) => preview(path, 2200),
+      mp: mpData,
+    });
+    return;
+  }
+  recordRound(results);
   showResults(results, {
     onAgain: () => newRound({ seed: undefined }),
     onResume: () => {
@@ -414,7 +446,7 @@ function badges(score) {
   return b.join(' ');
 }
 
-function missText(reason, word) {
+function missText(reason, word, claimant) {
   switch (reason) {
     case REASON.NOT_A_WORD:
       return 'not a word';
@@ -422,6 +454,8 @@ function missText(reason, word) {
       return 'not on the cube';
     case REASON.ALREADY_FOUND:
       return 'already found';
+    case REASON.CLAIMED_BY_OTHER:
+      return claimant?.name ? `claimed by ${claimant.name}` : 'already claimed';
     case REASON.TOO_SHORT:
       return `${game.minWordLength}+ letters`;
     case REASON.BAD_PATH:
@@ -457,6 +491,7 @@ function clearHint() {
   view.setHint(-1);
 }
 function giveHint() {
+  if (mp?.isActive()) return;
   if (game.state !== STATE.PLAYING || !board) return;
   if (!board.words || board.words.size === 0) {
     toast('No dictionary hints available', 'grey');
@@ -539,6 +574,10 @@ hud.bind({
   onSnap: (which) => view.controls.snap(which),
   onHint: () => giveHint(),
   onEnd: () => {
+    if (mp?.isActive()) {
+      mp.requestEndRound();
+      return;
+    }
     if (
       game.state === STATE.PLAYING ||
       game.state === STATE.COUNTDOWN ||
@@ -668,6 +707,7 @@ function hideWelcome() {
 }
 
 function pauseGame() {
+  if (mp?.isActive()) return;
   if (game.state !== STATE.PLAYING && game.state !== STATE.COUNTDOWN) return;
   game.pause();
   speech?.stop();
@@ -696,6 +736,7 @@ function resumeGame() {
 }
 
 function togglePause() {
+  if (mp?.isActive()) return;
   if (isWelcomeVisible() || document.querySelector('dialog[open]')) return;
   if (game.state === STATE.PAUSED) resumeGame();
   else if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) pauseGame();
@@ -703,7 +744,7 @@ function togglePause() {
 
 function openHelp() {
   if (!helpModal || helpModal.open) return;
-  if (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN) {
+  if (!mp?.isActive() && (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN)) {
     game.pause();
     pausedForModal = true;
   }
@@ -781,6 +822,7 @@ pauseMenuBtn?.addEventListener('click', () => {
 closeHelpBtn?.addEventListener('click', () => closeHelp());
 
 document.addEventListener('visibilitychange', () => {
+  if (mp?.isActive()) return;
   if (document.hidden && (game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN)) {
     pauseGame();
   }
@@ -933,6 +975,7 @@ window.addEventListener('keydown', (e) => {
 // ------------------------------------------------------------------- lobby
 
 async function lobby() {
+  if (mp?.isActive()) return;
   const wasPlaying = game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN;
   if (wasPlaying) game.pause();
   settings.theme = themeSync.getChoice();
@@ -974,6 +1017,7 @@ async function lobby() {
 }
 
 urlSettings.onNavigate((rawUrl) => {
+  if (mp?.isActive()) return;
   const fromUrl = resolveUrlState(rawUrl);
   settings.classic = fromUrl.classic;
   settings.size = fromUrl.size;
@@ -990,7 +1034,25 @@ urlSettings.onNavigate((rawUrl) => {
 // ------------------------------------------------------------------- boot
 
 hud.setState(STATE.LOBBY);
-if (shouldAutostart()) {
+mp = initMultiplayer({
+  game,
+  hud,
+  settings,
+  getBoard: () => board,
+  startSeededRound: (opts) => newRound(opts),
+  hideModals: () => {
+    hideWelcome();
+    hidePause();
+  },
+  onLeaveToSolo: () => {
+    showWelcome();
+  },
+});
+
+if (hasRoomParam()) {
+  hideWelcome();
+  hud.setLoading(true, 'Joining room…');
+} else if (shouldAutostart()) {
   newRound({ seed: bootSeed, urlSeed: activeUrlSeed });
 } else {
   // Show a live board backdrop behind the Welcome overlay without starting the round timer
@@ -1002,7 +1064,7 @@ if (shouldAutostart()) {
     depth: settings.classic ? 1 : settings.size,
   })
     .then((data) => {
-      if (!isWelcomeVisible()) return;
+      if (!isWelcomeVisible() || mp?.isActive()) return;
       const depth = data.depth ?? (data.classic ? 1 : data.size);
       const grid = new Grid(data.size, data.letters, data.adjacency, depth);
       view.setBoard(grid);
@@ -1021,6 +1083,7 @@ Object.assign(globalThis, {
     game,
     view,
     hud,
+    mp,
     get seed() {
       return board && encodeSeed(board);
     },

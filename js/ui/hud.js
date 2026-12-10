@@ -29,6 +29,10 @@ export class Hud {
     this.classicBadge = $('classic-badge');
     this.cubeOnlyBtns = [...document.querySelectorAll('.cube-only')];
     this.pauseBtn = $('btn-pause');
+    this.hintBtn = $('btn-hint');
+    this.endBtn = $('btn-end');
+    this.menuBtn = $('btn-menu');
+    this.mpStrip = $('mp-roster-strip');
     this.mic = $('btn-mic');
     this.hintLine = $('hint-line');
 
@@ -179,17 +183,92 @@ export class Hud {
     }
   }
 
-  addFound(entry) {
+  addFound(entry, claimant = null) {
     this._count++;
     this.foundCount.textContent = String(this._count);
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.innerHTML = `${entry.word.toUpperCase()}<b>${entry.score.total}</b>`;
-    btn.title = 'Replay this path';
+    if (claimant) {
+      if (!claimant.isMe) btn.classList.add('mp-claimed-other');
+      const pill = document.createElement('span');
+      pill.className = 'mp-claim-pill';
+      pill.style.background = claimant.color;
+      pill.textContent = claimant.initials;
+      pill.title = claimant.name;
+      btn.appendChild(pill);
+    }
+    btn.appendChild(document.createTextNode(entry.word.toUpperCase()));
+    const pts = document.createElement('b');
+    pts.textContent = String(entry.score.total);
+    btn.appendChild(pts);
+    btn.title = claimant ? `Claimed by ${claimant.name} — tap to replay path` : 'Replay this path';
     btn.addEventListener('click', () => this.on?.onReplay?.(entry));
     li.appendChild(btn);
     this.foundList.prepend(li);
+  }
+
+  // ----------------------------------------------------------- multiplayer
+
+  setMultiplayerControls({ active = false, canEnd = true } = {}) {
+    this.pauseBtn?.classList.toggle('hidden', active);
+    this.hintBtn?.classList.toggle('hidden', active);
+    this.menuBtn?.classList.toggle('hidden', active);
+    this.endBtn?.classList.toggle('hidden', active && !canEnd);
+  }
+
+  renderMultiplayerRoster(info) {
+    if (!this.mpStrip) return;
+    if (!info) {
+      this.mpStrip.classList.add('hidden');
+      this.mpStrip.innerHTML = '';
+      return;
+    }
+    this.mpStrip.classList.remove('hidden');
+    this.mpStrip.innerHTML = '';
+
+    const tag = document.createElement('span');
+    tag.className = 'mp-strip-tag';
+    tag.textContent = info.modeLabel || 'Online';
+    this.mpStrip.appendChild(tag);
+
+    const row = document.createElement('div');
+    row.className = 'mp-strip-players';
+
+    const list = (info.players || []).slice().sort((a, b) => {
+      const sa = info.scores?.get(a.uid)?.score ?? 0;
+      const sb = info.scores?.get(b.uid)?.score ?? 0;
+      return sb - sa || (a.seat ?? 99) - (b.seat ?? 99);
+    });
+
+    for (const p of list) {
+      const chip = document.createElement('span');
+      chip.className = 'mp-player-chip';
+      if (p.uid === info.myUid) chip.classList.add('is-me');
+      if (p.connected === false) chip.classList.add('is-off');
+
+      const dot = document.createElement('span');
+      dot.className = 'mp-dot';
+      dot.style.background = p.color || 'var(--accent)';
+
+      const name = document.createElement('span');
+      name.className = 'mp-player-name';
+      name.textContent = p.uid === info.myUid ? `${p.name} (you)` : p.name;
+
+      const st = info.scores?.get(p.uid) || { score: 0, count: 0 };
+      const scoreEl = document.createElement('span');
+      scoreEl.className = 'mp-player-stat';
+      scoreEl.textContent = `★${st.score}`;
+
+      const wordsEl = document.createElement('span');
+      wordsEl.className = 'mp-player-words';
+      wordsEl.textContent = `${st.count}w`;
+
+      chip.append(dot, name, scoreEl, wordsEl);
+      row.appendChild(chip);
+    }
+
+    this.mpStrip.appendChild(row);
   }
 
   // ---------------------------------------------------------------- input

@@ -835,3 +835,287 @@ kbd {
     font-size: 0.78rem;
   }
 }
+
+/* -------------------------------------------------------- multiplayer */
+
+.top-chrome {
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-roster-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px max(12px, env(safe-area-inset-right)) 5px
+    max(12px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left));
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 0.78rem;
+}
+.mp-roster-strip::-webkit-scrollbar {
+  display: none;
+}
+.mp-roster-strip.hidden {
+  display: none;
+}
+
+.mp-strip-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--accent) 18%, var(--color-surface-2));
+  color: var(--accent);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--line));
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mp-strip-players {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mp-player-chip.is-me {
+  border-color: color-mix(in oklab, var(--accent) 65%, var(--line));
+  background: color-mix(in oklab, var(--accent) 12%, var(--color-surface-2));
+}
+.mp-player-chip.is-off {
+  opacity: 0.5;
+}
+.mp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mp-player-name {
+  font-weight: 600;
+  max-width: 10ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-player-stat {
+  color: var(--accent2);
+  font-weight: 800;
+}
+.mp-player-words {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* Found-list claimant badge (Communal Blitz) */
+.found-list li button.mp-claimed-other {
+  opacity: 0.82;
+}
+.mp-claim-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+  padding: 0 5px;
+  min-width: 18px;
+  height: 16px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #0b0e14;
+  vertical-align: middle;
+}
+
+/* Multiplayer Waiting / Room Lobby Modal */
+.mp-lobby-card {
+  width: min(400px, 92vw);
+}
+.mp-lobby-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.mp-lobby-hdr h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.mp-lobby-meta {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+}
+.mp-lobby-qr {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 4px;
+}
+.mp-lobby-qr svg {
+  border-radius: 10px;
+  display: block;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+.mp-lobby-qr-cap {
+  margin: 0 0 12px;
+  font-size: 0.76rem;
+}
+.mp-lobby-players {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  font-size: 0.86rem;
+}
+.mp-lobby-players li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp-lobby-players li.is-off {
+  opacity: 0.5;
+}
+.mp-lobby-badge {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.mp-lobby-status {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  min-height: 1.2em;
+}
+.mp-lobby-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mp-lobby-actions button {
+  appearance: none;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: 700 0.92rem inherit;
+  border: 1px solid var(--line);
+  background: var(--color-surface-1);
+  color: var(--fg);
+}
+.mp-lobby-actions button.primary {
+  background: var(--accent);
+  color: var(--color-on-accent);
+  border-color: transparent;
+}
+.mp-lobby-actions button.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+.mp-lobby-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Multiplayer Results Standings */
+.res-mp-standings {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.res-mp-standings.hidden {
+  display: none;
+}
+.res-mp-banner {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.res-mp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.res-mp-table th,
+.res-mp-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.res-mp-table tr:last-child td {
+  border-bottom: none;
+}
+.res-mp-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.res-mp-table td.num,
+.res-mp-table th.num {
+  text-align: right;
+}
+.res-mp-table tr.is-me td {
+  font-weight: 700;
+}
+.res-mp-table tr.is-winner td:first-child {
+  color: var(--accent2);
+  font-weight: 800;
+}
+.res-mp-cancelled {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.res-mp-cancelled-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+.res-mp-cancelled-word {
+  text-decoration: line-through;
+  opacity: 0.72;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--color-surface-1);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+}
+
+.icon-btn.hidden,
+.tool.hidden {
+  display: none;
+}

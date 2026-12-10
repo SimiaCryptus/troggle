@@ -30,6 +30,7 @@ export const REASON = Object.freeze({
   EMPTY: 'empty',
   TOO_SHORT: 'too-short',
   ALREADY_FOUND: 'already-found',
+  CLAIMED_BY_OTHER: 'claimed-by-other',
   NOT_A_WORD: 'not-a-word',
   NO_PATH: 'no-path',
   BAD_PATH: 'bad-path',
@@ -67,6 +68,12 @@ export class Game extends EventTarget {
     this.board = null;
     /** @type {Map<string, {word:string, score:object, path:number[], at:number}>} */
     this.found = new Map();
+    /** @type {Map<string, object>} Words claimed by other players in Communal Blitz */
+    this.blockedWords = new Map();
+    /** @type {string|null} Active multiplayer mode ('classic-boggle' | 'communal-blitz' | null) */
+    this.mpMode = null;
+    /** @type {((info: {word:string, score:object, path:number[]}) => boolean)|null} */
+    this.onBeforeCommit = null;
     this.misses = 0;
     this.results = null;
 
@@ -126,6 +133,7 @@ export class Game extends EventTarget {
     this._stopTimer();
     this.board = board;
     this.found = new Map();
+    this.blockedWords = new Map();
     this.misses = 0;
     this.results = null;
 
@@ -135,6 +143,44 @@ export class Game extends EventTarget {
       this._setState(STATE.COUNTDOWN);
     } else {
       this._playStart = now;
+      this._setState(STATE.PLAYING);
+    }
+
+    if (this.autoTick && typeof setInterval === 'function') {
+      this._timer = setInterval(() => this.tick(), this.tickInterval);
+    }
+    this.tick(now);
+  }
+
+  /**
+   * Begin a synchronized multiplayer round anchored to `phaseStartMs`.
+   * Handles mid-countdown, mid-round, and already-expired reconnects cleanly.
+   */
+  startAt(board, { phaseStartMs, countdown, duration } = {}) {
+    if (!board || !board.grid) throw new Error('startAt() needs a board with a grid');
+    this._stopTimer();
+    this.board = board;
+    this.found = new Map();
+    this.blockedWords = new Map();
+    this.misses = 0;
+    this.results = null;
+
+    if (typeof countdown === 'number') this.countdown = Math.max(0, countdown);
+    if (typeof duration === 'number') this.duration = Math.max(0, duration);
+
+    const now = this.now();
+    this._phaseStart = typeof phaseStartMs === 'number' ? phaseStartMs : now;
+    this._playStart = this._phaseStart + this.countdown * 1000;
+
+    if (this.duration > 0 && now >= this._playStart + this.duration * 1000) {
+      this._setState(STATE.PLAYING);
+      this.end(this._playStart + this.duration * 1000);
+      return;
+    }
+
+    if (this.countdown > 0 && now < this._playStart) {
+      this._setState(STATE.COUNTDOWN);
+    } else {
       this._setState(STATE.PLAYING);
     }
 
@@ -263,15 +309,50 @@ export class Game extends EventTarget {
     if (!word) return this._reject(REASON.EMPTY, word, path, false);
     if (word.length < this.minWordLength) return this._reject(REASON.TOO_SHORT, word, path);
     if (this.found.has(word)) return this._reject(REASON.ALREADY_FOUND, word, path, false);
+    if (this.blockedWords.has(word)) {
+      return this._reject(REASON.CLAIMED_BY_OTHER, word, path, false, {
+        claimant: this.blockedWords.get(word),
+      });
+    }
 
     const hit = this._lookup(word);
     if (!hit.ok) return this._reject(hit.reason, word, path);
 
-    const entry = { word, score: hit.score, path: hit.path, at: this.elapsed() };
+    if (typeof this.onBeforeCommit === 'function') {
+      const proceed = this.onBeforeCommit({ word, score: hit.score, path: hit.path });
+      if (proceed === false) {
+        return { ok: true, pending: true, reason: REASON.OK, word, score: hit.score, path: hit.path };
+      }
+    }
+
+    return this.commitWord(word, { score: hit.score, path: hit.path });
+  }
+
+  /**
+   * Commit a validated word into `this.found` and emit 'word'.
+   * Used directly by submitWord() and by multiplayer Communal Blitz on server echo.
+   */
+  commitWord(word, { score, path, at, replayed = false } = {}) {
+    if (!word || this.found.has(word)) return { ok: false, reason: REASON.ALREADY_FOUND, word };
+    let finalScore = score;
+    let finalPath = path;
+    if (!finalScore || !finalPath) {
+      const hit = this.board ? this._lookup(word) : { ok: false };
+      if (!hit.ok) return { ok: false, reason: hit.reason || REASON.NOT_A_WORD, word };
+      finalScore = finalScore || hit.score;
+      finalPath = finalPath || hit.path;
+    }
+    const entry = { word, score: finalScore, path: finalPath, at: at ?? this.elapsed() };
     this.found.set(word, entry);
-    const result = { ok: true, reason: REASON.OK, word, score: hit.score, path: hit.path };
+    const result = { ok: true, reason: REASON.OK, word, score: finalScore, path: finalPath, replayed };
     this._emit('word', result);
     return result;
+  }
+
+  /** Record a word claimed by another player (Communal Blitz). */
+  blockWord(word, claimant) {
+    if (!word) return;
+    this.blockedWords.set(word, claimant);
   }
 
   /**
@@ -305,10 +386,12 @@ export class Game extends EventTarget {
     return { ok: true, score: best.score, path: best.path };
   }
 
-  _reject(reason, word, path, countsAsMiss = true) {
-    const result = { ok: false, reason, word, path: path ?? null };
+  _reject(reason, word, path, countsAsMiss = true, extra = null) {
+    const result = { ok: false, reason, word, path: path ?? null, ...(extra || {}) };
     if (countsAsMiss && this.state === STATE.PLAYING) {
       this.misses++;
+      this._emit('miss', result);
+    } else if (reason === REASON.CLAIMED_BY_OTHER && this.state === STATE.PLAYING) {
       this._emit('miss', result);
     }
     return result;
