@@ -162,11 +162,7 @@ export function openLobby(settings, { onThemePreview } = {}) {
       dlg.removeEventListener('close', onClose);
       const action = dlg.returnValue;
       const isClassic = !!classicEl?.checked;
-      const nextSize = isClassic
-        ? Number(size.value) === 5
-          ? 5
-          : 4
-        : Number(size.value);
+      const nextSize = isClassic ? (Number(size.value) === 5 ? 5 : 4) : Number(size.value);
       const next = {
         classic: isClassic,
         size: nextSize,

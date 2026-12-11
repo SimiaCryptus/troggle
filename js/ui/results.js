@@ -69,9 +69,7 @@ export function updateMultiplayerStandings(mp) {
       dot.style.marginRight = '6px';
       tdName.appendChild(dot);
       tdName.appendChild(
-        document.createTextNode(
-          `${row.name}${row.isMe ? ' (you)' : ''}${row.dnf ? ' · DNF' : ''}`
-        )
+        document.createTextNode(`${row.name}${row.isMe ? ' (you)' : ''}${row.dnf ? ' · DNF' : ''}`)
       );
 
       const tdWords = document.createElement('td');
@@ -131,7 +129,9 @@ export function showResults(results, { onAgain, onResume, onLobby, onReplay, mp 
   $('res-stats').textContent =
     `${results.found.length} words${results.possible ? ` of ${results.possible} possible` : ''} · ` +
     `${results.wordsPerMinute.toFixed(1)} wpm · ${results.misses} misses · ` +
-    (results.classic ? `Classic ${results.size}×${results.size} (8-neighbor)` : `${results.adjacency} adjacency`);
+    (results.classic
+      ? `Classic ${results.size}×${results.size} (8-neighbor)`
+      : `${results.adjacency} adjacency`);
 
   const bestBox = $('res-best');
   bestBox.innerHTML = '';
@@ -151,7 +151,6 @@ export function showResults(results, { onAgain, onResume, onLobby, onReplay, mp 
   if (details) {
     details.open = false; // Hidden by default to avoid spoilers
   }
-
 
   const list = $('res-missed');
   list.innerHTML = '';
@@ -182,7 +181,7 @@ export function showResults(results, { onAgain, onResume, onLobby, onReplay, mp 
   const share = $('btn-share');
   const lobby = $('btn-lobby');
   if (again) {
-    again.textContent = mp ? (mp.againLabel || 'Rematch') : 'Play again';
+    again.textContent = mp ? mp.againLabel || 'Rematch' : 'Play again';
     again.disabled = Boolean(mp && mp.againDisabled);
     again.onclick = () => {
       if (again.disabled) return;

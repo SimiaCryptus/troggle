@@ -54,10 +54,12 @@ function initialsOf(name) {
     .split(/\s+/)
     .filter(Boolean);
   if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return String(name || 'P')
-    .replace(/[^a-zA-Z0-9]/g, '')
-    .slice(0, 2)
-    .toUpperCase() || 'P';
+  return (
+    String(name || 'P')
+      .replace(/[^a-zA-Z0-9]/g, '')
+      .slice(0, 2)
+      .toUpperCase() || 'P'
+  );
 }
 
 function formatDurationLabel(sec) {
@@ -211,9 +213,7 @@ export function initMultiplayer({
       return;
     }
     const canEnd =
-      state.mode === 'communal-blitz' &&
-      state.roomSettings.duration <= 0 &&
-      isEffectiveHost();
+      state.mode === 'communal-blitz' && state.roomSettings.duration <= 0 && isEffectiveHost();
     hud.setMultiplayerControls({ active: true, canEnd });
   }
 
@@ -322,8 +322,7 @@ export function initMultiplayer({
   function startNewMultiplayerRound() {
     if (!sdk || !state.active || !isEffectiveHost()) return;
     const nextId = state.roundId + 1;
-    const seed =
-      nextId === 1 && state.roomSeed != null ? seedTo32(state.roomSeed) : randomSeed();
+    const seed = nextId === 1 && state.roomSeed != null ? seedTo32(state.roomSeed) : randomSeed();
     const duration =
       state.mode === 'classic-boggle'
         ? state.roomSettings.duration > 0
@@ -592,12 +591,7 @@ export function initMultiplayer({
       };
     });
 
-    rows.sort(
-      (a, b) =>
-        b.score - a.score ||
-        b.bestUniquePts - a.bestUniquePts ||
-        a.seq - b.seq
-    );
+    rows.sort((a, b) => b.score - a.score || b.bestUniquePts - a.bestUniquePts || a.seq - b.seq);
 
     const me = rows.find((r) => r.isMe);
     const winner = rows[0];
@@ -709,11 +703,7 @@ export function initMultiplayer({
 
   function requestEndRound() {
     if (!sdk || !state.active) return false;
-    if (
-      state.mode === 'communal-blitz' &&
-      state.roomSettings.duration <= 0 &&
-      isEffectiveHost()
-    ) {
+    if (state.mode === 'communal-blitz' && state.roomSettings.duration <= 0 && isEffectiveHost()) {
       sdk.send(
         'round:end',
         { roundId: state.roundId, reason: 'host_ended' },

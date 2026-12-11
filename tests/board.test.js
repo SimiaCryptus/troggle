@@ -40,10 +40,17 @@ test('same seed → identical board; different seed → different board', () => 
 });
 
 test('seed strings round-trip and reject garbage', () => {
-  const s = { size: 5, adjacency: 'edge', seed: 0x8f31c2ab };
+  const s = { size: 5, adjacency: 'edge', classic: false, depth: 5, seed: 0x8f31c2ab };
   assert.equal(encodeSeed(s), 'troggle:5:edge:8f31c2ab');
   assert.deepEqual(parseSeed('troggle:5:edge:8f31c2ab'), s);
   assert.deepEqual(parseSeed(' TROGGLE:5:EDGE:8F31C2AB '), s);
+  assert.deepEqual(parseSeed('troggle:classic:4:0000002a'), {
+    size: 4,
+    adjacency: 'corner',
+    classic: true,
+    depth: 1,
+    seed: 0x2a,
+  });
   assert.equal(parseSeed('troggle:7:corner:00000001'), null);
   assert.equal(parseSeed('troggle:4:diag:00000001'), null);
   assert.equal(parseSeed('nope'), null);

@@ -270,7 +270,7 @@ export class CubeField {
         uFadeRange: {
           value: this.flatTray ? 1e4 : Math.max(1, this.grid.size * this.spacing * 0.5),
         },
-         uHaloColor: { value: new THREE.Color(0x015, 0x02, 0x03) },
+        uHaloColor: { value: new THREE.Color(0x015, 0x02, 0x03) },
       },
       vertexShader: LETTER_VERT,
       fragmentShader: LETTER_FRAG,
@@ -322,10 +322,9 @@ export class CubeField {
   setGhostOpacity(v) {
     this._ghostOpacityTarget = v;
   }
-   setHaloColor(color) {
-     this.letters.material.uniforms.uHaloColor.value.set(color);
-   }
-
+  setHaloColor(color) {
+    this.letters.material.uniforms.uHaloColor.value.set(color);
+  }
 
   /** Camera → block-centre distance; letters deeper than this fade a little. */
   setViewDistance(d) {

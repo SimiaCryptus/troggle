@@ -1,23 +1,23 @@
 {
-    "id": "troggle",
-    "title": "Troggle",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
-        "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
-        "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
-        "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
-        "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
-        "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 8,
-    "section": "games",
-    "icon": "TT",
-    "launchLabel": "Open Troggle",
-    "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
+  "id": "troggle",
+  "title": "Troggle",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/01-first-cube/screenshots/03-live-typed-path.png",
+    "demo/series/02-peel-and-click/screenshots/01-peeled-cube.png",
+    "demo/series/03-scoring-and-results/screenshots/02-path-replay.png",
+    "demo/series/04-modes-and-themes/screenshots/02-five-cubed-peeled.png",
+    "demo/series/04-modes-and-themes/screenshots/03-synthwave-theme.png",
+    "demo/series/04-modes-and-themes/screenshots/04-forest-theme.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 8,
+  "section": "games",
+  "icon": "TT",
+  "launchLabel": "Open Troggle",
+  "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
 }

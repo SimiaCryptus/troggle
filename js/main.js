@@ -216,9 +216,7 @@ const themeSync = createThemeSync({
     settings.theme = info.choice;
     const select = document.getElementById('set-theme');
     if (select && select.value !== info.choice) {
-      select.value = select.querySelector(`option[value="${info.choice}"]`)
-        ? info.choice
-        : themeId;
+      select.value = select.querySelector(`option[value="${info.choice}"]`) ? info.choice : themeId;
     }
   },
 });
@@ -551,7 +549,6 @@ function giveHint() {
   hintTimer = setTimeout(clearHint, 4000);
 }
 
-
 // -------------------------------------------------------------- HUD wiring
 
 hud.bind({
@@ -687,8 +684,11 @@ function renderWelcomeState() {
   }
   if (welcomeBest) {
     const best = getBestScore(isClassic, settings.size);
-    const label = isClassic ? `Classic ${settings.size}×${settings.size}` : `${settings.size}³ Cube`;
-    welcomeBest.textContent = best > 0 ? `Personal Best (${label}): ★ ${best}` : `${label} · No score yet`;
+    const label = isClassic
+      ? `Classic ${settings.size}×${settings.size}`
+      : `${settings.size}³ Cube`;
+    welcomeBest.textContent =
+      best > 0 ? `Personal Best (${label}): ★ ${best}` : `${label} · No score yet`;
   }
   if (welcomeDailyBtn) {
     welcomeDailyBtn.textContent = isClassic ? 'Daily 2D' : 'Daily Cube';

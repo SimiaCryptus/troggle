@@ -35,7 +35,7 @@ export class View {
     const fill = new THREE.DirectionalLight(0x88aacc, 0.35);
     fill.position.set(-5, -3, -4);
     this.scene.add(hemi, key, fill);
-     this.hemiLight = hemi;
+    this.hemiLight = hemi;
 
     this.block = new THREE.Group();
     this.scene.add(this.block);
@@ -46,8 +46,8 @@ export class View {
     this.controls = new CameraControls(this.camera, canvas, { reducedMotion });
     this.cubes = null;
     this.effects = null;
-     this.themeId = null;
-     this.isLight = false;
+    this.themeId = null;
+    this.isLight = false;
 
     this._v3 = new THREE.Vector3();
     this._points = [];

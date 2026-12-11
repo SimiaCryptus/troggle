@@ -275,7 +275,6 @@ export class Game extends EventTarget {
     this.tick(now);
   }
 
-
   /** Back to the lobby; keeps the board reference for "replay". */
   reset() {
     this._stopTimer();
@@ -321,7 +320,14 @@ export class Game extends EventTarget {
     if (typeof this.onBeforeCommit === 'function') {
       const proceed = this.onBeforeCommit({ word, score: hit.score, path: hit.path });
       if (proceed === false) {
-        return { ok: true, pending: true, reason: REASON.OK, word, score: hit.score, path: hit.path };
+        return {
+          ok: true,
+          pending: true,
+          reason: REASON.OK,
+          word,
+          score: hit.score,
+          path: hit.path,
+        };
       }
     }
 
@@ -344,7 +350,14 @@ export class Game extends EventTarget {
     }
     const entry = { word, score: finalScore, path: finalPath, at: at ?? this.elapsed() };
     this.found.set(word, entry);
-    const result = { ok: true, reason: REASON.OK, word, score: finalScore, path: finalPath, replayed };
+    const result = {
+      ok: true,
+      reason: REASON.OK,
+      word,
+      score: finalScore,
+      path: finalPath,
+      replayed,
+    };
     this._emit('word', result);
     return result;
   }

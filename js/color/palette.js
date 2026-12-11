@@ -29,9 +29,7 @@ export function parseCssColorToHex(cssValue, fallbackHex = 0xffffff) {
 
   if (val.startsWith('#') && (val.length === 7 || val.length === 4)) {
     const hexStr =
-      val.length === 4
-        ? val[1] + val[1] + val[2] + val[2] + val[3] + val[3]
-        : val.slice(1);
+      val.length === 4 ? val[1] + val[1] + val[2] + val[2] + val[3] + val[3] : val.slice(1);
     const num = parseInt(hexStr, 16);
     if (!Number.isNaN(num)) return num;
   }

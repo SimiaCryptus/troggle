@@ -41,10 +41,10 @@ test('volume bonus: bounding box spans all three axes by ≥ 2', () => {
 test('deep bonus applies only for N ≥ 5', () => {
   const g4 = new Grid(4, fill(4));
   const i4 = (x, y, z) => g4.index(x, y, z);
-  // All interior on a 4³ board, but no multiplier.
+  // All interior on a 4³ board (spans 2 layers, volumetric), but no deep multiplier.
   const s4 = scoreWord('aaa', [i4(1, 1, 1), i4(2, 2, 2), i4(1, 2, 2)], g4);
   assert.equal(s4.interior, false);
-  assert.equal(s4.total, 6);
+  assert.equal(s4.total, 5);
 
   const g5 = new Grid(5, fill(5));
   const i5 = (x, y, z) => g5.index(x, y, z);

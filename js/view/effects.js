@@ -29,7 +29,7 @@ export const PALETTE = Object.freeze({
 
 export class Effects {
   /** @param {import('./cubes.js').CubeField} cubes */
-   constructor(cubes, { reducedMotion = false, palette = null } = {}) {
+  constructor(cubes, { reducedMotion = false, palette = null } = {}) {
     this.cubes = cubes;
     this.grid = cubes.grid;
     this.reducedMotion = reducedMotion;
@@ -45,9 +45,9 @@ export class Effects {
     this.cursor = -1;
     this.hint = -1;
   }
-   setPalette(palette) {
-     if (palette) this.palette = { ...this.palette, ...palette };
-   }
+  setPalette(palette) {
+    if (palette) this.palette = { ...this.palette, ...palette };
+  }
   setTheme() {
     const domPalette = readCubePaletteFromDOM();
     if (domPalette) {
@@ -56,7 +56,6 @@ export class Effects {
       this.setPalette(PALETTE);
     }
   }
-
 
   // ------------------------------------------------------------ controls
 
@@ -102,34 +101,34 @@ export class Effects {
       const isSel = selIdx >= 0;
       const isLegal = this.legal.has(i);
 
-       let color = this.palette.base;
-       let letter = this.palette.baseLetter;
+      let color = this.palette.base;
+      let letter = this.palette.baseLetter;
       let scale = 1;
       let glow = 0;
 
       if (isSel) {
-         color = this.palette.selected;
-         letter = this.palette.selectedLetter;
+        color = this.palette.selected;
+        letter = this.palette.selectedLetter;
         scale = 1.06;
         glow = 1;
       } else if (isLegal) {
-         color = this.palette.legal;
-         letter = this.palette.legalLetter;
+        color = this.palette.legal;
+        letter = this.palette.legalLetter;
         scale = 1.01;
         glow = 0.45;
       } else if (hasPath) {
-         color = this.palette.dim;
-         letter = this.palette.dimLetter;
+        color = this.palette.dim;
+        letter = this.palette.dimLetter;
       }
       if (i === this.hint) {
-         color = this.palette.hint;
-         letter = this.palette.hintLetter;
+        color = this.palette.hint;
+        letter = this.palette.hintLetter;
         scale = 1.08;
         glow = 1;
       }
       if (i === this.cursor && !isSel) {
-         color = this.palette.cursor;
-         letter = this.palette.cursorLetter;
+        color = this.palette.cursor;
+        letter = this.palette.cursorLetter;
         scale = 1.05;
         glow = 0.7;
       }
