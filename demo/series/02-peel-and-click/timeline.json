@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Peeling Layers & Clicking Paths",
         "subtitle": "Expand the cube with the peel slider, tap 3D letters with neighbour dimming, and spotlight hints.",
-        "commands": [
-          "Peel Slider",
-          "Click 3D Path",
-          "Hint Spotlight"
-        ],
+        "commands": ["Peel Slider", "Click 3D Path", "Hint Spotlight"],
         "theme": "system"
       },
       "id": 1,

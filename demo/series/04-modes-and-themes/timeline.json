@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "Cube Sizes, Adjacency & Themes",
         "subtitle": "Scale up to 5³ and 6³ blocks, tune adjacency rules, and cycle ThemeCAD OKLCH color palettes.",
-        "commands": [
-          "3³–6³ Cubes",
-          "Edge Adjacency",
-          "OKLCH Themes"
-        ],
+        "commands": ["3³–6³ Cubes", "Edge Adjacency", "OKLCH Themes"],
         "theme": "system"
       },
       "id": 1,

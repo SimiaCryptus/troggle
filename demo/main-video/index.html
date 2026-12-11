@@ -1,39 +1,303 @@
-<!DOCTYPE html>
-<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#090d15"},{"id":"bgSurface","type":"color","label":"Surface","default":"#151821"},{"id":"brandColor","type":"color","label":"Brand","default":"#55abf8"},{"id":"accentColor","type":"color","label":"Accent","default":"#b88cf2"},{"id":"textColor","type":"color","label":"Text","default":"#e3ecf7"},{"id":"textMuted","type":"color","label":"Muted","default":"#9bb0c8"}]'>
-<head>
-  <meta charset="utf-8" />
-  <title>Troggle — Main Demo Video</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #090d15); overflow: hidden; }
-    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
-    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #090d15); z-index: 0; }
-  </style>
-</head>
-<body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="59" data-width="1920" data-height="1080">
-    <div class="backdrop"></div>
-    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;Troggle&quot;,&quot;subtitle&quot;:&quot;Tridimensional Boggle — spin, peel, and spell in 3D.&quot;,&quot;badges&quot;:[&quot;3³–6³ 3D Cubes&quot;,&quot;Peel &amp; Direct Click&quot;,&quot;8 OKLCH Themes&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
-    <video id="clip-1" class="clip" src="assets/clips/01-first-cube.mp4" data-start="3.2" data-duration="16.9" data-media-start="29.952" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
-    <video id="clip-2" class="clip" src="assets/clips/02-peel-and-click.mp4" data-start="20.1" data-duration="17.4" data-media-start="14.936" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
-    <video id="clip-3" class="clip" src="assets/clips/03-scoring-and-results.mp4" data-start="37.5" data-duration="6.5" data-media-start="34.153" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
-    <video id="clip-4" class="clip" src="assets/clips/04-modes-and-themes.mp4" data-start="44" data-duration="11.2" data-media-start="32.944" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
-    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · Troggle&quot;,&quot;title&quot;:&quot;Live 3D Path Previews &amp; Scoring&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
-    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · Troggle&quot;,&quot;title&quot;:&quot;Peeling Layers &amp; Clicking 3D Paths&quot;}" data-start="20.25" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
-    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · Troggle&quot;,&quot;title&quot;:&quot;Volumetric Scoring &amp; Path Replays&quot;}" data-start="37.65" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
-    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · Troggle&quot;,&quot;title&quot;:&quot;5³ Cubes &amp; Curated OKLCH Themes&quot;}" data-start="44.15" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
-    <div id="fx-1-1" class="clip" data-composition-id="fx-1-1" data-composition-src="compositions/generated/fx-1-1.html" data-variable-values="{&quot;x&quot;:887,&quot;y&quot;:1003,&quot;label&quot;:&quot;word-input&quot;}" data-start="4.282" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
-    <div id="fx-1-2" class="clip" data-composition-id="fx-1-2" data-composition-src="compositions/generated/fx-1-2.html" data-variable-values="{&quot;x&quot;:1601,&quot;y&quot;:1003,&quot;label&quot;:&quot;✓&quot;}" data-start="14.996" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
-    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:1601,&quot;y&quot;:976,&quot;label&quot;:&quot;✓&quot;}" data-start="39.299" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:52;"></div>
-    <div id="fx-3-2" class="clip" data-composition-id="fx-3-2" data-composition-src="compositions/generated/fx-3-2.html" data-variable-values="{&quot;x&quot;:275,&quot;y&quot;:1056,&quot;label&quot;:&quot;EXTINGUISHED33&quot;}" data-start="41.265" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:53;"></div>
-    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1608,&quot;y&quot;:27,&quot;label&quot;:&quot;🎨&quot;}" data-start="45.231" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:54;"></div>
-    <div id="fx-4-2" class="clip" data-composition-id="fx-4-2" data-composition-src="compositions/generated/fx-4-2.html" data-variable-values="{&quot;x&quot;:1608,&quot;y&quot;:27,&quot;label&quot;:&quot;🎨&quot;}" data-start="46.867" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:55;"></div>
-    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Play Troggle&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — zero installs, open source on GitHub.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/troggle/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="55.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
-  </div>
-  <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = gsap.timeline({ paused: true });
-  </script>
-</body>
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#090d15"},{"id":"bgSurface","type":"color","label":"Surface","default":"#151821"},{"id":"brandColor","type":"color","label":"Brand","default":"#55abf8"},{"id":"accentColor","type":"color","label":"Accent","default":"#b88cf2"},{"id":"textColor","type":"color","label":"Text","default":"#e3ecf7"},{"id":"textMuted","type":"color","label":"Muted","default":"#9bb0c8"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Troggle — Main Demo Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bgCanvas, #090d15);
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--bgCanvas, #090d15);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="59"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="backdrop"></div>
+      <div
+        id="intro"
+        class="clip"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-variable-values='{"durationSec":3.2,"eyebrow":"Cognotik Games","title":"Troggle","subtitle":"Tridimensional Boggle — spin, peel, and spell in 3D.","badges":["3³–6³ 3D Cubes","Peel &amp; Direct Click","8 OKLCH Themes"]}'
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 20"
+      ></div>
+      <video
+        id="clip-1"
+        class="clip"
+        src="assets/clips/01-first-cube.mp4"
+        data-start="3.2"
+        data-duration="16.9"
+        data-media-start="29.952"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 10;
+        "
+      ></video>
+      <video
+        id="clip-2"
+        class="clip"
+        src="assets/clips/02-peel-and-click.mp4"
+        data-start="20.1"
+        data-duration="17.4"
+        data-media-start="14.936"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 11;
+        "
+      ></video>
+      <video
+        id="clip-3"
+        class="clip"
+        src="assets/clips/03-scoring-and-results.mp4"
+        data-start="37.5"
+        data-duration="6.5"
+        data-media-start="34.153"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 12;
+        "
+      ></video>
+      <video
+        id="clip-4"
+        class="clip"
+        src="assets/clips/04-modes-and-themes.mp4"
+        data-start="44"
+        data-duration="11.2"
+        data-media-start="32.944"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 13;
+        "
+      ></video>
+      <div
+        id="banner-1"
+        class="clip"
+        data-composition-id="banner-1"
+        data-composition-src="compositions/generated/banner-1.html"
+        data-variable-values='{"eyebrow":"01 · Troggle","title":"Live 3D Path Previews &amp; Scoring"}'
+        data-start="3.35"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 30"
+      ></div>
+      <div
+        id="banner-2"
+        class="clip"
+        data-composition-id="banner-2"
+        data-composition-src="compositions/generated/banner-2.html"
+        data-variable-values='{"eyebrow":"02 · Troggle","title":"Peeling Layers &amp; Clicking 3D Paths"}'
+        data-start="20.25"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 31"
+      ></div>
+      <div
+        id="banner-3"
+        class="clip"
+        data-composition-id="banner-3"
+        data-composition-src="compositions/generated/banner-3.html"
+        data-variable-values='{"eyebrow":"03 · Troggle","title":"Volumetric Scoring &amp; Path Replays"}'
+        data-start="37.65"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 32"
+      ></div>
+      <div
+        id="banner-4"
+        class="clip"
+        data-composition-id="banner-4"
+        data-composition-src="compositions/generated/banner-4.html"
+        data-variable-values='{"eyebrow":"04 · Troggle","title":"5³ Cubes &amp; Curated OKLCH Themes"}'
+        data-start="44.15"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 33"
+      ></div>
+      <div
+        id="fx-1-1"
+        class="clip"
+        data-composition-id="fx-1-1"
+        data-composition-src="compositions/generated/fx-1-1.html"
+        data-variable-values='{"x":887,"y":1003,"label":"word-input"}'
+        data-start="4.282"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 50"
+      ></div>
+      <div
+        id="fx-1-2"
+        class="clip"
+        data-composition-id="fx-1-2"
+        data-composition-src="compositions/generated/fx-1-2.html"
+        data-variable-values='{"x":1601,"y":1003,"label":"✓"}'
+        data-start="14.996"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 51"
+      ></div>
+      <div
+        id="fx-3-1"
+        class="clip"
+        data-composition-id="fx-3-1"
+        data-composition-src="compositions/generated/fx-3-1.html"
+        data-variable-values='{"x":1601,"y":976,"label":"✓"}'
+        data-start="39.299"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 52"
+      ></div>
+      <div
+        id="fx-3-2"
+        class="clip"
+        data-composition-id="fx-3-2"
+        data-composition-src="compositions/generated/fx-3-2.html"
+        data-variable-values='{"x":275,"y":1056,"label":"EXTINGUISHED33"}'
+        data-start="41.265"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 53"
+      ></div>
+      <div
+        id="fx-4-1"
+        class="clip"
+        data-composition-id="fx-4-1"
+        data-composition-src="compositions/generated/fx-4-1.html"
+        data-variable-values='{"x":1608,"y":27,"label":"🎨"}'
+        data-start="45.231"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 54"
+      ></div>
+      <div
+        id="fx-4-2"
+        class="clip"
+        data-composition-id="fx-4-2"
+        data-composition-src="compositions/generated/fx-4-2.html"
+        data-variable-values='{"x":1608,"y":27,"label":"🎨"}'
+        data-start="46.867"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 55"
+      ></div>
+      <div
+        id="outro"
+        class="clip"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-variable-values='{"durationSec":3.8,"heading":"Play Troggle","subtitle":"Play free in your browser — zero installs, open source on GitHub.","url":"games.cognotik.com/games/troggle/","cta":"Play Now"}'
+        data-start="55.2"
+        data-duration="3.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 80"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
 </html>

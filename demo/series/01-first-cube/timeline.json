@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Welcome to the 3D Cube",
         "subtitle": "Orbit a floating 4×4×4 letter block, snap camera views, and spell words with live 3D path previews.",
-        "commands": [
-          "Orbit 3D",
-          "Front / Top / Iso",
-          "Type to Spell"
-        ],
+        "commands": ["Orbit 3D", "Front / Top / Iso", "Type to Spell"],
         "theme": "system"
       },
       "id": 1,

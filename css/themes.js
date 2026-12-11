@@ -122,102 +122,139 @@ export function getTheme(id) {
 }
 let _colorProbe = null;
 /**
-  * Resolves any valid CSS color string into a 24-bit integer hex value.
-  * Supports hex, rgb, hsl, oklch, and color-mix.
-  */
+ * Resolves any valid CSS color string into a 24-bit integer hex value.
+ * Supports hex, rgb, hsl, oklch, and color-mix.
+ */
 export function parseCssColorToHex(cssValue, fallbackHex = 0xffffff) {
-   if (!cssValue) return fallbackHex;
-   const val = String(cssValue).trim();
-   if (!val) return fallbackHex;
-   if (val.startsWith('#') && (val.length === 7 || val.length === 4)) {
-     const hexStr = val.length === 4 
-       ? val[1] + val[1] + val[2] + val[2] + val[3] + val[3] 
-       : val.slice(1);
-     const num = parseInt(hexStr, 16);
-     if (!Number.isNaN(num)) return num;
-   }
-   if (typeof document === 'undefined') return fallbackHex;
-   try {
-     if (!_colorProbe) {
-       _colorProbe = document.createElement('div');
-       _colorProbe.style.display = 'none';
-       _colorProbe.style.position = 'absolute';
-     }
-     if (!_colorProbe.parentNode) {
-       (document.body || document.documentElement).appendChild(_colorProbe);
-     }
-     _colorProbe.style.color = '';
-     _colorProbe.style.color = val;
-     const computed = getComputedStyle(_colorProbe).color;
-     if (computed) {
-       const m = computed.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
-       if (m) {
-         const r = Math.round(Number(m[1]));
-         const g = Math.round(Number(m[2]));
-         const b = Math.round(Number(m[3]));
-         return ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
-       }
-       const srgb = computed.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
-       if (srgb) {
-         const r = Math.round(Math.min(1, Math.max(0, Number(srgb[1]))) * 255);
-         const g = Math.round(Math.min(1, Math.max(0, Number(srgb[2]))) * 255);
-         const b = Math.round(Math.min(1, Math.max(0, Number(srgb[3]))) * 255);
-         return (r << 16) | (g << 8) | b;
-       }
-     }
-   } catch {
-     /* fallback */
-   }
-   return fallbackHex;
+  if (!cssValue) return fallbackHex;
+  const val = String(cssValue).trim();
+  if (!val) return fallbackHex;
+  if (val.startsWith('#') && (val.length === 7 || val.length === 4)) {
+    const hexStr =
+      val.length === 4 ? val[1] + val[1] + val[2] + val[2] + val[3] + val[3] : val.slice(1);
+    const num = parseInt(hexStr, 16);
+    if (!Number.isNaN(num)) return num;
+  }
+  if (typeof document === 'undefined') return fallbackHex;
+  try {
+    if (!_colorProbe) {
+      _colorProbe = document.createElement('div');
+      _colorProbe.style.display = 'none';
+      _colorProbe.style.position = 'absolute';
+    }
+    if (!_colorProbe.parentNode) {
+      (document.body || document.documentElement).appendChild(_colorProbe);
+    }
+    _colorProbe.style.color = '';
+    _colorProbe.style.color = val;
+    const computed = getComputedStyle(_colorProbe).color;
+    if (computed) {
+      const m = computed.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/);
+      if (m) {
+        const r = Math.round(Number(m[1]));
+        const g = Math.round(Number(m[2]));
+        const b = Math.round(Number(m[3]));
+        return ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff);
+      }
+      const srgb = computed.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+      if (srgb) {
+        const r = Math.round(Math.min(1, Math.max(0, Number(srgb[1]))) * 255);
+        const g = Math.round(Math.min(1, Math.max(0, Number(srgb[2]))) * 255);
+        const b = Math.round(Math.min(1, Math.max(0, Number(srgb[3]))) * 255);
+        return (r << 16) | (g << 8) | b;
+      }
+    }
+  } catch {
+    /* fallback */
+  }
+  return fallbackHex;
 }
 /**
-  * Retrieves the computed hex value of a CSS custom property from :root / documentElement.
-  */
+ * Retrieves the computed hex value of a CSS custom property from :root / documentElement.
+ */
 export function getComputed3DColor(varName, fallbackHex = 0xffffff) {
-   if (typeof window === 'undefined' || typeof document === 'undefined') return fallbackHex;
-   const style = getComputedStyle(document.documentElement);
-   let raw = style.getPropertyValue(varName);
-   if (!raw && varName.startsWith('--color-3d-')) {
-     raw = style.getPropertyValue(varName.replace('--color-3d-', '--color-cube-'));
-   } else if (!raw && varName.startsWith('--color-cube-')) {
-     raw = style.getPropertyValue(varName.replace('--color-cube-', '--color-3d-'));
-   }
-   if (!raw) return fallbackHex;
-   return parseCssColorToHex(raw, fallbackHex);
+  if (typeof window === 'undefined' || typeof document === 'undefined') return fallbackHex;
+  const style = getComputedStyle(document.documentElement);
+  let raw = style.getPropertyValue(varName);
+  if (!raw && varName.startsWith('--color-3d-')) {
+    raw = style.getPropertyValue(varName.replace('--color-3d-', '--color-cube-'));
+  } else if (!raw && varName.startsWith('--color-cube-')) {
+    raw = style.getPropertyValue(varName.replace('--color-cube-', '--color-3d-'));
+  }
+  if (!raw) return fallbackHex;
+  return parseCssColorToHex(raw, fallbackHex);
 }
 /**
-  * Extracts the entire 3D cube palette directly from active CSS custom properties.
-  */
+ * Extracts the entire 3D cube palette directly from active CSS custom properties.
+ */
 export function readThemePaletteFromDOM(themeFallback = null) {
-   if (typeof window === 'undefined' || typeof document === 'undefined') return null;
-   const style = getComputedStyle(document.documentElement);
-   const getProp = (cubeKey, d3Key) =>
-     (style.getPropertyValue(cubeKey) || style.getPropertyValue(d3Key) || '').trim();
-   const baseStr = getProp('--color-cube-base', '--color-3d-base');
-   if (!baseStr) return null;
-   const fallback = themeFallback?.palette || {};
-   return {
-     base: parseCssColorToHex(baseStr, fallback.base ?? 0x9fc3e6),
-     baseLetter: parseCssColorToHex(getProp('--color-cube-base-letter', '--color-3d-base-letter'), fallback.baseLetter ?? 0xf6f8fb),
-     dim: parseCssColorToHex(getProp('--color-cube-dim', '--color-3d-dim'), fallback.dim ?? 0x3c4a5c),
-     dimLetter: parseCssColorToHex(getProp('--color-cube-dim-letter', '--color-3d-dim-letter'), fallback.dimLetter ?? 0x7a8794),
-     selected: parseCssColorToHex(getProp('--color-cube-selected', '--color-3d-selected'), fallback.selected ?? 0x2ec4b6),
-     selectedLetter: parseCssColorToHex(getProp('--color-cube-selected-letter', '--color-3d-selected-letter'), fallback.selectedLetter ?? 0xffffff),
-     legal: parseCssColorToHex(getProp('--color-cube-legal', '--color-3d-legal'), fallback.legal ?? 0xffd166),
-     legalLetter: parseCssColorToHex(getProp('--color-cube-legal-letter', '--color-3d-legal-letter'), fallback.legalLetter ?? 0xfff3c4),
-     cursor: parseCssColorToHex(getProp('--color-cube-cursor', '--color-3d-cursor'), fallback.cursor ?? 0x8ecae6),
-     cursorLetter: parseCssColorToHex(getProp('--color-cube-cursor-letter', '--color-3d-cursor-letter'), fallback.cursorLetter ?? 0xffffff),
-     hint: parseCssColorToHex(getProp('--color-cube-hint', '--color-3d-hint'), fallback.hint ?? 0xff9f1c),
-     hintLetter: parseCssColorToHex(getProp('--color-cube-hint-letter', '--color-3d-hint-letter'), fallback.hintLetter ?? 0xffffff),
-     halo: parseCssColorToHex(getProp('--color-cube-halo', '--color-3d-halo'), fallback.halo ?? 0x171a21),
-   };
+  if (typeof window === 'undefined' || typeof document === 'undefined') return null;
+  const style = getComputedStyle(document.documentElement);
+  const getProp = (cubeKey, d3Key) =>
+    (style.getPropertyValue(cubeKey) || style.getPropertyValue(d3Key) || '').trim();
+  const baseStr = getProp('--color-cube-base', '--color-3d-base');
+  if (!baseStr) return null;
+  const fallback = themeFallback?.palette || {};
+  return {
+    base: parseCssColorToHex(baseStr, fallback.base ?? 0x9fc3e6),
+    baseLetter: parseCssColorToHex(
+      getProp('--color-cube-base-letter', '--color-3d-base-letter'),
+      fallback.baseLetter ?? 0xf6f8fb
+    ),
+    dim: parseCssColorToHex(
+      getProp('--color-cube-dim', '--color-3d-dim'),
+      fallback.dim ?? 0x3c4a5c
+    ),
+    dimLetter: parseCssColorToHex(
+      getProp('--color-cube-dim-letter', '--color-3d-dim-letter'),
+      fallback.dimLetter ?? 0x7a8794
+    ),
+    selected: parseCssColorToHex(
+      getProp('--color-cube-selected', '--color-3d-selected'),
+      fallback.selected ?? 0x2ec4b6
+    ),
+    selectedLetter: parseCssColorToHex(
+      getProp('--color-cube-selected-letter', '--color-3d-selected-letter'),
+      fallback.selectedLetter ?? 0xffffff
+    ),
+    legal: parseCssColorToHex(
+      getProp('--color-cube-legal', '--color-3d-legal'),
+      fallback.legal ?? 0xffd166
+    ),
+    legalLetter: parseCssColorToHex(
+      getProp('--color-cube-legal-letter', '--color-3d-legal-letter'),
+      fallback.legalLetter ?? 0xfff3c4
+    ),
+    cursor: parseCssColorToHex(
+      getProp('--color-cube-cursor', '--color-3d-cursor'),
+      fallback.cursor ?? 0x8ecae6
+    ),
+    cursorLetter: parseCssColorToHex(
+      getProp('--color-cube-cursor-letter', '--color-3d-cursor-letter'),
+      fallback.cursorLetter ?? 0xffffff
+    ),
+    hint: parseCssColorToHex(
+      getProp('--color-cube-hint', '--color-3d-hint'),
+      fallback.hint ?? 0xff9f1c
+    ),
+    hintLetter: parseCssColorToHex(
+      getProp('--color-cube-hint-letter', '--color-3d-hint-letter'),
+      fallback.hintLetter ?? 0xffffff
+    ),
+    halo: parseCssColorToHex(
+      getProp('--color-cube-halo', '--color-3d-halo'),
+      fallback.halo ?? 0x171a21
+    ),
+  };
 }
-
 
 export function isThemeLight(themeId) {
   if (themeId === 'light') return true;
   if (!themeId || themeId === 'system' || themeId === 'auto') {
-    return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-color-scheme: light)').matches);
+    return (
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(prefers-color-scheme: light)').matches)
+    );
   }
   const theme = getTheme(themeId);
   return theme?.mode === 'light';

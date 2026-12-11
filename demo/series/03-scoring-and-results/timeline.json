@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "3D Scoring, Replays & Results",
         "subtitle": "Earn multi-layer and volumetric 3D bonuses, replay found paths, and explore missed words.",
-        "commands": [
-          "▲ Layer Bonus",
-          "◆ 3D Volume",
-          "Results & Missed"
-        ],
+        "commands": ["▲ Layer Bonus", "◆ 3D Volume", "Results & Missed"],
         "theme": "system"
       },
       "id": 1,
