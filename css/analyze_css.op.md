@@ -699,7 +699,7 @@ leave the file to be assembled by hand in the browser:
    wins over `src=` anyway, but the attribute would still fetch (and log an error) when
    the file is opened from another directory.
 2. Point the module import at the library relative to where `index.html` lives:
-   `import { bootHarness } from "https://math.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js"`.
+   `import { bootHarness } from "https://games.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js"`.
 3. Fill the JSON block. Every key of `doc` is optional and falls back to the harness
    defaults; `pcad` is the complete sketch of §2.8 as **one JSON string** (`\n` between
    lines, `"` and `\` escaped). Prose fields are markdown; `preview.html` /
