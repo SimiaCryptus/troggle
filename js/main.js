@@ -1090,3 +1090,66 @@ Object.assign(globalThis, {
     newRound,
   },
 });
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------
+let xrSession = null;
+
+async function enterTroggleXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  if (isWelcomeVisible()) {
+    hideWelcome();
+    await newRound({ seed: bootSeed, urlSeed: activeUrlSeed });
+  }
+  const preferredSet = () => {
+    if (!selection || !selection.path.length) return null;
+    const p = selection.path;
+    const set = selection.legal();
+    set.add(p[0]);
+    set.add(p[p.length - 1]);
+    if (p.length > 1) set.add(p[p.length - 2]);
+    return set;
+  };
+  view.xrActive = true;
+  xrSession = await CognotikXR.start({
+    renderer: view.renderer,
+    scene: view.scene,
+    camera: view.camera,
+    contentRoot: view.block,
+    tabletopSizeMeters: 0.56,
+    tabletopHeightMeters: 1.05,
+    tabletopDistanceMeters: -0.72,
+    simulator: Boolean(ctx.simulator),
+    onSelect: (raycaster) => {
+      if (!selection) return;
+      const idx = view.hitTestRay(raycaster, preferredSet());
+      if (idx === null) selection.clear();
+      else selection.tap(idx);
+    },
+    hud: {
+      controls: [
+        { id: 'submit', label: 'Submit', onClick: () => selection && selection.submit?.() },
+        { id: 'clear', label: 'Clear', onClick: () => selection && selection.clear() },
+        { id: 'new', label: 'New Cube', onClick: () => newRound({}) },
+      ],
+    },
+    onSessionEnd: () => {
+      view.xrActive = false;
+      view.xrUpdater = null;
+      xrSession = null;
+    },
+  });
+  view.xrUpdater = (dt) => {
+    if (xrSession) xrSession.update(dt);
+  };
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterTroggleXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterTroggleXR((ev && ev.detail) || {}).catch((err) => console.warn('[troggle XR]', err));
+});

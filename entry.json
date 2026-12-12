@@ -25,5 +25,18 @@
   "section": "games",
   "icon": "TT",
   "launchLabel": "Open Troggle",
-  "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!"
+  "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

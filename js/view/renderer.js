@@ -186,6 +186,12 @@ export class View {
     return idx < 0 ? null : idx;
   }
 
+  hitTestRay(raycaster, prefer = null) {
+    if (!this.cubes || typeof this.cubes.pickRay !== 'function') return null;
+    const idx = this.cubes.pickRay(raycaster, prefer);
+    return idx < 0 ? null : idx;
+  }
+
   // ----------------------------------------------------------------- loop
 
   resize() {
@@ -211,7 +217,8 @@ export class View {
 
   _frame() {
     const dt = Math.min(0.05, this._clock.getDelta());
-    this.controls.update(dt);
+    if (!this.xrActive) this.controls.update(dt);
+    if (this.xrUpdater) this.xrUpdater(dt);
     if (this.cubes) this.cubes.setViewDistance(this.camera.position.length());
     if (this.effects) this.effects.update(dt);
     // The tube follows the cubes while (and only while) the peel is moving.

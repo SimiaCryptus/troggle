@@ -428,6 +428,48 @@ export class CubeField {
     return near;
   }
 
+  /**
+   * 3D raycast against letter centers in world space (used by WebXR / Simulator).
+   */
+  pickRay(raycaster, prefer = null) {
+    this.group.updateMatrixWorld(true);
+    const scaleVec = new THREE.Vector3();
+    this.group.getWorldScale(scaleVec);
+    const worldScale = Math.max(1e-4, (scaleVec.x + scaleVec.y + scaleVec.z) / 3);
+    const center = new THREE.Vector3();
+    const closest = new THREE.Vector3();
+
+    let hit = -1;
+    let hitDist = Infinity;
+    let hitPref = -1;
+    let hitPrefDist = Infinity;
+
+    for (let k = 0; k < this.letterCount; k++) {
+      const i = this.letterIndex[k];
+      const preferred = prefer ? prefer.has(i) : false;
+      if (!preferred && this.letterAlpha[k] < PICK_MIN_ALPHA) continue;
+      center
+        .set(this.letterPos[k * 3], this.letterPos[k * 3 + 1], this.letterPos[k * 3 + 2])
+        .applyMatrix4(this.group.matrixWorld);
+      const radius = this.letterScale[k] * 0.58 * worldScale;
+      raycaster.ray.closestPointToPoint(center, closest);
+      const perpDist = closest.distanceTo(center);
+      if (perpDist <= radius) {
+        const along = raycaster.ray.origin.distanceTo(closest);
+        if (preferred) {
+          if (along < hitPrefDist) {
+            hitPref = i;
+            hitPrefDist = along;
+          }
+        } else if (along < hitDist) {
+          hit = i;
+          hitDist = along;
+        }
+      }
+    }
+    return hitPref >= 0 ? hitPref : hit;
+  }
+
   // -------------------------------------------------------------- update
 
   _writeLetter(slot, i, p, scale, alpha) {
