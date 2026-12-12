@@ -1,6 +1,12 @@
 {
   "id": "troggle",
   "title": "Troggle",
+  "tags": [
+    "3D & Voxel",
+    "Puzzle & Math",
+    "Word",
+    "Educational"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
