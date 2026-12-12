@@ -27,6 +27,7 @@ export class Hud {
     this.peelLabel = $('peel-label');
     this.peelTool = $('peel-tool');
     this.classicBadge = $('classic-badge');
+    this.difficultyBadge = $('difficulty-badge');
     this.cubeOnlyBtns = [...document.querySelectorAll('.cube-only')];
     this.pauseBtn = $('btn-pause');
     this.hintBtn = $('btn-hint');
@@ -316,6 +317,33 @@ export class Hud {
 
   hideMic() {
     this.mic.hidden = true;
+  }
+
+  setDifficulty(info) {
+    if (!this.difficultyBadge || !info) return;
+    this.difficultyBadge.textContent = info.shortLabel || info.label || 'Normal';
+    this.difficultyBadge.title = info.label || 'Grade 10 (Normal)';
+    this.difficultyBadge.setAttribute('aria-label', `Difficulty: ${info.label}`);
+  }
+
+  setHintBudget({ remaining, max }) {
+    if (!this.hintBtn) return;
+    if (max === 0) {
+      this.hintBtn.textContent = 'hint';
+      this.hintBtn.disabled = true;
+      this.hintBtn.title = 'Hints disabled at this difficulty';
+      return;
+    }
+    if (!Number.isFinite(max)) {
+      this.hintBtn.textContent = 'hint';
+      this.hintBtn.disabled = false;
+      this.hintBtn.title = 'Get a hint (H)';
+      return;
+    }
+    const left = Math.max(0, remaining);
+    this.hintBtn.textContent = `hint (${left})`;
+    this.hintBtn.disabled = left <= 0;
+    this.hintBtn.title = left > 0 ? `Get a hint (H) — ${left} left` : 'No hints remaining';
   }
 }
 

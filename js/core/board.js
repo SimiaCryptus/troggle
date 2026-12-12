@@ -180,6 +180,7 @@ export function generateBoard({
   trie = null,
   minWordLength = defaultMinWordLength(size),
   minWords,
+  vowelRange = VOWEL_RANGE,
   attempts = MAX_ATTEMPTS,
 } = {}) {
   if (!(size in MIN_WORDS)) throw new Error(`Unsupported size ${size}`);
@@ -201,6 +202,7 @@ export function generateBoard({
     const words = trie ? solve(grid, trie, { minWordLength }) : null;
     const quality = assessQuality(grid, words, {
       minWords: targetMinWords,
+      vowelRange,
       longWordLength,
       minLongWords,
     });

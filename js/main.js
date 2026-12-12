@@ -32,10 +32,17 @@ import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { createUrlSettings, parsers } from './urlSettings.js';
 import { initMultiplayer } from './multiplayer.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY, normalizeDifficulty } from './difficultySync.js';
+import { getDifficultyConfig } from './difficultyConfig.js';
 
-const VALID_DURATIONS = new Set([0, 90, 180, 300, 600]);
+const VALID_DURATIONS = new Set([0, 90, 120, 150, 180, 195, 210, 240, 270, 300, 330, 360, 600]);
 const urlSettings = createUrlSettings({
   schema: {
+    difficulty: {
+      default: DEFAULT_DIFFICULTY,
+      parse: (raw) => normalizeDifficulty(raw),
+      serialize: (v) => (v && v !== DEFAULT_DIFFICULTY ? v : null),
+    },
     classic: {
       default: DEFAULTS.classic,
       parse: parsers.bool,
@@ -128,12 +135,35 @@ const canvas = document.getElementById('board');
 const settings = loadSettings();
 let bootSeed = undefined;
 let activeUrlSeed = '';
+const initialUrlParams = (() => {
+  try {
+    return new URLSearchParams(window.location.search);
+  } catch {
+    return new URLSearchParams();
+  }
+})();
+const hasExplicitBoardUrl =
+  initialUrlParams.has('size') || initialUrlParams.has('adjacency') || initialUrlParams.has('seed');
+const hasExplicitDurationUrl = initialUrlParams.has('duration');
+
 if (urlSettings.hasAny() || hasClassicModeAlias()) {
   const fromUrl = resolveUrlState(urlSettings.read());
-  settings.classic = fromUrl.classic;
-  settings.size = fromUrl.size;
-  settings.adjacency = fromUrl.adjacency;
-  settings.duration = fromUrl.duration;
+  if (initialUrlParams.has('classic') || hasClassicModeAlias() || initialUrlParams.has('seed')) {
+    settings.classic = fromUrl.classic;
+  }
+  if (initialUrlParams.has('size') || initialUrlParams.has('seed')) {
+    settings.size = fromUrl.size;
+  }
+  if (initialUrlParams.has('adjacency') || initialUrlParams.has('seed')) {
+    settings.adjacency = fromUrl.adjacency;
+  }
+  if (hasExplicitDurationUrl) {
+    settings.duration = fromUrl.duration;
+  }
+  if (settings.classic) {
+    settings.size = settings.size === 5 ? 5 : 4;
+    settings.adjacency = 'corner';
+  }
   bootSeed = fromUrl.seed;
   activeUrlSeed = fromUrl.urlSeed;
 }
@@ -141,6 +171,7 @@ if (urlSettings.hasAny() || hasClassicModeAlias()) {
 function syncUrl(seedValue = '') {
   activeUrlSeed = seedValue || '';
   urlSettings.write({
+    difficulty: activeDifficulty ? activeDifficulty.id : DEFAULT_DIFFICULTY,
     classic: !!settings.classic,
     size: settings.size,
     adjacency: settings.classic ? DEFAULTS.adjacency : settings.adjacency,
@@ -163,6 +194,88 @@ let keyboardPlay = null;
 let previewTimer = null;
 let hintTimer = null;
 let mp = null;
+let hintsUsed = 0;
+let isBooted = false;
+let activeDifficultyConfig = getDifficultyConfig(DEFAULT_DIFFICULTY);
+let activeDifficulty = activeDifficultyConfig;
+
+function updateHintHud() {
+  const max = activeDifficultyConfig.maxHints;
+  const remaining = Number.isFinite(max) ? Math.max(0, max - hintsUsed) : Infinity;
+  hud.setHintBudget({ remaining, max });
+}
+
+function applyGameDifficulty(cfg, info, source) {
+  activeDifficultyConfig = cfg;
+  activeDifficulty = info;
+  settings.difficulty = info.id;
+
+  const shouldApplyPreset =
+    source === 'game' ||
+    source === 'bar' ||
+    source === 'storage' ||
+    (source === 'url' && !hasExplicitBoardUrl) ||
+    (source === 'boot' && info.id !== DEFAULT_DIFFICULTY && !hasExplicitBoardUrl);
+
+  if (shouldApplyPreset) {
+    settings.size = settings.classic ? cfg.classicSize : cfg.size;
+    if (!settings.classic) settings.adjacency = cfg.adjacency;
+  }
+
+  const shouldApplyDuration =
+    source === 'game' ||
+    source === 'bar' ||
+    source === 'storage' ||
+    (source === 'url' && !hasExplicitDurationUrl) ||
+    (source === 'boot' && info.id !== DEFAULT_DIFFICULTY && !hasExplicitDurationUrl);
+
+  if (shouldApplyDuration) {
+    settings.duration = cfg.duration;
+  }
+
+  hud.setDifficulty(info);
+  updateHintHud();
+
+  const welcomeDiffEl = document.getElementById('welcome-difficulty');
+  if (welcomeDiffEl && welcomeDiffEl.value !== info.id) {
+    welcomeDiffEl.value = info.id;
+  }
+  const lobbyDiffEl = document.getElementById('set-difficulty');
+  if (lobbyDiffEl && lobbyDiffEl.value !== info.id) {
+    lobbyDiffEl.value = info.id;
+  }
+
+  if (!isBooted) return;
+
+  if (source === 'game' || source === 'bar' || source === 'storage') {
+    saveSettings(settings);
+    syncUrl(activeUrlSeed);
+  }
+
+  if (isWelcomeVisible()) {
+    renderWelcomeState();
+  } else if (
+    (source === 'bar' || source === 'storage') &&
+    (game.state === STATE.PLAYING || game.state === STATE.PAUSED || game.state === STATE.COUNTDOWN)
+  ) {
+    toast(`Difficulty: ${info.label} (applies next round)`, 'grey');
+  }
+}
+
+const difficultySync = createDifficultySync({
+  onApply(info, { source }) {
+    const cfg = getDifficultyConfig(info.id);
+    applyGameDifficulty(cfg, info, source);
+  },
+});
+
+const welcomeDiffSelect = document.getElementById('welcome-difficulty');
+if (welcomeDiffSelect) {
+  difficultySync.populateSelect(welcomeDiffSelect);
+  welcomeDiffSelect.addEventListener('change', () => {
+    difficultySync.set(welcomeDiffSelect.value);
+  });
+}
 
 view.start();
 // ------------------------------------------------------------------ themes
@@ -251,17 +364,25 @@ async function newRound(opts = {}) {
     syncUrl(nextUrlSeed);
   }
   const isClassic = !!settings.classic;
+  const targetSize = opts.size ?? settings.size;
+  const minWordLength =
+    opts.minWordLength ??
+    Math.max(activeDifficultyConfig.minWordLength, defaultMinWordLength(targetSize));
   hud.setLoading(true, isClassic ? 'Shaking the letter tray…' : 'Rolling the cube…');
   hud.reset();
+  hintsUsed = 0;
+  updateHintHud();
   view.setPath([], null);
   let data;
   try {
     data = await requestBoard({
-      size: opts.size ?? settings.size,
+      size: targetSize,
       adjacency: isClassic ? 'corner' : (opts.adjacency ?? settings.adjacency),
       classic: isClassic,
-      depth: isClassic ? 1 : (opts.size ?? settings.size),
+      depth: isClassic ? 1 : targetSize,
       seed: opts.seed,
+      minWordLength,
+      vowelRange: activeDifficultyConfig.vowelRange,
     });
   } catch (err) {
     console.error(err);
@@ -355,14 +476,15 @@ function onTyping(raw) {
   if (!board) return;
   const word = normaliseWord(raw);
   if (selection && selection.path.length) selection.clear({ silent: true });
-  if (word.length < 2) {
+  const highlightMode = activeDifficultyConfig.liveWordHighlight;
+  if (word.length < 2 || highlightMode === 'none') {
     hud.setInputStatus(null);
     view.setPath([], null);
     hud.setChips([]);
     return;
   }
   const path = findPath(board.grid, word);
-  const isWord = !!(board.words && board.words.has(word));
+  const isWord = highlightMode === 'full' && !!(board.words && board.words.has(word));
   hud.setInputStatus(path ? (isWord ? 'is-word' : 'is-path') : 'is-none');
   view.setPath(path ?? [], null);
   hud.setChips(path ? path.map((i) => board.grid.letterAt(i)) : []);
@@ -491,10 +613,20 @@ function clearHint() {
 function giveHint() {
   if (mp?.isActive()) return;
   if (game.state !== STATE.PLAYING || !board) return;
+  const maxHints = activeDifficultyConfig.maxHints;
+  if (maxHints === 0) {
+    toast(`Hints disabled on ${activeDifficulty.label}`, 'grey');
+    return;
+  }
+  if (Number.isFinite(maxHints) && hintsUsed >= maxHints) {
+    toast('No hints remaining', 'grey');
+    return;
+  }
   if (!board.words || board.words.size === 0) {
     toast('No dictionary hints available', 'grey');
     return;
   }
+  const hintMs = activeDifficultyConfig.hintDurationMs || 4000;
   clearHint();
   // If letters are already selected, hint the next cube along a matching unfound word
   if (selection && selection.path.length > 0) {
@@ -517,11 +649,13 @@ function giveHint() {
       candidates.sort((a, b) => a.word.length - b.word.length);
       const pick = candidates[0];
       const nextLetter = board.grid.letterAt(pick.nextIdx);
+      hintsUsed++;
+      updateHintHud();
       view.setHint(pick.nextIdx);
       view.flash(pick.nextIdx);
       toast(`Hint: next letter is "${nextLetter}" (${pick.word.length} letters)`, 'good');
       hud.announce(`Hint: next letter is ${nextLetter}`);
-      hintTimer = setTimeout(clearHint, 4000);
+      hintTimer = setTimeout(clearHint, hintMs);
       return;
     } else {
       toast('No unfound words extend this path', 'grey');
@@ -538,15 +672,19 @@ function giveHint() {
     return;
   }
   unfound.sort((a, b) => a.word.length - b.word.length);
-  const pool = unfound.slice(0, Math.max(1, Math.min(10, Math.ceil(unfound.length / 3))));
+  const pool = activeDifficultyConfig.hintPreferShort
+    ? unfound.slice(0, Math.max(1, Math.min(10, Math.ceil(unfound.length / 3))))
+    : unfound;
   const chosen = pool[Math.floor(Math.random() * pool.length)];
   const startIdx = chosen.entry.path[0];
   const startLetter = board.grid.letterAt(startIdx);
+  hintsUsed++;
+  updateHintHud();
   view.setHint(startIdx);
   view.flash(startIdx);
   toast(`Hint: starts with "${startLetter}" (${chosen.word.length} letters)`, 'good');
   hud.announce(`Hint: starts with ${startLetter}, ${chosen.word.length} letters`);
-  hintTimer = setTimeout(clearHint, 4000);
+  hintTimer = setTimeout(clearHint, hintMs);
 }
 
 // -------------------------------------------------------------- HUD wiring
@@ -660,9 +798,19 @@ function renderWelcomeState() {
   welcomeSigBtn?.setAttribute('aria-pressed', String(!isClassic));
   welcomeClsBtn?.setAttribute('aria-pressed', String(isClassic));
   if (welcomeDesc) {
+    const minLen = Math.max(
+      activeDifficultyConfig.minWordLength,
+      defaultMinWordLength(settings.size)
+    );
+    const durLabel =
+      settings.duration <= 0
+        ? 'unlimited'
+        : settings.duration % 60 === 0
+          ? `${settings.duration / 60} min`
+          : `${Math.floor(settings.duration / 60)}:${String(settings.duration % 60).padStart(2, '0')}`;
     welcomeDesc.textContent = isClassic
-      ? 'Flat 2D Boggle tray · 8 neighbors · 3 min'
-      : `3D floating cube · ${settings.adjacency} adjacency · peel layers`;
+      ? `Flat 2D Boggle tray · ${minLen}+ letters · ${durLabel}`
+      : `3D floating cube · ${settings.adjacency} · ${minLen}+ letters · ${durLabel}`;
   }
   if (welcomeSizes) {
     welcomeSizes.innerHTML = '';
@@ -979,8 +1127,11 @@ async function lobby() {
   const wasPlaying = game.state === STATE.PLAYING || game.state === STATE.COUNTDOWN;
   if (wasPlaying) game.pause();
   settings.theme = themeSync.getChoice();
+  settings.difficulty = difficultySync.get();
   const choice = await openLobby(settings, {
     onThemePreview: (themeId) => themeSync.select(themeId),
+    onDifficultyPreview: (diffId) => difficultySync.set(diffId),
+    difficultySync,
   });
   if (!choice) {
     if (wasPlaying && game.state === STATE.PAUSED && !isPauseVisible()) game.unpause();
@@ -990,7 +1141,10 @@ async function lobby() {
     if (choice.settings.theme && choice.settings.theme !== themeSync.getChoice()) {
       themeSync.select(choice.settings.theme);
     }
-    const { theme: _ignoredTheme, ...rest } = choice.settings;
+    if (choice.settings.difficulty && choice.settings.difficulty !== difficultySync.get()) {
+      difficultySync.set(choice.settings.difficulty);
+    }
+    const { theme: _ignoredTheme, difficulty: _ignoredDifficulty, ...rest } = choice.settings;
     Object.assign(settings, rest);
     saveSettings(rest);
   }
@@ -1018,6 +1172,9 @@ async function lobby() {
 
 urlSettings.onNavigate((rawUrl) => {
   if (mp?.isActive()) return;
+  if (rawUrl.difficulty && rawUrl.difficulty !== difficultySync.get()) {
+    difficultySync.set(rawUrl.difficulty);
+  }
   const fromUrl = resolveUrlState(rawUrl);
   settings.classic = fromUrl.classic;
   settings.size = fromUrl.size;
@@ -1062,6 +1219,11 @@ if (hasRoomParam()) {
     adjacency: settings.classic ? 'corner' : settings.adjacency,
     classic: !!settings.classic,
     depth: settings.classic ? 1 : settings.size,
+    minWordLength: Math.max(
+      activeDifficultyConfig.minWordLength,
+      defaultMinWordLength(settings.size)
+    ),
+    vowelRange: activeDifficultyConfig.vowelRange,
   })
     .then((data) => {
       if (!isWelcomeVisible() || mp?.isActive()) return;
@@ -1073,6 +1235,7 @@ if (hasRoomParam()) {
     })
     .catch(() => {});
 }
+isBooted = true;
 
 // Expose a tiny handle for debugging / the console.
 Object.assign(globalThis, {
@@ -1084,6 +1247,8 @@ Object.assign(globalThis, {
     view,
     hud,
     mp,
+    difficultySync,
+    getDifficultyConfig,
     get seed() {
       return board && encodeSeed(board);
     },

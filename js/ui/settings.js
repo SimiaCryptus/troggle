@@ -1,5 +1,8 @@
 /** settings.js — persistence (§9) and the lobby sheet. */
 
+import { getDifficultyConfig } from '../difficultyConfig.js';
+import { DEFAULT_DIFFICULTY } from '../difficultySync.js';
+
 const SETTINGS_KEY = 'troggle.settings';
 const STATS_KEY = 'troggle.stats';
 
@@ -101,8 +104,9 @@ function populateSizeOptions(selectEl, isClassic, currentSize) {
 /**
  * Show the lobby; resolves with `{action, settings, seedString}` or null.
  */
-export function openLobby(settings, { onThemePreview } = {}) {
+export function openLobby(settings, { onThemePreview, onDifficultyPreview, difficultySync } = {}) {
   const dlg = document.getElementById('lobby');
+  const difficultyEl = document.getElementById('set-difficulty');
   const classicEl = document.getElementById('set-classic');
   const size = document.getElementById('set-size');
   const adjacency = document.getElementById('set-adjacency');
@@ -112,6 +116,11 @@ export function openLobby(settings, { onThemePreview } = {}) {
   const reduced = document.getElementById('set-reduced');
   const seed = document.getElementById('seed-input');
   const resetBtn = document.getElementById('btn-reset-defaults');
+
+  if (difficultyEl && difficultySync) {
+    difficultySync.populateSelect(difficultyEl);
+    difficultyEl.value = settings.difficulty || difficultySync.get();
+  }
 
   const syncClassicFields = () => {
     const isClassic = !!classicEl?.checked;
@@ -138,8 +147,21 @@ export function openLobby(settings, { onThemePreview } = {}) {
   const onThemeChange = () => {
     if (theme && onThemePreview) onThemePreview(theme.value);
   };
+  const onDifficultyChange = () => {
+    if (!difficultyEl) return;
+    const cfg = getDifficultyConfig(difficultyEl.value);
+    const isClassic = !!classicEl?.checked;
+    populateSizeOptions(size, isClassic, isClassic ? cfg.classicSize : cfg.size);
+    if (!isClassic && adjacency) adjacency.value = cfg.adjacency;
+    if (duration) duration.value = String(cfg.duration);
+    if (onDifficultyPreview) onDifficultyPreview(cfg.id);
+  };
   const onClassicChange = () => syncClassicFields();
   const onResetDefaults = () => {
+    if (difficultyEl) {
+      difficultyEl.value = DEFAULT_DIFFICULTY;
+      if (onDifficultyPreview) onDifficultyPreview(DEFAULT_DIFFICULTY);
+    }
     if (classicEl) classicEl.checked = DEFAULTS.classic;
     populateSizeOptions(size, DEFAULTS.classic, DEFAULTS.size);
     adjacency.value = DEFAULTS.adjacency;
@@ -151,12 +173,14 @@ export function openLobby(settings, { onThemePreview } = {}) {
   };
 
   theme?.addEventListener('change', onThemeChange);
+  difficultyEl?.addEventListener('change', onDifficultyChange);
   classicEl?.addEventListener('change', onClassicChange);
   resetBtn?.addEventListener('click', onResetDefaults);
 
   return new Promise((resolve) => {
     const onClose = () => {
       theme?.removeEventListener('change', onThemeChange);
+      difficultyEl?.removeEventListener('change', onDifficultyChange);
       classicEl?.removeEventListener('change', onClassicChange);
       resetBtn?.removeEventListener('click', onResetDefaults);
       dlg.removeEventListener('close', onClose);
@@ -164,6 +188,7 @@ export function openLobby(settings, { onThemePreview } = {}) {
       const isClassic = !!classicEl?.checked;
       const nextSize = isClassic ? (Number(size.value) === 5 ? 5 : 4) : Number(size.value);
       const next = {
+        difficulty: difficultyEl ? difficultyEl.value : settings.difficulty || DEFAULT_DIFFICULTY,
         classic: isClassic,
         size: nextSize,
         adjacency: isClassic ? 'corner' : adjacency.value,
