@@ -3,36 +3,45 @@
   "slug": "04-modes-and-themes",
   "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T06:16:15.959Z",
-  "clockOriginEpochMs": 1797488150516,
+  "generatedAt": "2026-12-17T14:53:32.089Z",
+  "clockOriginEpochMs": 1797519139470,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 25443
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 65640,
+    "rawVideoDurationMs": 65120
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2543,
-      "durationMs": 2533,
+      "startMs": 3,
+      "endMs": 2648,
+      "durationMs": 2645,
       "label": "Cube Sizes, Adjacency & Themes"
     },
     "gameplay": {
-      "startMs": 2543,
-      "endMs": 25443,
-      "durationMs": 22900,
+      "startMs": 2648,
+      "endMs": 61246,
+      "durationMs": 58598,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 61246,
+      "endMs": 65179,
+      "durationMs": 3933,
+      "label": "Explore Troggle · Tridimensional Boggle"
+    },
     "sections": [
       {
         "title": "Episode 4: Configure 5³ cube, adjacency modes, and cycle OKLCH themes",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 22728,
-        "durationMs": 22837
+        "endMs": 65181,
+        "durationMs": 65312
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Cube Sizes, Adjacency & Themes",
-      "startMs": 10,
-      "endMs": 2543,
+      "startMs": 3,
+      "endMs": 2648,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 162.9,
+        "y": 302.8,
+        "width": 1114.2,
+        "height": 406.7,
+        "normX": 0.1131,
+        "normY": 0.3028,
+        "normWidth": 0.7738,
+        "normHeight": 0.4067
       },
       "data": {
         "badge": "Episode 4",
@@ -64,7 +73,475 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2533
+      "durationMs": 2645
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 7163,
+      "endMs": 15163,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 1,
+        "text": "Open the settings lobby to tailor Troggle to any skill level, from compact three cubed sprints to massive six cubed puzzles.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "btn-menu",
+      "startMs": 9263,
+      "endMs": 10202,
+      "point": {
+        "x": 1408.8,
+        "y": 25.2,
+        "normX": 0.9784,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1389.7,
+        "y": 6,
+        "width": 38.3,
+        "height": 38.4,
+        "normX": 0.965,
+        "normY": 0.006,
+        "normWidth": 0.0266,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-menu",
+        "className": "icon-btn",
+        "ariaLabel": "Settings",
+        "text": "☰"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 7164
+      },
+      "id": 3,
+      "durationMs": 939
+    },
+    {
+      "kind": "screenshot",
+      "label": "lobby-settings",
+      "startMs": 15662,
+      "endMs": 16149,
+      "data": {
+        "slug": "lobby-settings",
+        "narrative": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
+        "imageRelPath": "screenshots/01-lobby-settings.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 487
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 16149,
+      "endMs": 24709,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let us step up to a five by five by five cube with edge adjacency, restricting paths to eighteen neighbours for a sharper spatial challenge.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "select",
+      "label": "set-size",
+      "startMs": 16149,
+      "endMs": 18797,
+      "point": {
+        "x": 720,
+        "y": 440.5,
+        "normX": 0.5,
+        "normY": 0.4405
+      },
+      "box": {
+        "x": 509,
+        "y": 420.5,
+        "width": 422,
+        "height": 40,
+        "normX": 0.3535,
+        "normY": 0.4205,
+        "normWidth": 0.2931,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-size",
+        "text": "3³ — 27 cubes 4³ — 64 cubes 5³ — 125 cubes 6³ — 216 cubes"
+      },
+      "data": {
+        "value": "5"
+      },
+      "id": 6,
+      "durationMs": 2648
+    },
+    {
+      "kind": "select",
+      "label": "set-adjacency",
+      "startMs": 18797,
+      "endMs": 21475,
+      "point": {
+        "x": 720,
+        "y": 513.3,
+        "normX": 0.5,
+        "normY": 0.5133
+      },
+      "box": {
+        "x": 509,
+        "y": 493.3,
+        "width": 422,
+        "height": 40,
+        "normX": 0.3535,
+        "normY": 0.4933,
+        "normWidth": 0.2931,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-adjacency",
+        "text": "corner — 26 neighbours (easiest) edge — 18 neighbours face — 6 neighbours (hard)"
+      },
+      "data": {
+        "value": "edge"
+      },
+      "id": 7,
+      "durationMs": 2678
+    },
+    {
+      "kind": "click",
+      "label": "btn-play",
+      "startMs": 23711,
+      "endMs": 24336,
+      "point": {
+        "x": 539,
+        "y": 846.4,
+        "normX": 0.3743,
+        "normY": 0.8464
+      },
+      "box": {
+        "x": 509,
+        "y": 827.9,
+        "width": 59.9,
+        "height": 37,
+        "normX": 0.3535,
+        "normY": 0.8279,
+        "normWidth": 0.0416,
+        "normHeight": 0.037
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-play",
+        "className": "primary",
+        "text": "Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21475
+      },
+      "id": 8,
+      "durationMs": 625
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 27835,
+      "endMs": 35835,
+      "durationMs": 8000,
+      "data": {
+        "cueIndex": 3,
+        "text": "With one hundred twenty five letters in play, peeling the outer shell reveals the hidden interior core where deep bonus words live.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "five-cubed-peeled",
+      "startMs": 40618,
+      "endMs": 41078,
+      "data": {
+        "slug": "five-cubed-peeled",
+        "narrative": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
+        "imageRelPath": "screenshots/02-five-cubed-peeled.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 460
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 41078,
+      "endMs": 51558,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 4,
+        "text": "Troggle also ships with curated OKLCH themes. Tap the palette button to repaint the interface, three dimensional lighting, and glyph colors instantaneously.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 42518,
+      "endMs": 43610,
+      "point": {
+        "x": 1319.7,
+        "y": 25.2,
+        "normX": 0.9164,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1297.7,
+        "y": 6,
+        "width": 44,
+        "height": 38.4,
+        "normX": 0.9012,
+        "normY": 0.006,
+        "normWidth": 0.0305,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "icon-btn hide-sm",
+        "ariaLabel": "Change theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41079
+      },
+      "id": 12,
+      "durationMs": 1092
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 45081,
+      "endMs": 46058,
+      "point": {
+        "x": 1319.7,
+        "y": 25.2,
+        "normX": 0.9164,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1297.7,
+        "y": 6,
+        "width": 44,
+        "height": 38.4,
+        "normX": 0.9012,
+        "normY": 0.006,
+        "normWidth": 0.0305,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "icon-btn hide-sm",
+        "ariaLabel": "Change theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43610
+      },
+      "id": 13,
+      "durationMs": 977
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 47303,
+      "endMs": 48207,
+      "point": {
+        "x": 1319.7,
+        "y": 25.2,
+        "normX": 0.9164,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1297.7,
+        "y": 6,
+        "width": 44,
+        "height": 38.4,
+        "normX": 0.9012,
+        "normY": 0.006,
+        "normWidth": 0.0305,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "icon-btn hide-sm",
+        "ariaLabel": "Change theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46058
+      },
+      "id": 14,
+      "durationMs": 904
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 49409,
+      "endMs": 50352,
+      "point": {
+        "x": 1319.7,
+        "y": 25.2,
+        "normX": 0.9164,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1297.7,
+        "y": 6,
+        "width": 44,
+        "height": 38.4,
+        "normX": 0.9012,
+        "normY": 0.006,
+        "normWidth": 0.0305,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "icon-btn hide-sm",
+        "ariaLabel": "Change theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48208
+      },
+      "id": 15,
+      "durationMs": 943
+    },
+    {
+      "kind": "screenshot",
+      "label": "synthwave-theme",
+      "startMs": 52096,
+      "endMs": 52595,
+      "data": {
+        "slug": "synthwave-theme",
+        "narrative": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
+        "imageRelPath": "screenshots/03-synthwave-theme.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 499
+    },
+    {
+      "kind": "click",
+      "label": "btn-theme",
+      "startMs": 53804,
+      "endMs": 54641,
+      "point": {
+        "x": 1319.7,
+        "y": 25.2,
+        "normX": 0.9164,
+        "normY": 0.0252
+      },
+      "box": {
+        "x": 1297.7,
+        "y": 6,
+        "width": 44,
+        "height": 38.4,
+        "normX": 0.9012,
+        "normY": 0.006,
+        "normWidth": 0.0305,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-theme",
+        "className": "icon-btn hide-sm",
+        "ariaLabel": "Change theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52595
+      },
+      "id": 17,
+      "durationMs": 837
+    },
+    {
+      "kind": "screenshot",
+      "label": "forest-theme",
+      "startMs": 54680,
+      "endMs": 55128,
+      "data": {
+        "slug": "forest-theme",
+        "narrative": "Nordic Forest theme with earthy moss greens and warm amber accents.",
+        "imageRelPath": "screenshots/04-forest-theme.png",
+        "index": 4
+      },
+      "id": 18,
+      "durationMs": 448
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 55128,
+      "endMs": 60728,
+      "durationMs": 5600,
+      "data": {
+        "cueIndex": 5,
+        "text": "Pick your size, share a Daily Cube seed with friends, and enjoy Boggle in three dimensions.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Troggle · Tridimensional Boggle",
+      "startMs": 61246,
+      "endMs": 65179,
+      "box": {
+        "x": 167.2,
+        "y": 242.8,
+        "width": 1105.6,
+        "height": 545.4,
+        "normX": 0.1161,
+        "normY": 0.2428,
+        "normWidth": 0.7678,
+        "normHeight": 0.5454
+      },
+      "data": {
+        "heading": "Explore Troggle · Tridimensional Boggle",
+        "repoUrl": "https://games.cognotik.com/games/troggle/index.html",
+        "installCmd": "npx serve games/troggle",
+        "theme": "hydroZone",
+        "qrBox": {
+          "x": 949.5,
+          "y": 373.2,
+          "width": 253.2,
+          "height": 279.9,
+          "normX": 0.6593,
+          "normY": 0.3732,
+          "normWidth": 0.1758,
+          "normHeight": 0.2799
+        }
+      },
+      "id": 20,
+      "durationMs": 3933
     }
   ]
 }

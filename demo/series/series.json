@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Troggle",
-  "generatedAt": "2026-12-10T20:35:51.610Z",
+  "generatedAt": "2026-12-17T14:53:32.356Z",
   "episodes": [
     {
       "slug": "01-first-cube",
       "title": "Episode 1 — Welcome to the 3D Cube",
-      "duration": "58.2s",
-      "durationSec": 58.16,
+      "duration": "60.3s",
+      "durationSec": 60.32,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-peel-and-click",
       "title": "Episode 2 — Peeling Layers & Clicking Paths",
-      "duration": "51.2s",
-      "durationSec": 51.2,
+      "duration": "55.2s",
+      "durationSec": 55.16,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-scoring-and-results",
       "title": "Episode 3 — 3D Scoring, Replays & Results",
-      "duration": "69.1s",
-      "durationSec": 69.12,
+      "duration": "147.3s",
+      "durationSec": 147.28,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-modes-and-themes",
       "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
-      "duration": "56.9s",
-      "durationSec": 56.88,
+      "duration": "65.6s",
+      "durationSec": 65.64,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,

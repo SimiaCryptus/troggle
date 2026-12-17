@@ -3,36 +3,45 @@
   "slug": "02-peel-and-click",
   "title": "Episode 2 — Peeling Layers & Clicking Paths",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T06:15:23.181Z",
-  "clockOriginEpochMs": 1797488097753,
+  "generatedAt": "2026-12-17T14:49:03.848Z",
+  "clockOriginEpochMs": 1797518863116,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 25428
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 55160,
+    "rawVideoDurationMs": 54640
   },
   "segments": {
     "introSplash": {
-      "startMs": 10,
-      "endMs": 2549,
-      "durationMs": 2539,
+      "startMs": 2,
+      "endMs": 2503,
+      "durationMs": 2501,
       "label": "Peeling Layers & Clicking Paths"
     },
     "gameplay": {
-      "startMs": 2549,
-      "endMs": 25428,
-      "durationMs": 22879,
+      "startMs": 2503,
+      "endMs": 50250,
+      "durationMs": 47747,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 50250,
+      "endMs": 54646,
+      "durationMs": 4396,
+      "label": "Explore Troggle · Tridimensional Boggle"
+    },
     "sections": [
       {
         "title": "Episode 2: Peel layers apart, click 3D letter paths, and use hints",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 22731,
-        "durationMs": 22842
+        "endMs": 54648,
+        "durationMs": 54720
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Peeling Layers & Clicking Paths",
-      "startMs": 10,
-      "endMs": 2549,
+      "startMs": 2,
+      "endMs": 2503,
       "box": {
-        "x": 164.3,
-        "y": 306.3,
-        "width": 1111.5,
-        "height": 405.6,
-        "normX": 0.1141,
-        "normY": 0.3063,
-        "normWidth": 0.7718,
-        "normHeight": 0.4056
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 2",
@@ -64,7 +73,222 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2539
+      "durationMs": 2501
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 6674,
+      "endMs": 14994,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 1,
+        "text": "The hardest part of three dimensional Boggle is seeing what is hidden inside the block. Troggle solves this with a peel slider and smart dimming.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15456,
+      "endMs": 22256,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 2,
+        "text": "Slide peel outward to expand the outer shell away from the core, opening clear sightlines to interior letters.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "peeled-cube",
+      "startMs": 22769,
+      "endMs": 23103,
+      "data": {
+        "slug": "peeled-cube",
+        "narrative": "Cube peeled to 65%, separating layers so interior letters are clearly visible.",
+        "imageRelPath": "screenshots/01-peeled-cube.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 334
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23103,
+      "endMs": 31903,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now click letters directly in three dimensional space. Each tap dims out every illegal cube and lights up only valid adjacent neighbours.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "click",
+      "label": "btn-submit",
+      "startMs": 32849,
+      "endMs": 33726,
+      "point": {
+        "x": 1313.9,
+        "y": 928.8,
+        "normX": 0.9124,
+        "normY": 0.9288
+      },
+      "box": {
+        "x": 1295.2,
+        "y": 909.6,
+        "width": 37.4,
+        "height": 38.4,
+        "normX": 0.8995,
+        "normY": 0.9096,
+        "normWidth": 0.026,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-submit",
+        "className": "icon-btn ok",
+        "ariaLabel": "Submit",
+        "text": "✓"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31921
+      },
+      "id": 6,
+      "durationMs": 877
+    },
+    {
+      "kind": "screenshot",
+      "label": "clicked-word-scored",
+      "startMs": 33782,
+      "endMs": 34092,
+      "data": {
+        "slug": "clicked-word-scored",
+        "narrative": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted.",
+        "imageRelPath": "screenshots/02-clicked-word-scored.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 310
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34092,
+      "endMs": 40092,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 4,
+        "text": "If you get stuck, press hint to flash the starting letter of an unfound word right inside the cube.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "click",
+      "label": "btn-hint",
+      "startMs": 34971,
+      "endMs": 35807,
+      "point": {
+        "x": 189,
+        "y": 847.6,
+        "normX": 0.1312,
+        "normY": 0.8476
+      },
+      "box": {
+        "x": 165.4,
+        "y": 829.6,
+        "width": 47.1,
+        "height": 36,
+        "normX": 0.1149,
+        "normY": 0.8296,
+        "normWidth": 0.0327,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-hint",
+        "className": "tool",
+        "text": "hint"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34092
+      },
+      "id": 9,
+      "durationMs": 836
+    },
+    {
+      "kind": "screenshot",
+      "label": "hint-spotlight",
+      "startMs": 40916,
+      "endMs": 42767,
+      "data": {
+        "slug": "hint-spotlight",
+        "narrative": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner.",
+        "imageRelPath": "screenshots/03-hint-spotlight.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 1851
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 42767,
+      "endMs": 49327,
+      "durationMs": 6560,
+      "data": {
+        "cueIndex": 5,
+        "text": "Peeling, direct clicking, and contextual hints turn a dense letter block into an approachable spatial puzzle.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Troggle · Tridimensional Boggle",
+      "startMs": 50250,
+      "endMs": 54646,
+      "box": {
+        "x": 165.1,
+        "y": 237.3,
+        "width": 1109.7,
+        "height": 547.4,
+        "normX": 0.1147,
+        "normY": 0.2373,
+        "normWidth": 0.7706,
+        "normHeight": 0.5474
+      },
+      "data": {
+        "heading": "Explore Troggle · Tridimensional Boggle",
+        "repoUrl": "https://games.cognotik.com/games/troggle/index.html",
+        "installCmd": "npx serve games/troggle",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 950.8,
+          "y": 365.4,
+          "width": 254.7,
+          "height": 281.5,
+          "normX": 0.6603,
+          "normY": 0.3654,
+          "normWidth": 0.1769,
+          "normHeight": 0.2815
+        }
+      },
+      "id": 12,
+      "durationMs": 4396
     }
   ]
 }

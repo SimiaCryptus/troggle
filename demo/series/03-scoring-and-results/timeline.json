@@ -3,36 +3,45 @@
   "slug": "03-scoring-and-results",
   "title": "Episode 3 — 3D Scoring, Replays & Results",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T06:15:49.575Z",
-  "clockOriginEpochMs": 1797488124139,
+  "generatedAt": "2026-12-17T14:52:19.230Z",
+  "clockOriginEpochMs": 1797518944246,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 25436
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 147280,
+    "rawVideoDurationMs": 146760
   },
   "segments": {
     "introSplash": {
-      "startMs": 9,
-      "endMs": 2550,
-      "durationMs": 2541,
+      "startMs": 13,
+      "endMs": 2817,
+      "durationMs": 2804,
       "label": "3D Scoring, Replays & Results"
     },
     "gameplay": {
-      "startMs": 2550,
-      "endMs": 25436,
-      "durationMs": 22886,
+      "startMs": 2817,
+      "endMs": 142696,
+      "durationMs": 139879,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 142696,
+      "endMs": 146834,
+      "durationMs": 4138,
+      "label": "Explore Troggle · Tridimensional Boggle"
+    },
     "sections": [
       {
         "title": "Episode 3: Score volumetric 3D words, replay paths, and inspect results",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 22742,
-        "durationMs": 22849
+        "endMs": 146836,
+        "durationMs": 147091
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "3D Scoring, Replays & Results",
-      "startMs": 9,
-      "endMs": 2550,
+      "startMs": 13,
+      "endMs": 2817,
       "box": {
-        "x": 165.1,
-        "y": 308.5,
-        "width": 1109.7,
-        "height": 405,
-        "normX": 0.1147,
-        "normY": 0.3085,
-        "normWidth": 0.7706,
-        "normHeight": 0.405
+        "x": 161.5,
+        "y": 299.4,
+        "width": 1117,
+        "height": 407.6,
+        "normX": 0.1122,
+        "normY": 0.2994,
+        "normWidth": 0.7757,
+        "normHeight": 0.4076
       },
       "data": {
         "badge": "Episode 3",
@@ -64,7 +73,488 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2541
+      "durationMs": 2804
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 9249,
+      "endMs": 18529,
+      "durationMs": 9280,
+      "data": {
+        "cueIndex": 1,
+        "text": "Troggle rewards true three dimensional thinking. Words that cross multiple layers or span all three axes earn layer and volumetric bonuses.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 19921,
+      "endMs": 27201,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 2,
+        "text": "Watch the toast badges as we submit high value multi layer and volumetric words found across the depth of the cube.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "word-input",
+      "startMs": 26195,
+      "endMs": 28047,
+      "point": {
+        "x": 652.6,
+        "y": 928.8,
+        "normX": 0.4532,
+        "normY": 0.9288
+      },
+      "box": {
+        "x": 18,
+        "y": 914.3,
+        "width": 1269.2,
+        "height": 29,
+        "normX": 0.0125,
+        "normY": 0.9143,
+        "normWidth": 0.8814,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "input",
+        "id": "word-input",
+        "className": "word-input",
+        "ariaLabel": "Type a word"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19921
+      },
+      "id": 4,
+      "durationMs": 1852
+    },
+    {
+      "kind": "click",
+      "label": "btn-submit",
+      "startMs": 50046,
+      "endMs": 52244,
+      "point": {
+        "x": 1313.9,
+        "y": 928.8,
+        "normX": 0.9124,
+        "normY": 0.9288
+      },
+      "box": {
+        "x": 1295.2,
+        "y": 909.6,
+        "width": 37.4,
+        "height": 38.4,
+        "normX": 0.8995,
+        "normY": 0.9096,
+        "normWidth": 0.026,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-submit",
+        "className": "icon-btn ok",
+        "ariaLabel": "Submit",
+        "text": "✓"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41662
+      },
+      "id": 5,
+      "durationMs": 2198
+    },
+    {
+      "kind": "click",
+      "label": "word-input",
+      "startMs": 56161,
+      "endMs": 57138,
+      "point": {
+        "x": 652.6,
+        "y": 903.8,
+        "normX": 0.4532,
+        "normY": 0.9038
+      },
+      "box": {
+        "x": 18,
+        "y": 889.3,
+        "width": 1269.2,
+        "height": 29,
+        "normX": 0.0125,
+        "normY": 0.8893,
+        "normWidth": 0.8814,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "input",
+        "id": "word-input",
+        "className": "word-input",
+        "ariaLabel": "Type a word"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52244
+      },
+      "id": 6,
+      "durationMs": 977
+    },
+    {
+      "kind": "click",
+      "label": "btn-submit",
+      "startMs": 78966,
+      "endMs": 81251,
+      "point": {
+        "x": 1313.9,
+        "y": 903.8,
+        "normX": 0.9124,
+        "normY": 0.9038
+      },
+      "box": {
+        "x": 1295.2,
+        "y": 884.6,
+        "width": 37.4,
+        "height": 38.4,
+        "normX": 0.8995,
+        "normY": 0.8846,
+        "normWidth": 0.026,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-submit",
+        "className": "icon-btn ok",
+        "ariaLabel": "Submit",
+        "text": "✓"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 70396
+      },
+      "id": 7,
+      "durationMs": 2285
+    },
+    {
+      "kind": "click",
+      "label": "word-input",
+      "startMs": 84169,
+      "endMs": 85586,
+      "point": {
+        "x": 652.6,
+        "y": 903.8,
+        "normX": 0.4532,
+        "normY": 0.9038
+      },
+      "box": {
+        "x": 18,
+        "y": 889.3,
+        "width": 1269.2,
+        "height": 29,
+        "normX": 0.0125,
+        "normY": 0.8893,
+        "normWidth": 0.8814,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "input",
+        "id": "word-input",
+        "className": "word-input",
+        "ariaLabel": "Type a word"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 81251
+      },
+      "id": 8,
+      "durationMs": 1417
+    },
+    {
+      "kind": "click",
+      "label": "btn-submit",
+      "startMs": 105764,
+      "endMs": 107886,
+      "point": {
+        "x": 1313.9,
+        "y": 903.8,
+        "normX": 0.9124,
+        "normY": 0.9038
+      },
+      "box": {
+        "x": 1295.2,
+        "y": 884.6,
+        "width": 37.4,
+        "height": 38.4,
+        "normX": 0.8995,
+        "normY": 0.8846,
+        "normWidth": 0.026,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-submit",
+        "className": "icon-btn ok",
+        "ariaLabel": "Submit",
+        "text": "✓"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 98391
+      },
+      "id": 9,
+      "durationMs": 2122
+    },
+    {
+      "kind": "screenshot",
+      "label": "volumetric-scoring",
+      "startMs": 108061,
+      "endMs": 109589,
+      "data": {
+        "slug": "volumetric-scoring",
+        "narrative": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED).",
+        "imageRelPath": "screenshots/01-volumetric-scoring.png",
+        "index": 1
+      },
+      "id": 10,
+      "durationMs": 1528
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 109590,
+      "endMs": 115430,
+      "durationMs": 5840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Click any word in your found list to replay its glowing three dimensional path right on the board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "EXTINGUISHED33",
+      "startMs": 114954,
+      "endMs": 117499,
+      "point": {
+        "x": 85.5,
+        "y": 977.5,
+        "normX": 0.0594,
+        "normY": 0.9775
+      },
+      "box": {
+        "x": 10,
+        "y": 965,
+        "width": 151,
+        "height": 25,
+        "normX": 0.0069,
+        "normY": 0.965,
+        "normWidth": 0.1049,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "button",
+        "text": "EXTINGUISHED33"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 109590
+      },
+      "id": 12,
+      "durationMs": 2545
+    },
+    {
+      "kind": "screenshot",
+      "label": "path-replay",
+      "startMs": 117846,
+      "endMs": 119825,
+      "data": {
+        "slug": "path-replay",
+        "narrative": "Replaying a found word illuminates its 3D pathline and letter chips.",
+        "imageRelPath": "screenshots/02-path-replay.png",
+        "index": 2
+      },
+      "id": 13,
+      "durationMs": 1979
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 119825,
+      "endMs": 128145,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 4,
+        "text": "When the round ends, the results sheet summarizes your score, words per minute, and best word, while keeping missed answers neatly tucked away.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "btn-end",
+      "startMs": 125068,
+      "endMs": 126801,
+      "point": {
+        "x": 241.8,
+        "y": 847.6,
+        "normX": 0.1679,
+        "normY": 0.8476
+      },
+      "box": {
+        "x": 218.5,
+        "y": 829.6,
+        "width": 46.4,
+        "height": 36,
+        "normX": 0.1518,
+        "normY": 0.8296,
+        "normWidth": 0.0322,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-end",
+        "className": "tool",
+        "text": "end"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 119825
+      },
+      "id": 15,
+      "durationMs": 1733
+    },
+    {
+      "kind": "screenshot",
+      "label": "results-summary",
+      "startMs": 128810,
+      "endMs": 129621,
+      "data": {
+        "slug": "results-summary",
+        "narrative": "End-of-round Results dialog showing total points, best word, and round stats.",
+        "imageRelPath": "screenshots/03-results-summary.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 811
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 129621,
+      "endMs": 136101,
+      "durationMs": 6480,
+      "data": {
+        "cueIndex": 5,
+        "text": "Expand missed words to discover high scoring paths you overlooked, or resume playing to keep hunting.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "click",
+      "label": "res-missed-summary",
+      "startMs": 133006,
+      "endMs": 134189,
+      "point": {
+        "x": 720,
+        "y": 585.8,
+        "normX": 0.5,
+        "normY": 0.5858
+      },
+      "box": {
+        "x": 509,
+        "y": 566.6,
+        "width": 422,
+        "height": 38.4,
+        "normX": 0.3535,
+        "normY": 0.5666,
+        "normWidth": 0.2931,
+        "normHeight": 0.0384
+      },
+      "target": {
+        "tag": "summary",
+        "id": "res-missed-summary",
+        "className": "res-missed-summary",
+        "text": "Missed words / Answers (5027, top 120)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 129621
+      },
+      "id": 18,
+      "durationMs": 1183
+    },
+    {
+      "kind": "screenshot",
+      "label": "missed-words",
+      "startMs": 136679,
+      "endMs": 137775,
+      "data": {
+        "slug": "missed-words",
+        "narrative": "Expanded Missed Words list revealing top-scoring words left on the cube.",
+        "imageRelPath": "screenshots/04-missed-words.png",
+        "index": 4
+      },
+      "id": 19,
+      "durationMs": 1096
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 137775,
+      "endMs": 142015,
+      "durationMs": 4240,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every round doubles as a spatial review of what the cube was hiding.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 20
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Troggle · Tridimensional Boggle",
+      "startMs": 142696,
+      "endMs": 146834,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Troggle · Tridimensional Boggle",
+        "repoUrl": "https://games.cognotik.com/games/troggle/index.html",
+        "installCmd": "npx serve games/troggle",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
+        }
+      },
+      "id": 21,
+      "durationMs": 4138
     }
   ]
 }
