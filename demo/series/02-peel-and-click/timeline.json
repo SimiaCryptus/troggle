@@ -111,7 +111,7 @@
       "data": {
         "slug": "peeled-cube",
         "narrative": "Cube peeled to 65%, separating layers so interior letters are clearly visible.",
-        "imageRelPath": "screenshots/01-peeled-cube.png",
+        "imageRelPath": "screenshots/01-peeled-cube.webp",
         "index": 1
       },
       "id": 4,
@@ -174,7 +174,7 @@
       "data": {
         "slug": "clicked-word-scored",
         "narrative": "Word \"EERIE\" traced by clicking 3D cubes directly and submitted.",
-        "imageRelPath": "screenshots/02-clicked-word-scored.png",
+        "imageRelPath": "screenshots/02-clicked-word-scored.webp",
         "index": 2
       },
       "id": 7,
@@ -236,7 +236,7 @@
       "data": {
         "slug": "hint-spotlight",
         "narrative": "Hint button spotlights and flashes the starting letter of an unfound word with a toast banner.",
-        "imageRelPath": "screenshots/03-hint-spotlight.png",
+        "imageRelPath": "screenshots/03-hint-spotlight.webp",
         "index": 3
       },
       "id": 10,

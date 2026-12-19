@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED).",
-          "imageRelPath": "screenshots/01-volumetric-scoring.png",
+          "imageRelPath": "screenshots/01-volumetric-scoring.webp",
           "alt": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED)."
         },
         {
           "kind": "screenshot",
           "text": "Replaying a found word illuminates its 3D pathline and letter chips.",
-          "imageRelPath": "screenshots/02-path-replay.png",
+          "imageRelPath": "screenshots/02-path-replay.webp",
           "alt": "Replaying a found word illuminates its 3D pathline and letter chips."
         },
         {
           "kind": "screenshot",
           "text": "End-of-round Results dialog showing total points, best word, and round stats.",
-          "imageRelPath": "screenshots/03-results-summary.png",
+          "imageRelPath": "screenshots/03-results-summary.webp",
           "alt": "End-of-round Results dialog showing total points, best word, and round stats."
         },
         {
           "kind": "screenshot",
           "text": "Expanded Missed Words list revealing top-scoring words left on the cube.",
-          "imageRelPath": "screenshots/04-missed-words.png",
+          "imageRelPath": "screenshots/04-missed-words.webp",
           "alt": "Expanded Missed Words list revealing top-scoring words left on the cube."
         }
       ],

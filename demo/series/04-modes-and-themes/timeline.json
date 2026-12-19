@@ -132,7 +132,7 @@
       "data": {
         "slug": "lobby-settings",
         "narrative": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
-        "imageRelPath": "screenshots/01-lobby-settings.png",
+        "imageRelPath": "screenshots/01-lobby-settings.webp",
         "index": 1
       },
       "id": 4,
@@ -272,7 +272,7 @@
       "data": {
         "slug": "five-cubed-peeled",
         "narrative": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
-        "imageRelPath": "screenshots/02-five-cubed-peeled.png",
+        "imageRelPath": "screenshots/02-five-cubed-peeled.webp",
         "index": 2
       },
       "id": 10,
@@ -440,7 +440,7 @@
       "data": {
         "slug": "synthwave-theme",
         "narrative": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
-        "imageRelPath": "screenshots/03-synthwave-theme.png",
+        "imageRelPath": "screenshots/03-synthwave-theme.webp",
         "index": 3
       },
       "id": 16,
@@ -489,7 +489,7 @@
       "data": {
         "slug": "forest-theme",
         "narrative": "Nordic Forest theme with earthy moss greens and warm amber accents.",
-        "imageRelPath": "screenshots/04-forest-theme.png",
+        "imageRelPath": "screenshots/04-forest-theme.webp",
         "index": 4
       },
       "id": 18,

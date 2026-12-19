@@ -7,7 +7,7 @@
 
 > **Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words with depth-aware volumetric bonuses.**
 
-![Troggle gameplay screenshot](demo/series/01-first-cube/screenshots/03-live-typed-path.png)
+![Troggle gameplay screenshot](demo/series/01-first-cube/screenshots/03-live-typed-path.webp)
 
 ## Play Online
 

@@ -97,7 +97,7 @@
       "data": {
         "slug": "initial-cube",
         "narrative": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD.",
-        "imageRelPath": "screenshots/01-initial-cube.png",
+        "imageRelPath": "screenshots/01-initial-cube.webp",
         "index": 1
       },
       "id": 3,
@@ -125,7 +125,7 @@
       "data": {
         "slug": "orbited-cube",
         "narrative": "Cube orbited freely to inspect letters along the side and rear layers.",
-        "imageRelPath": "screenshots/02-orbited-cube.png",
+        "imageRelPath": "screenshots/02-orbited-cube.webp",
         "index": 2
       },
       "id": 5,
@@ -303,7 +303,7 @@
       "data": {
         "slug": "live-typed-path",
         "narrative": "Live 3D path preview illuminated while typing \"EILEEN\".",
-        "imageRelPath": "screenshots/03-live-typed-path.png",
+        "imageRelPath": "screenshots/03-live-typed-path.webp",
         "index": 3
       },
       "id": 12,
@@ -435,7 +435,7 @@
       "data": {
         "slug": "words-found",
         "narrative": "Two words scored and recorded in the Found list with live score update.",
-        "imageRelPath": "screenshots/04-words-found.png",
+        "imageRelPath": "screenshots/04-words-found.webp",
         "index": 4
       },
       "id": 17,

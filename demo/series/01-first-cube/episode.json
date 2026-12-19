@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD.",
-          "imageRelPath": "screenshots/01-initial-cube.png",
+          "imageRelPath": "screenshots/01-initial-cube.webp",
           "alt": "Initial 4×4×4 Troggle cube in isometric view with timer and score HUD."
         },
         {
           "kind": "screenshot",
           "text": "Cube orbited freely to inspect letters along the side and rear layers.",
-          "imageRelPath": "screenshots/02-orbited-cube.png",
+          "imageRelPath": "screenshots/02-orbited-cube.webp",
           "alt": "Cube orbited freely to inspect letters along the side and rear layers."
         },
         {
           "kind": "screenshot",
           "text": "Live 3D path preview illuminated while typing \"EILEEN\".",
-          "imageRelPath": "screenshots/03-live-typed-path.png",
+          "imageRelPath": "screenshots/03-live-typed-path.webp",
           "alt": "Live 3D path preview illuminated while typing \"EILEEN\"."
         },
         {
           "kind": "screenshot",
           "text": "Two words scored and recorded in the Found list with live score update.",
-          "imageRelPath": "screenshots/04-words-found.png",
+          "imageRelPath": "screenshots/04-words-found.webp",
           "alt": "Two words scored and recorded in the Found list with live score update."
         }
       ],

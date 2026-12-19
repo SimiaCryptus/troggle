@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
-          "imageRelPath": "screenshots/01-lobby-settings.png",
+          "imageRelPath": "screenshots/01-lobby-settings.webp",
           "alt": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls."
         },
         {
           "kind": "screenshot",
           "text": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
-          "imageRelPath": "screenshots/02-five-cubed-peeled.png",
+          "imageRelPath": "screenshots/02-five-cubed-peeled.webp",
           "alt": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters."
         },
         {
           "kind": "screenshot",
           "text": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
-          "imageRelPath": "screenshots/03-synthwave-theme.png",
+          "imageRelPath": "screenshots/03-synthwave-theme.webp",
           "alt": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors."
         },
         {
           "kind": "screenshot",
           "text": "Nordic Forest theme with earthy moss greens and warm amber accents.",
-          "imageRelPath": "screenshots/04-forest-theme.png",
+          "imageRelPath": "screenshots/04-forest-theme.webp",
           "alt": "Nordic Forest theme with earthy moss greens and warm amber accents."
         }
       ],
