@@ -1,12 +1,7 @@
 {
   "id": "troggle",
   "title": "Troggle",
-  "tags": [
-    "3D & Voxel",
-    "Puzzle & Math",
-    "Word",
-    "Educational"
-  ],
+  "tags": ["3D & Voxel", "Puzzle & Math", "Word", "Educational"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
@@ -28,15 +23,8 @@
   "pitch": "Spin and peel apart a floating 3D cube of letters, tracing connected paths to spell hidden words. Score bigger for longer words and paths that dive deep through the cube!",
   "xr": {
     "tier": "native-xr",
-    "modes": [
-      "immersive-ar",
-      "immersive-vr"
-    ],
-    "inputs": [
-      "hand-tracking",
-      "controllers",
-      "gaze-pinch"
-    ],
+    "modes": ["immersive-ar", "immersive-vr"],
+    "inputs": ["hand-tracking", "controllers", "gaze-pinch"],
     "comfort": "comfortable"
   }
 }
