@@ -53,7 +53,8 @@ export class View {
     this._points = [];
     this._path = [];
     this._linePeel = 0;
-    this._clock = new THREE.Clock();
+    this._timer = THREE.Timer ? new THREE.Timer() : null;
+    this._clock = this._timer ? null : new THREE.Clock();
     this._running = false;
     this._loop = () => this._frame();
 
@@ -206,7 +207,8 @@ export class View {
   start() {
     if (this._running) return;
     this._running = true;
-    this._clock.start();
+    if (this._timer) this._timer.reset();
+    else this._clock.start();
     this.renderer.setAnimationLoop(this._loop);
   }
 
@@ -216,7 +218,8 @@ export class View {
   }
 
   _frame() {
-    const dt = Math.min(0.05, this._clock.getDelta());
+    if (this._timer) this._timer.update();
+    const dt = Math.min(0.05, this._timer ? this._timer.getDelta() : this._clock.getDelta());
     if (!this.xrActive) this.controls.update(dt);
     if (this.xrUpdater) this.xrUpdater(dt);
     if (this.cubes) this.cubes.setViewDistance(this.camera.position.length());

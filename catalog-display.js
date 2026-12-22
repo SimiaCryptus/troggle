@@ -9,7 +9,7 @@ function makeDieFace(THREE, letter, accentHex) {
   const c = document.createElement('canvas');
   c.width = 96;
   c.height = 96;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
   ctx.fillStyle = 'rgba(14, 22, 42, 0.88)';
   ctx.fillRect(0, 0, 96, 96);
   ctx.strokeStyle = accentHex;
