@@ -3,8 +3,8 @@
   "slug": "03-scoring-and-results",
   "title": "Episode 3 — 3D Scoring, Replays & Results",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T14:52:19.230Z",
-  "clockOriginEpochMs": 1797518944246,
+  "generatedAt": "2026-12-25T03:07:49.619Z",
+  "clockOriginEpochMs": 1798167984359,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 147280,
-    "rawVideoDurationMs": 146760
+    "durationMs": 75560,
+    "rawVideoDurationMs": 75040
   },
   "segments": {
     "introSplash": {
-      "startMs": 13,
-      "endMs": 2817,
-      "durationMs": 2804,
+      "startMs": 4,
+      "endMs": 2500,
+      "durationMs": 2496,
       "label": "3D Scoring, Replays & Results"
     },
     "gameplay": {
-      "startMs": 2817,
-      "endMs": 142696,
-      "durationMs": 139879,
+      "startMs": 2500,
+      "endMs": 71262,
+      "durationMs": 68762,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 142696,
-      "endMs": 146834,
-      "durationMs": 4138,
+      "startMs": 71262,
+      "endMs": 75134,
+      "durationMs": 3872,
       "label": "Explore Troggle · Tridimensional Boggle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Score volumetric 3D words, replay paths, and inspect results",
         "status": "passed",
         "startMs": 0,
-        "endMs": 146836,
-        "durationMs": 147091
+        "endMs": 75135,
+        "durationMs": 75211
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "3D Scoring, Replays & Results",
-      "startMs": 13,
-      "endMs": 2817,
+      "startMs": 4,
+      "endMs": 2500,
       "box": {
-        "x": 161.5,
-        "y": 299.4,
-        "width": 1117,
-        "height": 407.6,
-        "normX": 0.1122,
-        "normY": 0.2994,
-        "normWidth": 0.7757,
-        "normHeight": 0.4076
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
       },
       "data": {
         "badge": "Episode 3",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2804
+      "durationMs": 2496
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 9249,
-      "endMs": 18529,
+      "startMs": 6865,
+      "endMs": 16145,
       "durationMs": 9280,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 19921,
-      "endMs": 27201,
+      "startMs": 16692,
+      "endMs": 23972,
       "durationMs": 7280,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "word-input",
-      "startMs": 26195,
-      "endMs": 28047,
+      "startMs": 17862,
+      "endMs": 18298,
       "point": {
         "x": 652.6,
         "y": 928.8,
@@ -132,16 +132,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19921
+        "glideStartMs": 16693
       },
       "id": 4,
-      "durationMs": 1852
+      "durationMs": 436
     },
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 50046,
-      "endMs": 52244,
+      "startMs": 23110,
+      "endMs": 24054,
       "point": {
         "x": 1313.9,
         "y": 928.8,
@@ -167,16 +167,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41662
+        "glideStartMs": 21882
       },
       "id": 5,
-      "durationMs": 2198
+      "durationMs": 944
     },
     {
       "kind": "click",
       "label": "word-input",
-      "startMs": 56161,
-      "endMs": 57138,
+      "startMs": 25121,
+      "endMs": 25427,
       "point": {
         "x": 652.6,
         "y": 903.8,
@@ -201,16 +201,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52244
+        "glideStartMs": 24054
       },
       "id": 6,
-      "durationMs": 977
+      "durationMs": 306
     },
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 78966,
-      "endMs": 81251,
+      "startMs": 29910,
+      "endMs": 30870,
       "point": {
         "x": 1313.9,
         "y": 903.8,
@@ -236,16 +236,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 70396
+        "glideStartMs": 28732
       },
       "id": 7,
-      "durationMs": 2285
+      "durationMs": 960
     },
     {
       "kind": "click",
       "label": "word-input",
-      "startMs": 84169,
-      "endMs": 85586,
+      "startMs": 32204,
+      "endMs": 32853,
       "point": {
         "x": 652.6,
         "y": 903.8,
@@ -270,16 +270,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 81251
+        "glideStartMs": 30870
       },
       "id": 8,
-      "durationMs": 1417
+      "durationMs": 649
     },
     {
       "kind": "click",
       "label": "btn-submit",
-      "startMs": 105764,
-      "endMs": 107886,
+      "startMs": 39267,
+      "endMs": 40328,
       "point": {
         "x": 1313.9,
         "y": 903.8,
@@ -305,16 +305,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 98391
+        "glideStartMs": 37300
       },
       "id": 9,
-      "durationMs": 2122
+      "durationMs": 1061
     },
     {
       "kind": "screenshot",
       "label": "volumetric-scoring",
-      "startMs": 108061,
-      "endMs": 109589,
+      "startMs": 40417,
+      "endMs": 41772,
       "data": {
         "slug": "volumetric-scoring",
         "narrative": "High-scoring multi-layer and 3D words found (EXTINGUISHING, PRELIMINARIES, EXTINGUISHED).",
@@ -322,13 +322,13 @@
         "index": 1
       },
       "id": 10,
-      "durationMs": 1528
+      "durationMs": 1355
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 109590,
-      "endMs": 115430,
+      "startMs": 41772,
+      "endMs": 47612,
       "durationMs": 5840,
       "data": {
         "cueIndex": 3,
@@ -341,8 +341,8 @@
     {
       "kind": "click",
       "label": "EXTINGUISHED33",
-      "startMs": 114954,
-      "endMs": 117499,
+      "startMs": 43635,
+      "endMs": 44868,
       "point": {
         "x": 85.5,
         "y": 977.5,
@@ -365,16 +365,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 109590
+        "glideStartMs": 41772
       },
       "id": 12,
-      "durationMs": 2545
+      "durationMs": 1233
     },
     {
       "kind": "screenshot",
       "label": "path-replay",
-      "startMs": 117846,
-      "endMs": 119825,
+      "startMs": 48128,
+      "endMs": 49006,
       "data": {
         "slug": "path-replay",
         "narrative": "Replaying a found word illuminates its 3D pathline and letter chips.",
@@ -382,13 +382,13 @@
         "index": 2
       },
       "id": 13,
-      "durationMs": 1979
+      "durationMs": 878
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 119825,
-      "endMs": 128145,
+      "startMs": 49006,
+      "endMs": 57326,
       "durationMs": 8320,
       "data": {
         "cueIndex": 4,
@@ -401,8 +401,8 @@
     {
       "kind": "click",
       "label": "btn-end",
-      "startMs": 125068,
-      "endMs": 126801,
+      "startMs": 50033,
+      "endMs": 50864,
       "point": {
         "x": 241.8,
         "y": 847.6,
@@ -427,16 +427,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 119825
+        "glideStartMs": 49006
       },
       "id": 15,
-      "durationMs": 1733
+      "durationMs": 831
     },
     {
       "kind": "screenshot",
       "label": "results-summary",
-      "startMs": 128810,
-      "endMs": 129621,
+      "startMs": 57811,
+      "endMs": 58611,
       "data": {
         "slug": "results-summary",
         "narrative": "End-of-round Results dialog showing total points, best word, and round stats.",
@@ -444,13 +444,13 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 811
+      "durationMs": 800
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 129621,
-      "endMs": 136101,
+      "startMs": 58611,
+      "endMs": 65091,
       "durationMs": 6480,
       "data": {
         "cueIndex": 5,
@@ -463,8 +463,8 @@
     {
       "kind": "click",
       "label": "res-missed-summary",
-      "startMs": 133006,
-      "endMs": 134189,
+      "startMs": 60438,
+      "endMs": 61347,
       "point": {
         "x": 720,
         "y": 585.8,
@@ -489,16 +489,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 129621
+        "glideStartMs": 58611
       },
       "id": 18,
-      "durationMs": 1183
+      "durationMs": 909
     },
     {
       "kind": "screenshot",
       "label": "missed-words",
-      "startMs": 136679,
-      "endMs": 137775,
+      "startMs": 65602,
+      "endMs": 66551,
       "data": {
         "slug": "missed-words",
         "narrative": "Expanded Missed Words list revealing top-scoring words left on the cube.",
@@ -506,13 +506,13 @@
         "index": 4
       },
       "id": 19,
-      "durationMs": 1096
+      "durationMs": 949
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 137775,
-      "endMs": 142015,
+      "startMs": 66551,
+      "endMs": 70791,
       "durationMs": 4240,
       "data": {
         "cueIndex": 6,
@@ -525,8 +525,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Troggle · Tridimensional Boggle",
-      "startMs": 142696,
-      "endMs": 146834,
+      "startMs": 71262,
+      "endMs": 75134,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -543,18 +543,18 @@
         "installCmd": "npx serve games/troggle",
         "theme": "mainMenu",
         "qrBox": {
-          "x": 949,
-          "y": 375.8,
-          "width": 252.7,
-          "height": 279.4,
-          "normX": 0.659,
-          "normY": 0.3758,
-          "normWidth": 0.1755,
-          "normHeight": 0.2794
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
         }
       },
       "id": 21,
-      "durationMs": 4138
+      "durationMs": 3872
     }
   ]
 }

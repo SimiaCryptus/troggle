@@ -3,8 +3,8 @@
   "slug": "04-modes-and-themes",
   "title": "Episode 4 — Cube Sizes, Adjacency & Themes",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T14:53:32.089Z",
-  "clockOriginEpochMs": 1797519139470,
+  "generatedAt": "2026-12-25T03:08:59.525Z",
+  "clockOriginEpochMs": 1798168069741,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 65640,
-    "rawVideoDurationMs": 65120
+    "durationMs": 60600,
+    "rawVideoDurationMs": 60080
   },
   "segments": {
     "introSplash": {
       "startMs": 3,
-      "endMs": 2648,
-      "durationMs": 2645,
+      "endMs": 2480,
+      "durationMs": 2477,
       "label": "Cube Sizes, Adjacency & Themes"
     },
     "gameplay": {
-      "startMs": 2648,
-      "endMs": 61246,
-      "durationMs": 58598,
+      "startMs": 2480,
+      "endMs": 56246,
+      "durationMs": 53766,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 61246,
-      "endMs": 65179,
-      "durationMs": 3933,
+      "startMs": 56246,
+      "endMs": 60182,
+      "durationMs": 3936,
       "label": "Explore Troggle · Tridimensional Boggle"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Configure 5³ cube, adjacency modes, and cycle OKLCH themes",
         "status": "passed",
         "startMs": 0,
-        "endMs": 65181,
-        "durationMs": 65312
+        "endMs": 60183,
+        "durationMs": 60258
       }
     ]
   },
@@ -50,16 +50,16 @@
       "kind": "splash_intro",
       "label": "Cube Sizes, Adjacency & Themes",
       "startMs": 3,
-      "endMs": 2648,
+      "endMs": 2480,
       "box": {
-        "x": 162.9,
-        "y": 302.8,
-        "width": 1114.2,
-        "height": 406.7,
-        "normX": 0.1131,
-        "normY": 0.3028,
-        "normWidth": 0.7738,
-        "normHeight": 0.4067
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 4",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2645
+      "durationMs": 2477
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 7163,
-      "endMs": 15163,
+      "startMs": 6562,
+      "endMs": 14562,
       "durationMs": 8000,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "click",
       "label": "btn-menu",
-      "startMs": 9263,
-      "endMs": 10202,
+      "startMs": 7625,
+      "endMs": 8325,
       "point": {
         "x": 1408.8,
         "y": 25.2,
@@ -119,16 +119,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 7164
+        "glideStartMs": 6562
       },
       "id": 3,
-      "durationMs": 939
+      "durationMs": 700
     },
     {
       "kind": "screenshot",
       "label": "lobby-settings",
-      "startMs": 15662,
-      "endMs": 16149,
+      "startMs": 15027,
+      "endMs": 15847,
       "data": {
         "slug": "lobby-settings",
         "narrative": "Lobby dialog with size, adjacency, duration, theme, seed, and Daily Cube controls.",
@@ -136,13 +136,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 487
+      "durationMs": 820
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 16149,
-      "endMs": 24709,
+      "startMs": 15847,
+      "endMs": 24407,
       "durationMs": 8560,
       "data": {
         "cueIndex": 2,
@@ -155,8 +155,8 @@
     {
       "kind": "select",
       "label": "set-size",
-      "startMs": 16149,
-      "endMs": 18797,
+      "startMs": 15847,
+      "endMs": 18093,
       "point": {
         "x": 720,
         "y": 440.5,
@@ -182,13 +182,13 @@
         "value": "5"
       },
       "id": 6,
-      "durationMs": 2648
+      "durationMs": 2246
     },
     {
       "kind": "select",
       "label": "set-adjacency",
-      "startMs": 18797,
-      "endMs": 21475,
+      "startMs": 18093,
+      "endMs": 20302,
       "point": {
         "x": 720,
         "y": 513.3,
@@ -214,13 +214,13 @@
         "value": "edge"
       },
       "id": 7,
-      "durationMs": 2678
+      "durationMs": 2209
     },
     {
       "kind": "click",
       "label": "btn-play",
-      "startMs": 23711,
-      "endMs": 24336,
+      "startMs": 22171,
+      "endMs": 22737,
       "point": {
         "x": 539,
         "y": 846.4,
@@ -245,16 +245,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21475
+        "glideStartMs": 20302
       },
       "id": 8,
-      "durationMs": 625
+      "durationMs": 566
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27835,
-      "endMs": 35835,
+      "startMs": 26046,
+      "endMs": 34046,
       "durationMs": 8000,
       "data": {
         "cueIndex": 3,
@@ -267,8 +267,8 @@
     {
       "kind": "screenshot",
       "label": "five-cubed-peeled",
-      "startMs": 40618,
-      "endMs": 41078,
+      "startMs": 34574,
+      "endMs": 35427,
       "data": {
         "slug": "five-cubed-peeled",
         "narrative": "5³ cube (125 letters) with edge adjacency peeled to 55% to expose interior letters.",
@@ -276,13 +276,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 460
+      "durationMs": 853
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 41078,
-      "endMs": 51558,
+      "startMs": 35427,
+      "endMs": 45907,
       "durationMs": 10480,
       "data": {
         "cueIndex": 4,
@@ -295,8 +295,8 @@
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 42518,
-      "endMs": 43610,
+      "startMs": 36595,
+      "endMs": 37516,
       "point": {
         "x": 1319.7,
         "y": 25.2,
@@ -322,16 +322,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41079
+        "glideStartMs": 35427
       },
       "id": 12,
-      "durationMs": 1092
+      "durationMs": 921
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 45081,
-      "endMs": 46058,
+      "startMs": 38582,
+      "endMs": 39421,
       "point": {
         "x": 1319.7,
         "y": 25.2,
@@ -357,16 +357,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43610
+        "glideStartMs": 37516
       },
       "id": 13,
-      "durationMs": 977
+      "durationMs": 839
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 47303,
-      "endMs": 48207,
+      "startMs": 40505,
+      "endMs": 41448,
       "point": {
         "x": 1319.7,
         "y": 25.2,
@@ -392,16 +392,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46058
+        "glideStartMs": 39421
       },
       "id": 14,
-      "durationMs": 904
+      "durationMs": 943
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 49409,
-      "endMs": 50352,
+      "startMs": 42530,
+      "endMs": 43462,
       "point": {
         "x": 1319.7,
         "y": 25.2,
@@ -427,16 +427,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 48208
+        "glideStartMs": 41448
       },
       "id": 15,
-      "durationMs": 943
+      "durationMs": 932
     },
     {
       "kind": "screenshot",
       "label": "synthwave-theme",
-      "startMs": 52096,
-      "endMs": 52595,
+      "startMs": 46414,
+      "endMs": 47295,
       "data": {
         "slug": "synthwave-theme",
         "narrative": "Synthwave 80s theme repainting the HUD, 3D lighting, and glyph colors.",
@@ -444,13 +444,13 @@
         "index": 3
       },
       "id": 16,
-      "durationMs": 499
+      "durationMs": 881
     },
     {
       "kind": "click",
       "label": "btn-theme",
-      "startMs": 53804,
-      "endMs": 54641,
+      "startMs": 48411,
+      "endMs": 49216,
       "point": {
         "x": 1319.7,
         "y": 25.2,
@@ -476,16 +476,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52595
+        "glideStartMs": 47295
       },
       "id": 17,
-      "durationMs": 837
+      "durationMs": 805
     },
     {
       "kind": "screenshot",
       "label": "forest-theme",
-      "startMs": 54680,
-      "endMs": 55128,
+      "startMs": 49225,
+      "endMs": 50121,
       "data": {
         "slug": "forest-theme",
         "narrative": "Nordic Forest theme with earthy moss greens and warm amber accents.",
@@ -493,13 +493,13 @@
         "index": 4
       },
       "id": 18,
-      "durationMs": 448
+      "durationMs": 896
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 55128,
-      "endMs": 60728,
+      "startMs": 50121,
+      "endMs": 55721,
       "durationMs": 5600,
       "data": {
         "cueIndex": 5,
@@ -512,17 +512,17 @@
     {
       "kind": "splash_outro",
       "label": "Explore Troggle · Tridimensional Boggle",
-      "startMs": 61246,
-      "endMs": 65179,
+      "startMs": 56246,
+      "endMs": 60182,
       "box": {
-        "x": 167.2,
-        "y": 242.8,
-        "width": 1105.6,
-        "height": 545.4,
-        "normX": 0.1161,
-        "normY": 0.2428,
-        "normWidth": 0.7678,
-        "normHeight": 0.5454
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
       },
       "data": {
         "heading": "Explore Troggle · Tridimensional Boggle",
@@ -530,18 +530,18 @@
         "installCmd": "npx serve games/troggle",
         "theme": "hydroZone",
         "qrBox": {
-          "x": 949.5,
-          "y": 373.2,
-          "width": 253.2,
-          "height": 279.9,
-          "normX": 0.6593,
-          "normY": 0.3732,
-          "normWidth": 0.1758,
-          "normHeight": 0.2799
+          "x": 949,
+          "y": 375.8,
+          "width": 252.7,
+          "height": 279.4,
+          "normX": 0.659,
+          "normY": 0.3758,
+          "normWidth": 0.1755,
+          "normHeight": 0.2794
         }
       },
       "id": 20,
-      "durationMs": 3933
+      "durationMs": 3936
     }
   ]
 }

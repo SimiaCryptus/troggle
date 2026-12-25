@@ -3,7 +3,7 @@
   "slug": "01-first-cube",
   "title": "Episode 1 — Welcome to the 3D Cube",
   "projectName": "Troggle",
-  "generatedAt": "2026-12-17T14:47:43.000Z",
+  "generatedAt": "2026-12-25T03:05:20.417Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 60.32,
+    "durationSec": 64,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Two words scored and recorded in the Found list with live score update."
         }
       ],
-      "durationMs": 59973
+      "durationMs": 63657
     }
   ]
 }

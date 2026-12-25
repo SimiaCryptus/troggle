@@ -1,20 +1,20 @@
 1
-00:00:06,674 --> 00:00:14,994
+00:00:06,886 --> 00:00:15,206
 The hardest part of three dimensional Boggle is seeing what is hidden inside the block. Troggle solves this with a peel slider and smart dimming.
 
 2
-00:00:15,456 --> 00:00:22,256
+00:00:15,699 --> 00:00:22,499
 Slide peel outward to expand the outer shell away from the core, opening clear sightlines to interior letters.
 
 3
-00:00:23,103 --> 00:00:31,903
+00:00:23,944 --> 00:00:32,744
 Now click letters directly in three dimensional space. Each tap dims out every illegal cube and lights up only valid adjacent neighbours.
 
 4
-00:00:34,092 --> 00:00:40,092
+00:00:36,739 --> 00:00:42,739
 If you get stuck, press hint to flash the starting letter of an unfound word right inside the cube.
 
 5
-00:00:42,767 --> 00:00:49,327
+00:00:44,200 --> 00:00:50,760
 Peeling, direct clicking, and contextual hints turn a dense letter block into an approachable spatial puzzle.
 
