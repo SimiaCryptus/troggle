@@ -108,6 +108,7 @@ function resolveUrlState(rawUrl) {
   let adjacency = rawUrl.adjacency;
   let seedNum = undefined;
   let urlSeed = '';
+  let seedHasBoardMeta = false;
   if (rawUrl.seed) {
     const parsed = parseSeed(rawUrl.seed);
     if (parsed) {
@@ -116,6 +117,7 @@ function resolveUrlState(rawUrl) {
       adjacency = parsed.adjacency;
       seedNum = parsed.seed;
       urlSeed = encodeSeed(parsed);
+      seedHasBoardMeta = true;
     } else {
       const num = hexToSeed(rawUrl.seed);
       if (num !== null) {
@@ -128,7 +130,15 @@ function resolveUrlState(rawUrl) {
     size = size === 5 ? 5 : 4;
     adjacency = 'corner';
   }
-  return { classic, size, adjacency, duration: rawUrl.duration, seed: seedNum, urlSeed };
+  return {
+    classic,
+    size,
+    adjacency,
+    duration: rawUrl.duration,
+    seed: seedNum,
+    urlSeed,
+    seedHasBoardMeta,
+  };
 }
 
 const canvas = document.getElementById('board');
@@ -142,19 +152,21 @@ const initialUrlParams = (() => {
     return new URLSearchParams();
   }
 })();
-const hasExplicitBoardUrl =
-  initialUrlParams.has('size') || initialUrlParams.has('adjacency') || initialUrlParams.has('seed');
+let hasExplicitBoardUrl = initialUrlParams.has('size') || initialUrlParams.has('adjacency');
 const hasExplicitDurationUrl = initialUrlParams.has('duration');
 
 if (urlSettings.hasAny() || hasClassicModeAlias()) {
   const fromUrl = resolveUrlState(urlSettings.read());
-  if (initialUrlParams.has('classic') || hasClassicModeAlias() || initialUrlParams.has('seed')) {
+  if (fromUrl.seedHasBoardMeta) {
+    hasExplicitBoardUrl = true;
+  }
+  if (initialUrlParams.has('classic') || hasClassicModeAlias() || fromUrl.seedHasBoardMeta) {
     settings.classic = fromUrl.classic;
   }
-  if (initialUrlParams.has('size') || initialUrlParams.has('seed')) {
+  if (initialUrlParams.has('size') || fromUrl.seedHasBoardMeta) {
     settings.size = fromUrl.size;
   }
-  if (initialUrlParams.has('adjacency') || initialUrlParams.has('seed')) {
+  if (initialUrlParams.has('adjacency') || fromUrl.seedHasBoardMeta) {
     settings.adjacency = fromUrl.adjacency;
   }
   if (hasExplicitDurationUrl) {
@@ -1253,6 +1265,76 @@ Object.assign(globalThis, {
       return board && encodeSeed(board);
     },
     newRound,
+  },
+});
+
+// Standardized read-only playtest observation adapter (visible 3D letter cube only; no hidden word list)
+window.__cognotikPlaytest = Object.freeze({
+  version: 1,
+  gameId: 'troggle',
+  getConfig() {
+    const diffId = activeDifficultyConfig?.id || difficultySync.get();
+    const params = new URLSearchParams();
+    if (diffId && diffId !== DEFAULT_DIFFICULTY) params.set('difficulty', diffId);
+    if (settings.classic) params.set('classic', '1');
+    if (activeUrlSeed) params.set('seed', activeUrlSeed);
+    const qs = params.toString();
+    return {
+      difficultyId: diffId,
+      levelOrMode: settings.classic ? 'classic-2d' : `cube-${settings.size}x${settings.size}`,
+      seed: activeUrlSeed || undefined,
+      params: {
+        size: settings.size,
+        adjacency: settings.classic ? 'corner' : settings.adjacency,
+        duration: settings.duration,
+        minWordLength: game.minWordLength,
+        maxHints: Number.isFinite(activeDifficultyConfig.maxHints)
+          ? activeDifficultyConfig.maxHints
+          : -1,
+      },
+      shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+    };
+  },
+  getPhase() {
+    if (game.state === STATE.RESULTS) return 'won';
+    if (game.state === STATE.PAUSED) return 'paused';
+    if (game.state === STATE.PLAYING) return 'playing';
+    return 'title';
+  },
+  getMetrics() {
+    const elapsedMs =
+      game.state === STATE.PLAYING && game._playStart > 0
+        ? Math.max(0, Date.now() - game._playStart)
+        : 0;
+    const foundCount = game.found ? game.found.size : 0;
+    return {
+      score: game.score ?? 0,
+      elapsedMs,
+      moves: foundCount,
+      progress: Math.min(1, foundCount / 15),
+      mistakes: game.misses ?? 0,
+      custom: {
+        foundWords: foundCount,
+        minWordLength: game.minWordLength,
+        size: board?.grid?.size ?? settings.size,
+        adjacency: board?.grid?.adjacency ?? settings.adjacency,
+      },
+    };
+  },
+  getVisibleState() {
+    const g = board?.grid;
+    if (!g) {
+      return { ready: false, letters: [], foundWords: [] };
+    }
+    return {
+      ready: game.state === STATE.PLAYING,
+      size: g.size,
+      depth: g.depth,
+      adjacency: g.adjacency,
+      minWordLength: game.minWordLength,
+      letters: Array.from(g.letters),
+      foundWords: game.found ? Array.from(game.found.keys()) : [],
+    };
   },
 });
 

@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Troggle — Difficulty Playtest & Calibration Report",
+  "projectName": "Troggle",
+  "generatedAt": "2026-12-26T19:44:58.560Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "troggle",
+    "gameTitle": "Troggle",
+    "archetype": "3D Boggle / Timed Word Score",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:44:58.463Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "cube-3x3",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 14,
+        "p25Score": 11,
+        "p75Score": 17,
+        "meanScore": 14,
+        "medianElapsedMs": 7215,
+        "p90ElapsedMs": 7624,
+        "meanMoves": 3,
+        "meanProgress": 0.2,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 3,
+          "adjacency": "corner",
+          "duration": 360,
+          "minWordLength": 3,
+          "maxHints": -1
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "cube-3x3",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 19.5,
+        "p25Score": 18.3,
+        "p75Score": 20.8,
+        "meanScore": 19.5,
+        "medianElapsedMs": 6810,
+        "p90ElapsedMs": 6960,
+        "meanMoves": 4,
+        "meanProgress": 0.267,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 3,
+          "adjacency": "corner",
+          "duration": 300,
+          "minWordLength": 3,
+          "maxHints": -1
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "cube-4x4",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 16.5,
+        "p25Score": 16.3,
+        "p75Score": 16.8,
+        "meanScore": 16.5,
+        "medianElapsedMs": 7280,
+        "p90ElapsedMs": 7559,
+        "meanMoves": 3,
+        "meanProgress": 0.2,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 4,
+          "adjacency": "corner",
+          "duration": 240,
+          "minWordLength": 3,
+          "maxHints": -1
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "cube-4x4",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 13,
+        "p25Score": 12,
+        "p75Score": 14,
+        "meanScore": 13,
+        "medianElapsedMs": 7970,
+        "p90ElapsedMs": 8458,
+        "meanMoves": 2.5,
+        "meanProgress": 0.167,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 4,
+          "adjacency": "corner",
+          "duration": 180,
+          "minWordLength": 3,
+          "maxHints": -1
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "cube-4x4",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 14.5,
+        "p25Score": 12.3,
+        "p75Score": 16.8,
+        "meanScore": 14.5,
+        "medianElapsedMs": 7536,
+        "p90ElapsedMs": 7539,
+        "meanMoves": 2.5,
+        "meanProgress": 0.167,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 4,
+          "adjacency": "edge",
+          "duration": 150,
+          "minWordLength": 4,
+          "maxHints": 3
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "cube-5x5",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 23.5,
+        "p25Score": 23.3,
+        "p75Score": 23.8,
+        "meanScore": 23.5,
+        "medianElapsedMs": 8152,
+        "p90ElapsedMs": 8449,
+        "meanMoves": 3,
+        "meanProgress": 0.2,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 5,
+          "adjacency": "edge",
+          "duration": 120,
+          "minWordLength": 4,
+          "maxHints": 1
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "cube-5x5",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 9,
+        "p25Score": 7.5,
+        "p75Score": 10.5,
+        "meanScore": 9,
+        "medianElapsedMs": 8336,
+        "p90ElapsedMs": 8650,
+        "meanMoves": 1.5,
+        "meanProgress": 0.1,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=a101",
+        "sampleSeed": "a101",
+        "sampleParams": {
+          "size": 5,
+          "adjacency": "face",
+          "duration": 90,
+          "minWordLength": 5,
+          "maxHints": 0
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "cube-3x3",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (cube-3x3) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "cube-3x3",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (cube-3x3) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "cube-4x4",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (cube-4x4) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "cube-4x4",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (cube-4x4) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "cube-4x4",
+        "metric": "2/2 timeouts",
+        "message": "Hard (cube-4x4) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "cube-5x5",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (cube-5x5) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "cube-5x5",
+        "metric": "2/2 timeouts",
+        "message": "Insane (cube-5x5) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair vocabulary-trie bot reading ONLY the visible 3D letter cube (never reading pre-solved board.words).",
+      "Average profile: 240ms base think time, 8% typo rate.",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Troggle difficulty calibration report. A fair Playwright bot reads only the visible 3D cube letters, searches adjacent paths using its own human-sized vocabulary trie, and types discovered words via keyboard input."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D word search at grade-3 (a101).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot 3D word search at grade-3 (a101).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=0000a101",
+            "difficultyId": "grade-3",
+            "levelOrMode": "cube-3x3",
+            "seed": "0000a101",
+            "params": {
+              "size": 3,
+              "adjacency": "corner",
+              "duration": 360,
+              "minWordLength": 3,
+              "maxHints": -1
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D word search at grade-10 (a101).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot 3D word search at grade-10 (a101).",
+          "config": {
+            "configUrl": "../../index.html?seed=0000a101",
+            "difficultyId": "grade-10",
+            "levelOrMode": "cube-4x4",
+            "seed": "0000a101",
+            "params": {
+              "size": 4,
+              "adjacency": "corner",
+              "duration": 180,
+              "minWordLength": 3,
+              "maxHints": -1
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot 3D word search at insane (a101).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live fair-bot 3D word search at insane (a101).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=0000a101",
+            "difficultyId": "insane",
+            "levelOrMode": "cube-5x5",
+            "seed": "0000a101",
+            "params": {
+              "size": 5,
+              "adjacency": "face",
+              "duration": 90,
+              "minWordLength": 5,
+              "maxHints": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, a 3 by 3 by 3 cube with 26-way corner adjacency, generous vowels, and 3-letter minimums lets an average player spot words quickly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=0000b201",
+            "difficultyId": "grade-3",
+            "levelOrMode": "cube-3x3",
+            "seed": "0000b201",
+            "params": {
+              "size": 3,
+              "adjacency": "corner",
+              "duration": 360,
+              "minWordLength": 3,
+              "maxHints": -1
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, the 4 by 4 by 4 cube with corner adjacency and 3-letter minimums sets the balanced tridimensional baseline."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=0000b201",
+            "difficultyId": "grade-10",
+            "levelOrMode": "cube-4x4",
+            "seed": "0000b201",
+            "params": {
+              "size": 4,
+              "adjacency": "corner",
+              "duration": 180,
+              "minWordLength": 3,
+              "maxHints": -1
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, a 5 by 5 by 5 cube restricted to 6-way face adjacency, 5-letter minimums, and sparse vowels makes every valid word a genuine find."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=0000b201",
+            "difficultyId": "insane",
+            "levelOrMode": "cube-5x5",
+            "seed": "0000b201",
+            "params": {
+              "size": 5,
+              "adjacency": "face",
+              "duration": 90,
+              "minWordLength": 5,
+              "maxHints": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}
